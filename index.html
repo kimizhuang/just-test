@@ -131,6 +131,9 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 #gwrap .or::before,#gwrap .or::after{content:'';flex:1;height:1px;background:currentColor;opacity:.4}
 #agoogle{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
 #agoogle svg,#agithub svg{width:20px;height:20px;flex:none}
+#aguest{width:100%}
+.guestbar{display:flex;gap:10px 14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--soft);color:var(--ink);border-bottom:2px solid var(--ink);font-size:14px;text-align:center}
+.guestbar[hidden]{display:none}
 #ayahoo{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
 #ayahoo svg{width:20px;height:20px;flex:none}
 #agithub{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
@@ -163,6 +166,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
     <div class="who"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span><span>你好，</span><b id="who"></b><button id="logout" type="button">退出登录</button></div>
   </nav>
 </header>
+<div class="guestbar" id="guestbar" hidden><span>你现在是<b>游客</b>：学习记录只保存在这个浏览器里，退出后会丢失。注册账号后就能一直保存。</span><button class="btn" type="button" id="gotosignup" style="min-height:36px;padding:6px 14px">注册账号</button></div>
 
 <main class="band">
 <div class="in">
@@ -246,6 +250,16 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 <section id="p-acct" role="tabpanel" hidden>
   <h2 class="sec">我的账号</h2>
   <div class="panel" style="max-width:520px;display:grid;gap:12px">
+    <div id="guestbox" style="display:grid;gap:10px" hidden>
+      <h3 style="margin:0">注册账号</h3>
+      <p class="sub" style="margin:0">注册后，你现在的学习记录会保留，以后用用户名和密码登录就行。</p>
+      <label class="f">用户名<input type="text" id="gsu" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：Amy 或 王小明"></label>
+      <label class="f">密码<input type="password" id="gsp" autocomplete="new-password" placeholder="至少 6 个字符"></label>
+      <label class="f">再输入一次密码<input type="password" id="gsp2" autocomplete="new-password"></label>
+      <div class="err" id="gsmsg" role="alert"></div>
+      <button class="btn" type="button" id="gsgo">注册账号</button>
+      <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:4px 0">
+    </div>
     <h3 style="margin:0">连接其他账号（可选）</h3>
     <p class="sub" style="margin:0" id="gstate"></p>
     <button class="btn alt" type="button" id="gconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> 连接 Google 账号</button>
@@ -303,6 +317,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
       <button class="btn alt" type="button" id="ayahoo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6001D2"/><path fill="#fff" d="M6.5 7h2.6l2.9 4.9L14.9 7h2.6l-4.2 6.3V18h-2.5v-4.7z"/></svg>
         使用 Yahoo 账号登录
       </button>
+      <button class="btn alt" type="button" id="aguest">以游客身份使用</button>
     </div>
     <p class="note" id="anote">账号只保存在这台设备的这个浏览器里。在公用电脑上学完请点“退出登录”。忘记密码无法找回，可以注册一个新账号。</p>
   </div>
@@ -8263,6 +8278,7 @@ function showApp(name) {
   $('t-admin').hidden = !isAdmin(); $('addetail').innerHTML = ''; ADM = null;
   $('ap').value = ''; $('ap2').value = '';
   lock(false);
+  guestUI();
   showRank();
 }
 
@@ -8291,6 +8307,7 @@ async function myRank() {
 async function showRank() {
   const el = $('rank'), who = USER;
   el.hidden = true;
+  if (isGuest()) return;
   let n = 0;
   try { n = await myRank(); } catch (e) {}
   if (n && USER === who) { el.innerHTML = `你是本网站第 <b>${n}</b> 位用户`; el.hidden = false; }
@@ -8310,7 +8327,7 @@ async function logout() {
   REF = null; USER = null; S = fresh(); Q = null; ADM = null; $('t-admin').hidden = true; $('rank').hidden = true; $('adlist').innerHTML = ''; $('addetail').innerHTML = '';
   buildWords(); tab('study'); renderAll(); syncNote('');
   $('au').value = ''; $('ap').value = ''; $('ap2').value = ''; $('arem').checked = false;
-  setMode('login'); lock(true);
+  setMode('login'); lock(true); $('guestbar').hidden = true;
   if (CLOUD) try { await CLOUD.auth.signOut(); } catch (e) {}
 }
 
@@ -8505,9 +8522,42 @@ async function submitCloud(name, pw, err) {
 }
 
 function niceName(u) {
+  if (u.isAnonymous) return '游客-' + u.uid.slice(0, 4);
   const e = u.email || '';
   const pre = /privaterelay\.appleid\.com$/i.test(e) ? '' : e.split('@')[0];
   return (u.displayName || pre || '新同学').slice(0, 20);
+}
+function isGuest() { const u = typeof CLOUD !== 'undefined' && CLOUD && CLOUD.auth.currentUser; return !!(u && u.isAnonymous); }
+function guestUI() { const g = isGuest(); $('guestbar').hidden = !g; $('guestbox').hidden = !g; }
+async function guestSignIn() {
+  const err = $('aerr'); err.textContent = '';
+  if (!CLOUD) return;
+  const b = $('aguest'); b.disabled = true;
+  try {
+    const P = firebase.auth.Auth.Persistence;
+    await CLOUD.auth.setPersistence($('arem').checked ? P.LOCAL : P.SESSION);
+    await CLOUD.auth.signInAnonymously();
+  } catch (x) { console.error('guest sign-in:', x); err.textContent = authMsg(x && x.code); }
+  finally { b.disabled = false; }
+}
+async function guestSignup() {
+  const m = $('gsmsg'); m.textContent = '';
+  const u = CLOUD && CLOUD.auth.currentUser;
+  if (!u || !u.isAnonymous) return;
+  const name = $('gsu').value.trim().replace(/\s+/g, ' '), pw = $('gsp').value;
+  if (!name) { m.textContent = '请输入用户名。'; $('gsu').focus(); return; }
+  const email = toEmail(name);
+  if (!email) { m.textContent = '用户名太长了（中文最多 10 个字）。'; return; }
+  if (pw.length < 6) { m.textContent = '密码至少要 6 个字符。'; $('gsp').focus(); return; }
+  if (pw !== $('gsp2').value) { m.textContent = '两次输入的密码不一样。'; $('gsp2').focus(); return; }
+  const b = $('gsgo'); b.disabled = true;
+  try {
+    await u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(email, pw));
+    cloudWrite({name}); $('who').textContent = name;
+    $('gsu').value = ''; $('gsp').value = ''; $('gsp2').value = '';
+    guestUI(); renderAcct(); showRank();
+  } catch (x) { console.error('guest signup:', x); m.textContent = authMsg(x && x.code); }
+  finally { b.disabled = false; }
 }
 const OAUTH = {
   google: { id: 'google.com', label: 'Google', make: () => new firebase.auth.GoogleAuthProvider(), btn: 'agoogle', pre: 'g' },
@@ -8542,7 +8592,9 @@ async function oauthConnect(key) {
   if (!u) return;
   const b = $(o.pre + 'connect'); b.disabled = true;
   try {
-    await u.linkWithPopup(o.make());
+    const wasGuest = u.isAnonymous;
+    const res = await u.linkWithPopup(o.make());
+    if (wasGuest) { const n = niceName(res.user); cloudWrite({name: n}); $('who').textContent = n; guestUI(); showRank(); }
     renderAcct(); $(o.pre + 'msg').textContent = '连接成功！';
   } catch (x) {
     console.error(o.label + ' link:', x);
@@ -8869,7 +8921,13 @@ $('hconnect').addEventListener('click', () => oauthConnect('github'));
 $('m-login').addEventListener('click', () => setMode('login'));
 $('m-signup').addEventListener('click', () => setMode('signup'));
 $('ashow').addEventListener('change', e => { $('ap').type = $('ap2').type = e.target.checked ? 'text' : 'password'; });
-$('logout').addEventListener('click', logout);
+$('logout').addEventListener('click', () => {
+  if (isGuest() && !confirm('你现在是游客，退出后学习记录会丢失。\n建议先到“账号”里注册。确定要退出吗？')) return;
+  logout();
+});
+$('aguest').addEventListener('click', guestSignIn);
+$('gsgo').addEventListener('click', guestSignup);
+$('gotosignup').addEventListener('click', () => tab('acct'));
 
 buildWords();
 renderAll();
