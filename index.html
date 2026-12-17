@@ -1,0 +1,8892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词 · 新加坡名一教育</title>
+<meta name="claude:search" content="An English vocabulary trainer for Chinese-speaking students. Each English word shows three Chinese meanings to choose from; missed words go into a review list scheduled on the Ebbinghaus forgetting curve (5 minutes, 30 minutes, 12 hours, 1, 2, 4, 7 and 15 days). Each student signs up with a username and password, keeps their own word list and progress, and can log out. A flashcard and spaced-repetition quiz, like a 背单词 app, with a bright yellow header and large word cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13120e);--ink:light-dark(#17160f,#f2eee1);--mut:light-dark(#5f5b4f,#b2ac98);--band:light-dark(#ffd23f,#2a2410);--bink:light-dark(#17160f,#ffd23f);--line:light-dark(#e7e2d4,#353125);--card:light-dark(#ffffff,#1d1b15);--soft:light-dark(#fff7d9,#221e11);--acc:light-dark(#2147e8,#8ea6ff);--ok:light-dark(#0e8547,#55d491);--okbg:light-dark(#e3f6ea,#123522);--bad:light-dark(#cf2f26,#ff7f74);--badbg:light-dark(#fde6e4,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bink);padding-top:clamp(20px,3vw,36px)}
+header .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+h1 small{display:block;font-size:17px;font-weight:400;letter-spacing:0;margin-top:8px;opacity:.85}
+.nw{display:block;white-space:nowrap;margin-top:.12em}
+.contact{margin:8px 0 0;font-size:14px;line-height:1.45}
+.tag{margin:4px 0 0;font-size:15px;opacity:.85}
+.stats{display:flex;gap:clamp(16px,3vw,36px);flex-wrap:wrap}
+.stat b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1;font-weight:700}
+.stat span{font-size:14px}
+header nav.in{display:flex;justify-content:flex-start;align-items:end;gap:4px;margin-top:22px;overflow-x:auto}
+nav button{font:inherit;font-size:16px;border:0;background:transparent;color:inherit;padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--bad);color:#fff;font-size:13px;line-height:22px;text-align:center}
+main{padding-block:clamp(20px,3vw,40px)}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px;min-height:44px;font-weight:600;white-space:nowrap}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px;border-width:1.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:clamp(18px,3.5vw,40px);box-shadow:8px 8px 0 var(--band)}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:10px 0 24px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .3s}
+.word{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.word h2{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.spk{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none}
+.spk.sm{width:36px;height:36px;border-width:1.5px}
+.spk svg{width:22px;height:22px}.spk.sm svg{width:17px;height:17px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:60px;font-size:19px;font-family:"Noto Sans SC",Lexend,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt kbd{flex:none;width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font:600 15px Lexend,sans-serif}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;min-height:48px}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.hint{font-size:14px;color:var(--mut)}
+.link{border:0;background:none;color:var(--acc);font-weight:600;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.big{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+aside{display:grid;gap:18px}
+.panel{border:2px solid var(--line);border-radius:18px;padding:20px}
+.panel h3{margin:0 0 12px;font-size:18px}
+.adstats{display:flex;flex-wrap:wrap;gap:12px}
+.adstats .stat{border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-width:120px}
+#p-admin .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#p-admin tr.sel td{background:var(--soft)}
+.books{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.books .bk:last-child:nth-child(odd){grid-column:1/-1}
+.bk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:56px;font-weight:700;font-size:17px;text-align:left;white-space:nowrap;min-width:0}
+.bk small{font-weight:400;font-size:13px;color:var(--mut)}
+.bk:hover{border-color:var(--ink)}
+.bk.on{border-color:var(--ink);background:var(--band);color:var(--bink)}
+.bk.on small{color:inherit}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.task b{font-size:28px;line-height:1;display:block}
+.task span{font-size:14px;color:var(--mut)}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+select,input[type=text],input[type=search],input[type=password],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical;font-family:Lexend,"Noto Sans SC",monospace}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px}
+.steps li i{width:28px;height:28px;border-radius:50%;background:var(--band);color:var(--bink);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.steps li s{text-decoration:none;height:8px;border-radius:4px;background:var(--acc);opacity:.75}
+h2.sec{font-size:clamp(26px,3.5vw,36px);line-height:1.05;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px;max-width:70ch}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:14px;color:var(--mut);font-weight:400;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.w{font-weight:700;font-size:18px}
+td.z{font-family:"Noto Sans SC",sans-serif}
+.dots{display:flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ok)}
+.due{font-weight:600}.due.now{color:var(--bad)}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--line);white-space:nowrap}
+.chip.l{background:var(--badbg);color:var(--bad)}.chip.k{background:var(--okbg);color:var(--ok)}
+.acts{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.empty{padding:28px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--mut)}
+.msg{font-size:14px;min-height:22px;margin-top:8px;color:var(--ok)}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.bank2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:880px){.bank2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mut);font-weight:400;font-size:13px}.stack td:empty{display:none}.acts{justify-content:flex-start}}
+.who{margin-left:auto;display:flex;align-items:center;gap:2px;padding-left:12px;white-space:nowrap;font-size:15px;flex-wrap:wrap;justify-content:flex-end}
+.rank{background:var(--ink);color:var(--band);border-radius:999px;padding:3px 12px;margin-right:10px;font-size:14px;font-weight:700}
+.rank b{font-size:16px}
+.who b{max-width:12em;overflow:hidden;text-overflow:ellipsis}
+nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;text-underline-offset:3px}
+.auth{position:fixed;inset:0;z-index:50;background:var(--band);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.acard{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);padding:clamp(20px,4vw,36px);width:min(440px,100%);display:grid;gap:14px}
+.acard h2{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0}
+.acard p{margin:0}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.atabs button{border:0;background:transparent;color:var(--ink);border-radius:9px;min-height:44px;font-weight:600}
+.atabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+#authf{display:grid;gap:12px}
+#authf .btn{width:100%;margin-top:4px}
+#gwrap{display:grid;gap:12px}
+#gwrap .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
+#gwrap .or::before,#gwrap .or::after{content:'';flex:1;height:1px;background:currentColor;opacity:.4}
+#agoogle{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+#agoogle svg,#agithub svg{width:20px;height:20px;flex:none}
+#ayahoo{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+#ayahoo svg{width:20px;height:20px;flex:none}
+#agithub{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.err{color:var(--bad);font-size:14px;min-height:20px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>背单词<span class="nw">新加坡名一教育</span></h1>
+      <p class="contact">WeChat 282460345 or xie1987920106. 169A Thomson Road, Goldhill Shopping Center, S307621.</p>
+      <p class="tag">Vocabulary trainer · 选出正确的中文意思</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s-due">0</b><span>现在要复习</span></div>
+      <div class="stat"><b id="s-learn">0</b><span>生词本</span></div>
+      <div class="stat"><b id="s-known">0</b><span>已掌握</span></div>
+      <div class="stat"><b id="s-new">0</b><span>未学新词</span></div>
+    </div>
+  </div>
+  <nav class="in" role="tablist">
+    <button id="t-study" role="tab" aria-selected="true" data-tab="study">学习</button>
+    <button id="t-book" role="tab" aria-selected="false" data-tab="book">生词本<span class="n" id="t-n" hidden>0</span></button>
+    <button id="t-bank" role="tab" aria-selected="false" data-tab="bank">词库 · 添加单词</button>
+    <button id="t-acct" role="tab" aria-selected="false" data-tab="acct" hidden>账号</button>
+    <button id="t-admin" role="tab" aria-selected="false" data-tab="admin" hidden>老师后台</button>
+    <div class="who"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span><span>你好，</span><b id="who"></b><button id="logout" type="button">退出登录</button></div>
+  </nav>
+</header>
+
+<main class="band">
+<div class="in">
+
+<section id="p-study" role="tabpanel">
+  <div class="grid">
+    <div class="card" id="card" aria-live="polite"></div>
+    <aside>
+      <div class="panel">
+        <h3>今天的任务</h3>
+        <div class="task"><div><b id="a-due">0</b><span id="a-next">个生词到了复习时间</span></div><button class="btn" id="go-review">开始复习</button></div>
+        <div class="task"><div><b id="a-new">0</b><span>个新词还没学</span></div><button class="btn alt" id="go-learn">学新词</button></div>
+        <h3 style="margin-top:16px">选择词库</h3>
+        <div class="books" id="books" role="group" aria-label="选择词库"></div>
+        <div class="fl" style="margin-top:12px">
+          <label class="f">学习范围<select id="scope"></select></label>
+          <label class="f">每组单词数<select id="size"><option>5</option><option>10</option><option>15</option><option>20</option><option>100</option></select></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="auto"> 单词出现时自动读出</label>
+      </div>
+      <div class="panel">
+        <h3>艾宾浩斯复习时间表</h3>
+        <p class="note" style="margin:0 0 12px">答错或点“不认识”的单词进入生词本。每次复习答对就进入下一阶段，答错则从第 1 阶段重新开始。8 次全部答对就算掌握。</p>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="p-book" role="tabpanel" hidden>
+  <div class="head">
+    <div><h2 class="sec">生词本</h2><p class="sub" style="margin:0">不熟悉的单词会按遗忘曲线安排复习。绿点代表已经通过的复习次数。</p></div>
+    <div class="row" style="margin:0"><button class="btn" id="b-review">复习到期单词</button><button class="btn alt" id="b-practice">全部练一遍</button></div>
+  </div>
+  <p class="note" style="margin-top:0">“全部练一遍”是额外练习，不会改变复习计划。</p>
+  <div id="book"></div>
+  <details id="known-wrap"><summary id="known-sum">已掌握的单词</summary><div id="known"></div></details>
+</section>
+
+<section id="p-bank" role="tabpanel" hidden>
+  <div class="bank2">
+    <div>
+      <h2 class="sec">添加我的单词</h2>
+      <p class="sub">输入英文单词和中文意思。词性可写在中文前面，例如 adj. 勇敢的。</p>
+      <form id="addf">
+        <div class="fl">
+          <label class="f">英文<input type="text" id="nw" autocomplete="off" placeholder="brave"></label>
+          <label class="f">中文意思<input type="text" id="nz" autocomplete="off" placeholder="adj. 勇敢的"></label>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn" type="submit">添加</button></div>
+        <div class="msg" id="addmsg"></div>
+      </form>
+      <details open>
+        <summary>一次添加很多个</summary>
+        <p class="note">每行一个单词，英文和中文之间用空格、逗号或 Tab 隔开。可以直接从 Excel 或 Word 复制粘贴。</p>
+        <textarea id="bulk" placeholder="brave adj. 勇敢的&#10;take off, 起飞&#10;journey	n. 旅行"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="bulkbtn" type="button">全部添加</button></div>
+        <div class="msg" id="bulkmsg"></div>
+      </details>
+      <details>
+        <summary>备份或换设备</summary>
+        <p class="note" id="bknote">学习记录保存在这台设备的浏览器里，属于当前登录的账号。换电脑前，复制备份码，到新设备登录后粘贴并点“恢复”。</p>
+        <textarea id="bk" placeholder="备份码"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn alt" id="bkcopy" type="button">复制备份码</button><button class="btn alt" id="bkload" type="button">恢复</button></div>
+        <div class="msg" id="bkmsg"></div>
+      </details>
+    </div>
+    <div>
+      <div class="head" style="margin-bottom:12px">
+        <div><h2 class="sec">词库</h2><p class="sub" style="margin:0" id="bankinfo"></p></div>
+      </div>
+      <div class="fl" style="margin-bottom:12px">
+        <label class="f">显示<select id="bscope"></select></label>
+        <label class="f">搜索<input type="search" id="q" placeholder="英文或中文"></label>
+      </div>
+      <div id="blist"></div>
+    </div>
+  </div>
+</section>
+
+<section id="p-acct" role="tabpanel" hidden>
+  <h2 class="sec">我的账号</h2>
+  <div class="panel" style="max-width:520px;display:grid;gap:12px">
+    <h3 style="margin:0">连接其他账号（可选）</h3>
+    <p class="sub" style="margin:0" id="gstate"></p>
+    <button class="btn alt" type="button" id="gconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> 连接 Google 账号</button>
+    <div class="msg" id="gmsg"></div>
+    <p class="sub" style="margin:0" id="hstate"></p>
+    <button class="btn alt" type="button" id="hconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> 连接 GitHub 账号</button>
+    <div class="msg" id="hmsg"></div>
+    <p class="sub" style="margin:0" id="ystate"></p>
+    <button class="btn alt" type="button" id="yconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6001D2"/><path fill="#fff" d="M6.5 7h2.6l2.9 4.9L14.9 7h2.6l-4.2 6.3V18h-2.5v-4.7z"/></svg> 连接 Yahoo 账号</button>
+    <div class="msg" id="ymsg"></div>
+    <p class="note" style="margin:0">连接后，下次可以直接点“使用 Google / GitHub / Yahoo 账号登录”进入同一个账号，学习记录不会变。不连接也完全没关系，继续用用户名和密码就可以。</p>
+  </div>
+</section>
+
+<section id="p-admin" role="tabpanel" hidden>
+  <div class="head" style="margin-bottom:12px">
+    <div><h2 class="sec">老师后台</h2><p class="sub" style="margin:0" id="adinfo">只有管理员账号能看到这一页。</p></div>
+    <button class="btn alt" id="adrefresh" type="button">刷新</button>
+  </div>
+  <div class="adstats" id="adstats"></div>
+  <div class="fl" style="margin:16px 0 12px"><label class="f">搜索学生<input type="search" id="adq" placeholder="用户名"></label></div>
+  <div id="adlist"></div>
+  <div id="addetail"></div>
+</section>
+
+</div>
+</main>
+
+<div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-h">
+  <div class="acard">
+    <h2 id="auth-h">背单词<span class="nw">新加坡名一教育</span></h2>
+    <p class="sub" style="margin:0">登录后，你的学习记录、生词本和你添加的单词只属于你。</p>
+    <div class="atabs" role="tablist">
+      <button id="m-login" type="button" role="tab" aria-selected="true">登录</button>
+      <button id="m-signup" type="button" role="tab" aria-selected="false">注册新账号</button>
+    </div>
+    <form id="authf" novalidate>
+      <label class="f">用户名<input type="text" id="au" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：Amy 或 王小明"></label>
+      <label class="f">密码<input type="password" id="ap" autocomplete="current-password" placeholder="至少 4 个字符"></label>
+      <label class="f" id="ap2w" hidden>再输入一次密码<input type="password" id="ap2" autocomplete="new-password"></label>
+      <label class="chk"><input type="checkbox" id="ashow"> 显示密码</label>
+      <label class="chk"><input type="checkbox" id="arem"> 在这台设备上保持登录</label>
+      <div class="err" id="aerr" role="alert"></div>
+      <button class="btn" type="submit" id="ago">登录</button>
+    </form>
+    <div id="gwrap" hidden>
+      <div class="or">或者</div>
+      <button class="btn alt" type="button" id="agoogle">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        使用 Google 账号登录
+      </button>
+      <button class="btn alt" type="button" id="agithub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        使用 GitHub 账号登录
+      </button>
+      <button class="btn alt" type="button" id="ayahoo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6001D2"/><path fill="#fff" d="M6.5 7h2.6l2.9 4.9L14.9 7h2.6l-4.2 6.3V18h-2.5v-4.7z"/></svg>
+        使用 Yahoo 账号登录
+      </button>
+    </div>
+    <p class="note" id="anote">账号只保存在这台设备的这个浏览器里。在公用电脑上学完请点“退出登录”。忘记密码无法找回，可以注册一个新账号。</p>
+  </div>
+</div>
+
+<script>
+{
+/* ===== Online accounts =====
+   Paste your Firebase web config here (see SETUP.md), for example:
+   const FIREBASE = { apiKey: "…", authDomain: "…", projectId: "…", storageBucket: "…", messagingSenderId: "…", appId: "…" };
+   Left as null, accounts are kept in this browser only. */
+const FIREBASE = {
+  apiKey: "AIzaSyChMr78c4-wi3iVbdCLALXX1F9mJBym4V8",
+  authDomain: "vocab-trainer-15b3c.firebaseapp.com",
+  projectId: "vocab-trainer-15b3c",
+  storageBucket: "vocab-trainer-15b3c.firebasestorage.app",
+  messagingSenderId: "28590834361",
+  appId: "1:28590834361:web:aa80e60f17e162e75ad168"
+};
+
+/* ===== Teacher word bank: replace the sample lists below with your own ===== */
+/* One entry per line: English|中文. Lists of 50 are made automatically below. */
+const RAW = `sprinter|短跑运动员
+exhausted|精疲力尽的
+disappointed|失望的
+discouraged|气馁的
+jubilant|喜洋洋的，高声欢呼的
+shrunk back|缩头就跑，退缩
+at the sight of|一看到
+beehive|马蜂窝
+crawl|爬行
+curl up|卷成圈
+retreat|退缩
+keep silent|保持沉默
+spectators|运动会的观众
+witnesses|证人
+onlookers|旁观者
+contestants|参赛者
+as nervous as a long-tailed cat in a room full of rocking chairs|十分紧张的
+cough|咳嗽
+infectious|传染的
+harmless|没有伤害的
+pandemic|大流行病
+disastrous|灾难的
+fondly|深情地；慈爱地
+fragile|脆弱的，易碎的
+broken|坏了的
+smooth|光滑的
+trigger|触发；引发
+produce|制造
+dull|使…褪色；使失去光泽
+brighten|变亮
+increase|增加
+decrease|减少
+realise|意识到
+predict|预测
+discover|发现
+establish|确定，建立
+sullen|闷闷不乐的
+solemn|严肃的
+buoyant|情绪高涨的；轻快的
+generous|慷慨的
+reprimanded|训斥；斥责
+lacklustre|表现平平的；黯淡的
+stellar|杰出的
+brilliant|出色的；灿烂的
+sombre|阴沉的；忧郁的
+recall|回忆起
+revise|复习；修改
+renew|更新
+review|复习；检查
+athlete|运动员
+reporter|记者
+scientist|科学家
+journalist|新闻记者
+clinched|夺得；赢得
+annually|每年地
+weekly|每周
+daily|每日
+fortnightly|每两周一次
+retorted|反驳
+retaliated|报复
+recounted|叙述；讲述
+responded|回应；答复
+soar|高飞；翱翔
+ascend|攀登；上升
+escalate|（局势）升级
+scramble|攀爬；仓促行动
+fervently|热切地；热烈地
+sternly|严厉地
+vigorously|有力地
+enthusiastically|满怀热情地
+despair|绝望
+remorse|懊悔
+unhappiness|不开心
+hopelessness|无望
+ecstatic|狂喜的
+delighted|高兴的
+contented|满足的
+overjoyed|极度开心的
+enchanted|着迷的
+get into|进入；考取
+get up|起床
+get off|下车
+get on|上车；进展
+congestion|拥堵
+obstacles|障碍
+restriction|限制
+hindrance|妨碍；阻碍物
+majority|大多数
+mass|大量
+crowd|人群
+gathering|集会
+auspicious|吉利的；吉祥的
+hopeful|充满希望的
+promising|有前途的
+encouraging|鼓舞人心的
+refuge|避难处；庇护
+haven|避难所
+homage|敬意
+safeguard|保护；保障
+waged|发起；开展（争论、战争）
+debates|辩论
+views|观点
+beliefs|信念
+impressions|印象
+principal|主要的
+only|仅仅
+initial|最初的
+original|原来的
+deduce|推断；推论
+contend|主张；争辩
+comment|评论
+conclude|得出结论
+challenge|挑战
+evident|明显的
+initiate|发起
+happen|发生
+emerge|显现；浮现
+commence|开始
+sustained|持续的
+brief|简短的
+lengthened|被延长的
+intermittent|断断续续的
+uninterrupted|不间断的
+intricate|复杂精细的
+tough|艰难的；坚硬的
+sturdy|结实的
+abstract|抽象的
+hurdle|障碍
+pitfall|隐患；陷阱
+obstacle|阻碍
+blockage|堵塞物
+came across|偶然遇见；无意中发现
+came by|得到；经过
+came after|追随；紧跟
+came about|发生
+meticulously|一丝不苟地；仔细地
+strictly|严格地
+correctly|正确地
+strenuously|费力地
+a bitter pill to swallow|不得不接受的苦果
+a rat race|激烈的竞争
+a wild goose chase|徒劳无功的事
+the icing on the cake|锦上添花
+contemplation|深思；沉思
+consideration|考虑
+inspection|检查
+observation|观察
+barely|几乎不；刚刚
+scarcely|几乎没有
+suddenly|突然
+hesitantly|犹豫地
+immediately|立刻
+constricting|收缩；收紧
+tightening|变紧
+squeezing|挤压
+compressing|压缩
+rash|鲁莽的
+impulsivity|冲动
+impatience|不耐烦
+foolishness|愚蠢
+judgement|判断
+granted|准予；授予
+portrays|描绘；表现
+implies|暗示
+intends|打算
+hopes|希望
+susceptible|易受感染的；易受影响的
+inclined|倾向于
+accessible|可接触到的
+accustomed|习惯的
+plight|困境；苦境
+calamity|灾难
+downfall|衰败；垮台
+disaster|灾祸
+break down|破除；分解；出故障
+break off|中断；折断
+break out|爆发
+break away|挣脱；脱离
+thoughtlessly|轻率地；欠考虑地
+prudently|谨慎地
+superficially|表面地
+considerably|相当地
+drastically|猛烈地；大幅度地
+sharply|急剧地；严厉地
+adequately|足够地
+heartily|衷心地
+vigorously|精力充沛地
+seized|缴获；扣押；抓住
+stole|偷窃
+locked|锁上
+captured|捕获
+loot|赃物；掠夺物
+reward|报酬
+cost|成本
+valued|珍视的
+admired|钦佩
+awarded|授予
+appreciated|欣赏；感激
+delicacy|珍馐；佳肴
+clue|线索
+healed|（伤口）愈合
+restored|恢复；修复
+improved|改善
+recuperated|康复
+priority|优先事项
+urgency|紧急
+importance|重要性
+requirement|要求
+call off|取消
+break off|中断
+leave out|省略；漏掉
+put behind|把…抛在脑后
+remorse|懊悔；自责
+envy|嫉妒
+perseverance|毅力
+determination|决心
+liberally|大量地；慷慨地
+vastly|极大地
+widely|广泛地
+elaborately|精心地
+rage|暴怒；怒火
+anger|愤怒
+horror|恐惧
+anxiety|焦虑
+exhaustion|疲惫
+inconsiderately|不顾及他人地
+foolishly|愚蠢地
+purposely|故意地
+emblazoned|印有；饰有（文字图案）
+exhibited|展示
+displayed|陈列；展示
+ornamented|装饰
+wielded|挥舞；使用
+brandished|挥舞
+rest for a while|休息一会儿
+let out a sigh|叹一口气
+breathe deeply|深呼吸
+inhale and exhale|吸气呼气
+stubborn|固执的
+insistent|坚持的
+firm|坚定的
+persuasive|有说服力的
+postponed|推迟
+listed|列出
+scheduled|安排日程
+programmed|编制程序；安排
+throng|一大群人；人群
+attendance|到场人数
+assembly|集会
+a bitter pill to swallow|不得不接受的苦果
+lost cause|没有希望的事
+close shave|死里逃生
+pain in the neck|令人讨厌的人/事
+worked like a horse|埋头苦干；辛勤劳作
+laboriously|费力地；辛勤地
+eagerly|急切地
+effortlessly|毫不费力地
+energetically|精力充沛地
+dumbfounded|目瞪口呆的
+helpless|无助的
+appalled|惊骇的
+challenged|受到挑战的
+disdainfully|轻蔑地
+with a straight face|一脸严肃地；不动声色地
+seriously|严肃地
+sadly|悲伤地
+impatiently|不耐烦地
+good-naturedly|和善地
+speechless|说不出话的
+remorseful|懊悔的
+enlightened|开明的；受到启发的
+thoughtless|欠考虑的
+severity|严重性
+leniency|宽大；仁慈
+accessibility|易接近；可得到
+apprehensively|担心地；忧虑地
+nonchalantly|冷淡地；漠不关心地
+calmly|镇定地
+smugly|沾沾自喜地
+oppressive|闷热的；压抑的
+mild|温和的
+affluent|富裕的
+sparkling|闪闪发光的
+basked in|沐浴于；沉浸于
+irritated|被激怒的
+glorified|美化
+indulged in|沉溺于
+stunning|极美的；令人震惊的
+spectacular|壮观的
+carved|雕刻
+glaciers|冰川
+vertically|垂直地
+cascade|倾泻；瀑布般落下
+magnificent|宏伟的；壮丽的
+remote|偏远的
+unspoiled|未被破坏的
+take up|开始从事；拿起
+take off|起飞；脱下
+take over|接管
+take down|记下；拆卸
+called it a day|到此为止；收工
+held his horses|稍等；忍耐
+sat on the fence|保持中立
+let the cat out of the bag|泄露秘密
+spectators|（体育）观众
+fans|粉丝
+audience|音乐会等听众观众
+onlookers|旁观者
+restless|焦虑不安的
+disturbed|被打扰的
+suspicious|可疑的
+anxious|忧虑的
+glared|怒目而视
+stared|凝视
+gaped|呆呆地看
+gawked|瞪大眼睛看
+sought-after|受欢迎的；争相求取的
+incessant|不停的
+tediously|冗长乏味地；费力地
+legacy|遗产；传统
+warily|留心地；谨慎地
+awkwardly|笨拙地；尴尬地
+artistic|艺术的
+illegible|难辨认的；（字迹）模糊的
+complex|复杂的
+mistakable|易被弄错的
+boisterous|喧闹活泼的
+insistent|坚持的
+enthusiastic|热情的
+thesaurus|同类词汇编；词典
+album|相册
+cookbook|食谱
+manual|手册
+discharged|（医院）准许出院
+expelled|驱逐
+dismissed|解散；解雇
+exited|退出
+companion|同伴
+trekking mishap|徒步遇险事故
+fateful|决定性的；命运攸关的
+strenuous|费力的
+unfazed|不受影响的
+assumed|假设，设为
+warily|谨慎地；小心翼翼地
+arising|出现
+elevating|提升
+escalating|逐步升级的
+climbed|爬上
+unmoved|无动于衷的
+unsettled|心神不宁的
+sensed|感觉到
+estimated|估计
+supposed|设想
+pretended|假装
+take off|起飞
+take down|把…搞垮
+fearfully|害怕地
+slowly|慢慢地
+carefully|仔细地
+reluctantly|不情愿地
+navigate|导航；摸索；探索
+eye-catching|吸引眼球的
+advertisement|广告
+headline|头条
+discount|折扣
+warily|谨慎地
+wearily|厌烦地
+eagerly|急切地
+hesitantly|犹豫地
+assure|使我确信
+concerned|担心的，关心的
+reassured|使安心
+doubtful|怀疑的
+double|双倍的
+triple|三倍的
+got his fingers burnt|吃了苦头（习语）
+did not lift his finger|一点也不肯出力
+had his finger in every pie|什么事都要插手
+could not put his finger on it|无法确切指出问题所在
+diminish|减轻；变少
+humiliation|羞辱；丢脸
+notorious|臭名昭著的
+progressively|逐步地
+consequently|因此
+consecutively|连续地
+coerced|胁迫；强迫
+bullied|欺负
+oppressed|压迫
+frightened|吓唬
+unsteadily|摇摇晃晃地
+thundering|雷鸣般的
+mischief|恶作剧
+wreaking havoc|大肆破坏
+pacify|安抚
+turn over a new leaf|改过自新
+deserving|值得的
+odds were stacked against me|形势对我不利
+valedictorian|致告别辞的优秀毕业生代表
+strolled|悠闲散步
+stomped|重重跺脚走
+tottered|蹒跚摇晃
+troublemaker|捣蛋鬼
+culprit|肇事者
+villain|恶棍
+criminal|罪犯
+appease|平息；安抚
+worthy|值得的
+significant|重要的
+glimmer of hope|一丝希望
+afflict|使苦恼；折磨
+disrupt|扰乱；妨碍
+agitate|煽动；使焦躁
+ferocious|凶猛的
+cautiously|小心地
+ambled|缓步走
+plodded|沉重缓慢地走
+tumble|翻滚；绊倒
+cut in|插嘴；打断
+cut back|削减
+cut down|砍倒；缩减
+cut through|刺穿；抄近路穿过
+silhouette|轮廓；侧影
+peered|凝视；眯眼看
+shuffled|拖着脚走
+surfaced|浮现；显露
+fortnight|两星期
+ominous|不祥的
+consumed|占据；耗尽
+occupied|占据
+absorbed|全神贯注；被占据
+obsessed|痴迷的
+composed|镇定的
+gentle|温和的
+trembling|颤抖的
+frail|虚弱的；体弱的
+feeble|虚弱的
+puny|弱小的
+preference|偏爱；喜好
+instinctively|出于本能地
+significant|显著的；重大的
+confined|狭小受限的
+cosy|舒适温暖的
+preserve|维持；保持
+maintain|维持；保持
+wallabies|小袋鼠
+marsupials|有袋动物
+helpless|无助的；无依靠的
+undeveloped|未发育完全的
+joeys|幼兽（袋鼠幼崽）
+typically|通常地；典型地
+powerful hind legs|强壮后腿
+bound|跳跃前进
+lethal|致命的
+fatal|致命的
+loitering|闲逛游荡
+nursery|托儿所；苗圃
+orchard|果园
+greenhouse|温室；暖房
+feign|假装；装作
+fish in troubled waters|浑水摸鱼（习语）
+staple diet|主食
+nutritious|有营养的
+affordable|负担得起的
+loom|隐约可见；迫近
+pose problems|造成问题
+contaminated|被污染的
+negotiations|谈判
+compromise|妥协；折衷
+persisted|坚持
+victorious|胜利的
+extend|延长
+reprimanded|训斥；斥责
+forged|伪造
+imitating|模仿
+duplicating|复制
+reproducing|再生产；复制
+scorching|酷热的
+mercilessly|无情地
+drenched in perspiration|浑身大汗
+uneventful|平淡无事的
+nibbling|轻咬；啃
+furiously|猛烈地；愤怒地
+bated breath|屏息以待
+reel in|收线；拉进
+consistent|一贯的；始终如一的
+efficient|高效的
+complacent|自满的
+independent|独立的
+arduous|艰巨费力的
+rugged|崎岖的
+tenacious|坚韧的
+cumbersome|笨重的
+disseminate|传播；散布
+disclose|揭露
+dispense|分配；分发
+distribute|分发
+put on|上演；穿上
+put in|投入
+put off|推迟
+put down|放下；贬低
+a bear with a sore head|脾气暴躁的人
+a fish out of water|如鱼离水，局促不安
+a snake in the grass|阴险的伪君子
+a moth to a flame|飞蛾扑火
+armed with|配备；持有
+astounded|大为震惊的
+cautioned|警告；告诫
+distress|痛苦；危难
+perish|死亡；消亡
+enforcement|执行；强制实施
+biodiversity|生物多样性
+maintenance|维护；保养
+utilisation|利用
+application|应用
+sustenance|生计；维持
+harness|利用；驾驭
+reputation|名声；名誉
+popularity|人气
+recognition|认可
+nostalgic|怀旧的
+guilty|内疚的
+thrilled|激动的
+ashamed|羞愧的
+set in|（疾病）开始降临；袭来
+set up|建立
+set off|出发；引爆
+set out|动身；着手
+assaulted|袭击；攻击
+searing|灼热的；剧烈的
+relentlessly|持续猛烈地；无情地
+savage|野蛮凶残的
+vicious|凶狠的
+tamed|被驯服的
+injured|受伤的
+enormous|巨大的
+livelihood|生计；谋生之道
+support|支持
+preservation|保存
+evicted|驱逐；赶出
+evoked|唤起
+evaded|逃避
+evolved|进化
+voluntarily|自愿地
+scarcely|几乎不
+instinctively|本能地
+consciously|有意识地
+illuminated|被照亮
+glazed|上釉的
+highlighted|着重强调；照亮
+shimmered|闪烁微光
+torrential downpour|倾盆大雨
+held off|推迟；阻挡
+held over|延期
+held in|抑制
+held against|记恨
+misinterpret|误解
+ripped from|从…强行夺走
+snatched|抢夺；抓走
+hoisted|吊起；举起
+traumatised|受心理创伤的
+confined|被禁闭的
+continuously|持续不断地
+eternally|永恒地
+persistently|坚持不懈地
+intermittently|断断续续地
+acquaintance|相识的人；泛泛之交
+confidant|知己
+companion|同伴
+friend|朋友
+ominous|不祥的
+auspicious|吉利的
+outrageous|蛮横离谱的
+incredulous|难以置信的
+salvage|抢救；打捞
+redeem|赎回；挽回
+preserve|保护；保存
+disconnect|断开
+hand in|上交
+hand up|举手；递上去
+hand out|分发
+hand over|移交
+completely|完全地
+partly|部分地
+nearly|几乎
+one-of-a-kind|独一无二的
+unique|独特的
+bizarre|奇异的
+different|不同的
+arduous|艰苦费力的
+furiously|猛烈地；拼命地
+gruelling|使人筋疲力尽的
+harsh|严酷的；刺耳的
+severe|严重的
+monotonous|单调的
+intensely|紧张地；强烈地
+angrily|愤怒地
+violently|猛烈地
+chaotically|混乱地
+shattered|粉碎；毁坏
+abolished|废除
+eradicated|根除
+eliminated|消除
+fatigue|疲惫
+lethargy|倦怠；无精打采
+weakness|虚弱
+listlessness|无精打采
+bury the hatchet|和解；言归于好
+rock the boat|捣乱；破坏现状
+hit the nail on the head|一语中的
+kill two birds with one stone|一石二鸟
+clash|冲突；争执
+conflict|矛盾冲突
+fight|打架
+struggle|斗争；挣扎
+congratulated|祝贺
+complimented|赞美
+reprimanded|训斥
+recommended|推荐
+alarmed|吃惊的；惊慌的
+frustrated|沮丧的
+embarrassed|尴尬的
+dumbfounded|目瞪口呆的
+elated|兴高采烈的
+run into|偶遇
+run for|竞选
+run around|到处跑
+run against|对抗；撞上
+pounding|（心脏）砰砰跳
+thoroughly|彻底地
+completely|完全地
+fully|充分地
+perfectly|完美地
+concentrated|集中注意力的
+focused|专注的
+aimed|旨在
+directed|指向
+replaced|替换
+substituted|取代
+recovered|恢复
+redeemed|赎回
+might|力量；威力
+grasp|抓住；理解
+clasp|紧握
+energy|精力
+instrumental|起重要作用的
+bewildered|困惑不解的
+retorted|反驳
+bragged|吹嘘
+bantered|开玩笑
+stammered|结结巴巴地说
+get along|相处融洽
+get over|克服
+get back|取回；回来
+get through|接通；熬过
+articulate|口才好的
+eloquent|雄辩的
+exuberant|精力旺盛的
+enchanting|迷人的
+enterprising|有进取心的
+aroused|激起；唤起
+piqued|激起（好奇心）
+increased|增加
+quenched|熄灭；平息
+extinguished|扑灭
+advocate|倡导者
+analyst|分析师
+authority|权威人士
+apprentice|学徒
+thrift shops|二手店；旧货店
+tattered|破旧的
+worn-out|磨损破旧的
+worn off|磨损消失
+worn away|逐渐磨损掉
+worn down|被磨损消耗
+jovial|快活的；愉快的
+optimistic|乐观的
+downcast|垂头丧气的
+boisterous|喧闹的
+rigorous|严格的；严苛的
+snuggled|依偎；紧贴
+cuddled|拥抱；依偎
+burrowed|挖掘；蜷缩钻入
+embraced|拥抱
+in record time|破纪录地快速
+before his time|超前时代
+from time to time|时不时
+on borrowed time|苟延残喘
+catching me off-guard|使我大吃一惊
+mishap|事故；灾祸
+particular|挑剔的
+steering|驾驶；掌舵
+commanding|指挥
+navigating|驾驶船只；导航
+vessel|船只
+intimidated|受到恐吓的
+spectators|观众
+opponents|对手
+competitors|竞争者
+at the eleventh hour|在最后一刻
+in the nick of time|刚好及时
+around the clock|夜以继日
+on the dot|准时
+denied|否认
+confessed|坦白
+admitted|承认
+rejected|拒绝
+adamant|固执己见的
+arrogant|傲慢的
+anxious|焦虑的
+apologetic|怀有歉意的
+frail|体弱的
+quavering|颤抖的
+wobbly|摇晃的
+shaky|发抖的
+berated|严厉责骂
+aggrieved|受委屈的
+astounded|大吃一惊的
+aggravated|被激怒的
+scarcely|几乎不
+occasionally|偶尔
+mode|方式；模式
+style|风格
+manner|方式；态度
+function|功能
+put up|张贴
+muster|鼓起（勇气）
+arouse|激起
+assemble|集合
+as bold as brass|厚脸皮的；肆无忌惮的
+as happy as a lark|非常开心
+as red as a tomato|满脸通红
+pressed for time|时间紧迫
+buying time|争取时间
+taking my time|慢慢来
+on borrowed time|苟延残喘
+prank|恶作剧
+weird|奇怪的
+unique|独特的
+rare|稀有的
+origin|来源；起因
+tossed|扔；抛
+shoved|推挤
+heaved|用力举起；猛扔
+flung|猛掷；甩
+ferociously|凶猛地
+frantically|疯狂地
+sternly|严厉地
+loudly|大声地
+inconsolably|悲痛不已地
+sketchy|简略的；不完整的
+detailed|详细的
+exhaustive|详尽彻底的
+comprehensive|全面的
+eyewitness|目击者
+account|描述；证词
+review|评论；复习
+reflection|反思
+testimonial|证明；证言
+get by|勉强维持生计
+get at|弄清楚
+get over|克服
+get away|脱身；逃离
+announced|宣布
+warned|警告
+retorted|反驳
+whispered|低声说
+radiantly|容光焕发地
+sheepishly|腼腆地；难为情地
+reassuringly|安慰地
+affectionately|亲切地`;
+const ALL = RAW.trim().split('\n').map(l => l.split('|').map(s => s.trim())).filter(p => p.length === 2 && p[0] && p[1]);
+const RAW_KET = `
+a/an|一个
+a few|一些
+able|有能力的
+about|关于
+above|上面
+accident|n. 事故
+across|跨越
+act|行动
+action|n. 动作
+activity|n. 活动
+actor|n. 演员
+actually|adv. 实际上
+ad|n. 广告
+add|v. 添加
+address|n. 地址
+adult|成人
+advanced|adj. 高级的
+adventure|n. 冒险
+advert|n. 广告
+advertisement|n. 广告
+advice|n. 建议
+aeroplane|n. 飞机
+afraid|adj. 害怕
+after|之后
+afternoon|n. 下午
+afterwards|adv. 之后
+again|adv. 再次
+against|prep. 对
+age|n. 年龄
+aged|adj. 老年的
+ago|adv. 以前
+agree|v. 同意
+air|n. 空气
+to travel by air|乘飞机旅行
+airport|n. 机场
+alarm clock|闹钟
+album|n. 专辑
+all|全部
+all kinds of|各种各样的
+allow|v. 允许
+all right|好的；没问题
+all sorts of|各种
+all the time|一直
+almost|adv. 几乎
+alone|单独
+along|prep. 沿着
+already|adv. 已经
+alright|好吧
+also|adv. 也
+always|adv. 总是
+a.m.|adv. 上午
+amazed|adj. 惊讶的
+amazing|adj. 惊人的
+ambulance|n. 救护车
+among|prep. 其中
+an|det. 一个
+and|conj. 和
+angry|adj. 生气
+animal|n. 动物
+another|另一个
+answer|答案
+any|任何
+anybody|pron. 任何人
+anymore|adv. 不再
+anyone|pron. 任何人
+anything|pron. 任何东西
+anyway|adv. 无论如何
+anywhere|adv. 任何地方
+apartment|n. 公寓
+apartment building|公寓楼
+app|n. 应用程序
+apple|n. 苹果
+appointment|n. 预约
+area|n. 面积，地方
+arm|n. 手臂
+armchair|n. 扶手椅
+around|周围
+arrive|v. 到达
+art|n. 艺术
+article|n. 文章
+artist|n. 艺术家
+as|作为，因为
+ask|v. 问
+assistant|n. 助理
+as well|还有
+at|prep. 在
+at all|完全
+attractive|adj. 有吸引力的
+aunt|n. 阿姨
+autumn|n. 秋天
+available|adj. 可用的
+away|adv. 离开
+awesome|adj. 真棒
+awful|adj. 可怕的
+baby|n. 宝贝
+back|后退
+backpack|n. 背包
+bad|adj. 坏的
+bad for somebody|对某人不利
+badly|adv. 很糟糕
+badminton|n. 羽毛球
+bag|n. 袋
+bake|v. 烘烤
+ball|n. 球
+balloon|n. 气球
+banana|n. 香蕉
+band|n. 乐队
+bank|n. 银行
+barbecue|n. 烧烤
+baseball|n. 棒球
+basketball|n. 篮球
+bat|n. 蝙蝠，球棒
+bath|n. 洗澡
+bathing suit|泳衣
+bathroom|n. 浴室
+bathtub|n. 浴缸
+battery|n. 电池
+be|是
+beach|n. 海滩
+bean|n. 豆子
+bear|n. 熊
+beard|n. 胡须
+beautiful|adj. 美丽的
+because|conj. 因为
+because of|因为
+become|v. 成为
+bed|n. 床
+bedroom|n. 卧室
+bee|n. 蜜蜂
+before|之前
+begin|v. 开始
+beginner|n. 初学者
+beginning|n. 开始
+behind|后面
+believe|v. 相信
+belong|v. 属于
+below|下面
+belt|n. 腰带
+beside|prep. 旁边
+best|最好的
+better|更好的
+between|prep. 在两者之间
+bicycle|n. 自行车
+big|adj. 大的
+bike|n. 自行车
+bill|n. 账单
+bin|n. 垃圾箱
+biology|n. 生物学
+bird|n. 鸟
+birth|n. 出生
+birthday|n. 生日
+biscuit|n. 饼干
+bit|一点
+black|黑色
+blackboard|n. 黑板
+blanket|n. 毯子
+block|n. 街区
+blog|n. 博客
+blond|金发的；金发女郎
+blood|n. 血液
+blouse|n. 女衬衫
+blue|蓝色
+board|n. 板
+board game|棋盘游戏
+boat|n. 船
+body|n. 身体
+boil|v. 煮沸
+boiled|adj. 煮沸的
+book|书；预定
+bookcase|n. 书柜
+bookshelf|n. 书架
+bookshop|n. 书店
+bookstore|n. 书店
+boot|n. 靴子
+bored|adj. 无聊的
+boring|adj. 令人无聊的
+born|v. 出生
+borrow|v. 借用
+boss|n. 老板
+both|两者都
+bother|v. 打扰
+bottle|n. 瓶子
+bottom|n. 底部
+bowl|n. 碗
+box|n. 盒子
+boy|n. 男孩
+boyfriend|n. 男朋友
+bracelet|n. 手镯
+brain|n. 大脑
+brave|adj. 勇敢的
+bread|n. 面包
+break|中断
+break down|坏了
+breakfast|n. 早餐
+bridge|n. 桥
+bright|明亮的
+brilliant|adj. 辉煌的
+cabinet|n. 储藏柜
+cafe/café|n. 咖啡馆
+cafeteria|n. 自助餐厅
+cake|n. 蛋糕
+calendar|n. 日历
+call|呼叫
+camel|n. 骆驼
+camera|n. 相机
+camp|v. 营地
+camping|n. 露营
+campsite|n. 露营地
+cap|n. 帽子
+capital|n. 资金；首都
+can|可以
+candy|n. 糖果
+cannot|v. 不能
+car|n. 汽车
+card|n. 卡
+career|n. 职业生涯
+careful|adj. 小心
+carefully|adv. 小心地
+car park|停车场
+carpet|n. 地毯
+carrot|n. 胡萝卜
+carry|v. 携带
+cartoon|n. 卡通
+case|n. 案例
+cash|现金
+castle|n. 城堡
+cat|n. 猫
+catch|v. 抓住
+CD|n. 光盘
+CD player|CD播放机
+ceiling|n. 屋顶
+cell phone|手机
+celebrate|v. 庆祝
+celebrity|n. 名人
+cent|n. 分
+centre/center|n. 中心
+centimetre/centimeter|厘米
+century|n. 世纪
+cereal|n. 谷物
+certainly|adv. 当然
+chain|n. 链条
+chair|n. 椅子
+change|改变
+channel|n. 频道
+character|n. 人物，角色
+chat|n. 聊天
+chatroom|n. 聊天室
+cheap|adj. 便宜的
+check|v. 检查
+cheese|n. 奶酪
+chef|n. 厨师
+chemist|n. 药店
+chemistry|n. 化学
+cheque|n. 支票
+chess|n. 国际象棋
+chicken|n. 鸡；鸡肉
+child|n. 孩子
+chilli|n. 辣椒
+chips|薯片
+chocolate|n. 巧克力
+choose|v. 选择
+cinema|n. 电影院
+circle|n. 圆
+circus|n. 马戏团
+city|n. 城市
+class|n. 班级，课
+classical|adj. 经典的
+classmate|n. 同学
+classroom|n. 教室
+clean|干净的
+cleaner|n. 清洁工；吸尘器
+clear|adj. 清楚的
+clearly|adv. 清楚地
+clever|adj. 聪明的
+click|点击
+climb|v. 攀登
+climbing|n. 攀登
+clock|n. 时钟
+close|关闭
+close to|靠近
+closed|adj. 关闭
+closet|n. 壁橱
+clothes|衣服
+cloud|n. 云
+cloudy|adj. 多云的
+clown|n. 小丑
+club|n. 俱乐部
+coach|n. 长途大巴；教练
+coat|n. 外套
+coast|n. 海岸
+coffee|n. 咖啡
+cola|n. 可乐
+cold|寒冷的
+colleague|n. 同事
+collect|v. 收集
+college|n. 学院
+colour|颜色
+comb|n. 梳子
+come|v. 来吧
+come back|回来
+comedy|n. 喜剧
+comfortable|adj. 舒适的
+comic|n. 漫画
+company|n. 公司
+competition|n. 竞赛
+complete|v. 完成
+computer|n. 计算机
+concert|n. 音乐会
+congratulations!|恭喜！
+contact|联系，联络
+continue|v. 继续
+conversation|n. 对话
+cook|厨师
+cooker|n. 炊具
+cookie|n. 饼干
+cooking|n. 做饭
+cool|酷
+copy|v. 复制；模仿
+corner|n. 角
+correct|adj. 正确的
+cost|成本；花费
+costume|n. 服装
+could|v. 可以
+country|n. 国家；乡村
+countryside|n. 乡村
+course|n. 课程
+cousin|n. 表兄弟
+cover|遮住
+cow|n. 牛
+crazy|adj. 疯狂的
+cream|奶油
+credit card|信用卡
+cricket|n. 板球
+cross|穿过
+crossing|n. 十字路口；人行横道
+crowd|n. 人群
+crowded|adj. 拥挤的
+cry|v. 哭泣
+cup|n. 杯子
+cupboard|n. 橱柜
+curry|n. 咖喱
+curtain|n. 窗帘
+customer|n. 顾客
+cut|v. 切
+cycle|v. 骑自行车
+cycling|n. 骑自行车运动
+dad|n. 爸爸
+daily|每日的
+dance|舞蹈
+dancer|n. 舞者
+dancing|n. 跳舞
+danger|n. 危险
+dangerous|adj. 危险的
+dark|adj. 黑暗的
+date|n. 日期
+daughter|n. 女儿
+day|n. 天
+dead|adj. 死了的
+dear|adj. 亲爱的
+decide|v. 决定
+deep|adj. 深深的
+degree|n. 度
+delay|延迟
+delicious|adj. 美味的
+deliver|v. 交付
+dentist|n. 牙医
+department|n. 部门
+department store|百货商店
+describe|v. 描述
+desert|n. 沙漠
+design|v. 设计
+desk|n. 办公桌
+dessert|n. 甜点
+details|n. 详细信息
+diary|n. 日记
+dictionary|n. 字典
+die|v. 死
+difference|n. 差异
+different|adj. 不同的
+difficult|adj. 困难的
+digital|adj. 数字的
+digital camera|数码相机
+dining room|餐厅
+dinner|n. 晚餐
+dinosaur|n. 恐龙
+diploma|n. 毕业文凭
+direction|n. 方向
+dirty|adj. 肮脏的
+disco|n. 迪斯科
+discount|n. 折扣
+discover|v. 发现
+discuss|v. 讨论
+dish|n. 菜肴
+dive|v. 潜水
+diving|adj. 潜水
+do|做
+doctor|n. 医生
+document|n. 文件
+dog|n. 狗
+doll|n. 娃娃
+dollar|n. 美元
+dolphin|n. 海豚
+donkey|n. 驴
+door|n. 门
+dot|n. 点
+double|adj. 双人的
+down|下面
+download|下载
+downstairs|adv. 楼下
+Dr|n. 医生，博士
+draw|v. 画
+drawer|n. 抽屉
+drawing|n. 图画
+dream|梦想
+dress|连衣裙
+dressed|adj. 穿好衣服的
+drink|饮料；喝
+drive|v. 驾驶
+driver|n. 司机
+driving licence|驾驶执照
+drop|v. 掉落
+drugstore|n. 药店
+drum|n. 鼓
+dry|干燥的
+duck|n. 鸭子
+during|prep. 在…...期间
+DVD|n. DVD
+DVD player|DVD播放机
+each|每个
+each other|彼此，互相
+ear|n. 耳朵
+early|早期
+earn|v. 赚取
+earring|n. 耳环
+easily|adv. 容易地
+east|东
+easy|adj. 容易的
+eat|v. 吃
+egg|n. 鸡蛋
+electric|adj. 电动的
+electricity|n. 电力
+elephant|n. 大象
+elevator|n. 电梯
+else|adv. 否则
+email|电子邮件
+empty|adj. 空的
+end|结束
+engine|n. 发动机
+engineer|n. 工程师
+enjoy|v. 享受
+enough|足够的
+enter|v. 输入
+entrance|n. 入口
+envelope|n. 信封
+environment|n. 环境
+equipment|n. 设备
+eraser|n. 橡皮擦
+especially|adv. 尤其是
+euro|n. 欧元
+even|adv. 甚至
+evening|n. 晚上
+event|n. 事件
+ever|adv. 曾经
+every|det. 每个
+everybody|pron. 每个人
+everyone|pron. 每个人
+everything|pron. 一切
+everywhere|adv. 到处
+exactly|adv. 精确地
+examination/exam|n. 考试
+example|n. 示例;例子
+excellent|adj. 优秀的
+except|除了
+excited|adj. 兴奋的
+exciting|adj. 令人兴奋的
+excuse|v. 借口，打扰
+exercise|练习
+exhibition|n. 展览
+exit|出口
+expensive|adj. 昂贵的
+experience|n. 经验
+experiment|n. 实验
+explain|v. 解释
+explore|v. 探索
+explorer|n. 探险家
+extra|adj. 额外的
+eye|n. 眼睛
+face|n. 脸
+fact|n. 事实
+factory|n. 工厂
+fail|v. 失败
+fair|adj. 金色的
+fall|秋天
+family|n. 家庭
+famous|adj. 著名的
+fan|n. 风扇
+fantastic|adj. 太棒了
+far|adv. 远的
+farm|n. 农场
+farmer|n. 农民
+fashion|n. 时尚
+fast|快的
+fast food|快餐
+fat|adj. 肥胖的
+father|n. 父亲
+favourite|adj. 最喜欢的
+feel|v. 感觉
+feelings|n. 感受
+festival|n. 节日
+few|很少
+field|n. 操场
+file|n. 文件
+fill|v. 填充
+fill in|填写
+film|电影
+final|adj. 最终
+finally|adv. 最后
+find|v. 找到
+find out|找出
+fine|adj. 好的
+finger|手指
+finish|v. 完成
+fire|n. 火
+first|首先
+first name|名字
+first of all|首先
+fish|鱼
+fishing|n. 钓鱼
+fit|adj. 健康的
+fix|v. 修复
+flat|n. 平平的，公寓
+flight|n. 航班
+floor|n. 楼层
+flower|n. 花
+fly|v. 飞翔
+fog|n. 雾
+foggy|adj. 有雾的
+folder|n. 文件夹
+follow|v. 跟随
+food|n. 食物
+foot|n. 脚
+football|n. 足球
+footballer|n. 足球运动员
+for|prep. 为了
+foreign|adj. 外国的
+forest|n. 森林
+forget|v. 忘记
+fork|n. 叉子
+form|n. 表格
+free|免费的
+French fries|炸薯条
+fresh|adj. 新鲜的
+fridge|n. 冰箱
+fried|adj. 油炸的
+friend|n. 朋友
+friendly|adj. 友好的
+frightened|adj. 害怕的
+from|prep. 来自
+front|n. 前面
+fruit|n. 水果
+full|adj. 完整的
+fun|有趣
+funny|adj. 有趣的
+fur|n. 毛皮
+furniture|n. 家具
+further|adj. 进一步
+future|n. 未来
+gallery|n. 画廊
+game|n. 游戏
+garage|n. 车库
+garden|n. 花园
+garlic|n. 大蒜
+gas|n. 天然气
+gas station|加油站
+gate|n. 门
+geography|n. 地理
+get|v. 得到
+get back|回来
+get dressed|穿好衣服
+get fit|变得健康
+get married|结婚
+get off|下车
+get on|上车
+get up|起床
+gift|n. 礼物
+girl|n. 女孩
+girlfriend|n. 女朋友
+give|v. 给
+give back|归还
+give somebody a call/ring|给某人打电话
+glad|adj. 高兴的
+glass|玻璃
+glasses|眼镜
+glove|n. 手套
+go|v. 去
+goal|n. 目标
+gold|黄金
+golden|adj. 金色
+golf|n. 高尔夫
+good|adj. 好
+good afternoon|下午好
+goodbye|int. 再见
+good evening|晚上好
+good-looking|adj. 好看的
+good morning|早上好
+good night|晚安
+go out|出去
+grade|n. 等级
+gram|克
+grandchild|n. 孙子
+grandad|爷爷；姥爷
+granddaughter|n. 孙女；外孙女
+grandfather|n. 爷爷；姥爷
+grandma|n. 奶奶
+grandmother|n. 奶奶；姥姥
+grandpa|n. 爷爷；姥爷
+grandparent|n. 祖父母
+grandson|n. 孙子；外孙
+granny|n. 奶奶；姥姥
+grape|n. 葡萄
+grass|n. 草
+great|adj. 伟大的
+green|adj. 绿色
+grey|灰色
+grilled|adj. 烤的
+grocery store|杂货店
+group|n. 组
+grow|v. 成长
+grow up|长大
+guess|v. 猜猜
+Guess what?|你猜怎么了？
+guest|n. 客人
+guest-house|n. 宾馆
+guide|n. 导游；指南
+guidebook|n. 指南
+guitar|n. 吉他
+guy|n. 家伙
+gym|n. 健身房
+hair|n. 头发
+half|一半
+half-price|adj. 半价
+hall|n. 大厅
+hand|n. 手
+handbag|n. 手提包
+happen|v. 发生
+happy|adj. 快乐的
+harbour|n. 港口
+hard|硬的，困难的，努力地
+hat|n. 帽子
+hate|v. 讨厌
+have|有
+have got to|必须
+have to|必须
+he|pron. 他
+head|n. 头
+headache|n. 头痛
+headphone|n. 耳机
+headteacher|n. 校长，班主任
+health|n. 健康
+healthy|adj. 健康的
+hear|v. 听到
+heart|n. 心脏
+heating|n. 加热
+heavy|adj. 重的
+helicopter|n. 直升机
+hello|int. 你好
+help|帮助
+helpful|adj. 有帮助的
+her|她的
+here|adv. 这里
+hers|pron. 她的
+herself|pron. 她自己
+hey|int. 嘿
+hi|int. 你好
+high|adj. 高高的
+hill|n. 山
+him|pron. 他
+himself|pron. 他自己
+hip|臀部
+hop|n. 跳
+his|他的
+history|n. 历史
+hit|v. 打
+hobby|n. 爱好
+hockey|n. 曲棍球
+hold|v. 保持
+holiday|n. 假期
+home|家
+homework|n. 家庭作业
+honey|n. 蜂蜜
+hope|v. 希望
+horrible|adj. 可怕的
+horror|adj. 恐怖
+horse|n. 马
+hospital|n. 医院
+hot|adj. 热的
+hotel|n. 酒店
+hour|n. 小时
+house|n. 房子
+housewife|n. 家庭主妇
+how|adv. 如何
+however|adv. 然而
+huge|adj. 巨大的
+hungry|adj. 饿的
+hurry|v. 快点
+hurt|v. 伤害
+husband|n. 丈夫
+I|pron. 我
+ice|n. 冰
+ice cream|冰淇淋
+ice skating|滑冰
+ID|n. 身份证
+ID card|身份证
+idea|n. 想法
+identification|n. 识别
+if|conj. 如果
+ill|adj. 生病的
+immediately|adv. 立即
+important|adj. 重要的
+impossible|adj. 不可能的
+improve|v. 改善
+in|在里面
+include|v. 包括
+including|prep. 包括
+indoor|adj. 室内
+indoors|adv. 室内
+information|n. 信息
+in front of|在……的前面
+ingredient|n. 成分
+insect|n. 昆虫
+inside|内部
+instead|adv. 相反
+instead of|而不是
+instructions|说明
+instrument|n. 乐器
+interested|adj. 有兴趣的
+interesting|adj. 有趣的
+international|adj. 国际的
+internet|n. 互联网
+into|prep. 进入
+invent|v. 发明
+invention|n. 发明
+invitation|n. 邀请
+invite|v. 邀请
+island|n. 岛屿
+it|pron. 它
+its|det. 它的
+itself|pron. 它自己
+jacket|n. 夹克
+jam|n. 果酱
+jazz|n. 爵士乐
+jeans|牛仔裤
+jewellery|n. 珠宝
+job|n. 工作
+join|v. 加入
+journalist|n. 记者
+journey|n. 旅程
+juice|n. 果汁
+jump|v. 跳
+jumper|n. 套头衫
+just|adv. 只是；刚刚
+keep|v. 保留
+key|n. 钥匙；答案
+keyboard|n. 键盘
+kick|踢
+kid|孩子
+kilogramme|千克，公斤
+kilometre|公里
+kind|仁慈的；种类
+king|n. 国王
+kiss|亲吻
+kit|n. 套件
+kitchen|n. 厨房
+kite|n. 风筝
+knife|n. 刀
+know|v. 知道
+lake|n. 湖
+lamp|n. 灯
+language|n. 语言
+laptop|笔记本电脑
+large|adj. 大的
+last|最后
+late|迟到
+later|adv. 后来
+latest|adj. 最新的
+laugh|v. 笑
+lazy|adj. 懒惰的
+learn|v. 学习
+least|adv. 最少
+leather|皮革
+leave|v. 离开
+left|左
+left-hand|adj. 左手
+leg|n. 腿
+lemon|n. 柠檬
+lemonade|n. 柠檬水
+lend|v. 借出
+length|n. 长度
+less|比较少的
+lesson|n. 课
+let|v. 让
+letter|n. 字母
+level|n. 级别
+library|n. 图书馆
+licence|n. 许可证
+lie down|躺下
+life|n. 寿命
+lift|n. 电梯
+light|光
+like|喜欢
+line|n. 线；行
+lion|n. 狮子
+link|链接
+list|n. 列表
+listen|v. 听
+litre|n. 升
+little|adj. 很少
+live|v. 直播
+living room|客厅
+local|adj. 本地的
+long|adj. 长长的
+look|v. 看
+look after|照顾
+look at|看着
+look for|寻找
+look out|小心
+lorry|n. 卡车
+lose|v. 失去
+lost|adj. 丢失的；迷路的
+a lot|很多
+loud|adj. 响亮的
+love|爱
+lovely|adj. 可爱的
+low|adj. 低的
+luck|n. 运气
+luckily|adv. 幸运的是
+lucky|adj. 幸运的
+luggage|n. 行李
+lunch|n. 午餐
+lunchtime|n. 午餐时间
+machine|n. 机器
+mad|adj. 疯狂的
+magazine|n. 杂志
+mail|n. 邮件
+main course|主菜
+make|v. 使
+make sure|确保
+make-up|n. 化妆
+man|n. 男人
+manager|n. 经理
+mango|n. 芒果
+many|许多
+map|n. 地图
+mark|n. 标记
+market|n. 市场
+married|adj. 已婚的
+match|n. 比赛
+maths/mathematics|n. 数学
+matter|问题
+may|v. 可能
+maybe|adv. 也许
+me|pron. 我
+meal|n. 一顿饭
+mean|v. 意思
+meat|n. 肉
+mechanic|n. 机械师
+medicine|n. 医学；药物
+meet|v. 见面
+meeting|n. 会议
+melon|n. 甜瓜
+member|n. 成员
+memory|n. 内存
+menu|n. 菜单
+message|n. 消息
+metal|金属
+metre|n. 米
+midday|n. 中午
+middle|n. 在中间
+midnight|n. 午夜
+might|v. 可能
+mile|n. 英里
+milk|n. 牛奶
+million|n. 百万
+mind|v. 介意
+mine|pron. 我的
+mineral water|矿泉水
+minus|prep. 减
+minute|n. 分钟
+mirror|n. 镜子
+Miss|n. 小姐
+missing|adj. 失踪的
+mistake|n. 错误
+mix|v. 混合
+mobile|移动
+model|n. 型号
+modern|adj. 现代的
+mom|n. 妈妈
+moment|n. 时刻
+money|n. 钱
+monkey|n. 猴子
+month|n. 月
+monthly|每月
+moon|n. 月亮
+more|更多
+morning|n. 早上
+most|最
+mother|n. 母亲
+motorbike|n. 摩托车
+motorway|n. 高速公路
+mountain|n. 山
+mouse|n. 鼠标
+mouth|n. 嘴
+move|v. 移动
+movie|n. 电影
+movie star|电影明星
+movie theater|电影院
+MP3 player|音乐播放器
+Mr|n. 先生
+Mrs|n. 女士
+Ms|n. 女士
+much|很多地；非常
+mug|n. 杯子
+mum|n. 妈妈
+museum|n. 博物馆
+mushroom|n. 蘑菇
+music|n. 音乐
+musical|adj. 音乐的
+musician|n. 音乐家
+must|v. 必须
+my|det. 我的
+myself|pron. 我自己
+name|n. 姓名
+national|adj. 国家的
+nationality|n. 国籍
+nature|n. 自然
+natural|自然的
+near|近的
+nearly|adv. 几乎
+neck|n. 脖子
+necklace|n. 项链
+need|v. 需要
+neighbour|n. 邻居
+nervous|adj. 紧张的
+net|n. 网
+never|adv. 从不
+new|adj. 新的
+news|n. 新闻
+newspaper|n. 报纸
+next|下一个
+next to|旁边
+nice|adj. 不错的，很好的
+night|n. 晚上
+no|不
+nobody|pron. 没有人
+noise|n. 噪音
+noisy|adj. 嘈杂的
+noon|n. 中午
+no one|没有人
+normal|adj. 正常的
+north|北边的
+nose|n. 鼻子
+not|adv. 不
+note|笔记
+notebook|n. 笔记本
+nothing|pron. 什么都没有
+notice|n. 通知
+now|adv. 现在
+number|n. 数量
+nurse|n. 护士
+ocean|n. 海洋
+occupation|n. 职业
+o'clock|adv. 点钟
+of|……的
+of course|当然
+off|adv. 关闭
+offer|提供
+office|n. 办公室
+often|adv. 经常
+oh|int. 哦
+oh dear!|哎呀
+oil|n. 油
+OK/okay|int. 好的
+old|adj. 旧的
+Olympic|adj. 奥林匹克
+omelette|n. 煎蛋卷
+on|在…...上面
+once|adv. 一次
+only once|只有一次
+one|一
+onion|n. 洋葱
+online|在线
+only|仅仅
+open|打开
+opera|n. 歌剧
+opinion|n. 意见
+opposite|prep. 相反
+or|conj. 或者
+orange|橙子
+order|订单
+other|其他的
+our|det. 我们的
+ours|pron. 我们的
+ourselves|pron. 我们自己
+out|adv. 出去
+outdoor|adj. 户外
+outdoors|adv. 户外
+out of|出于
+outside|外面的
+oven|n. 烤箱
+over|在…上方
+own|adj. 自己的
+pack|v. 包
+page|n. 页
+pain|n. 疼痛
+paint|油漆
+painter|n. 画家
+painting|n. 绘画
+pale|adj. 苍白的
+pair|n. 一对
+paper|纸
+paragraph|n. 段落
+pardon|int. 原谅
+parent|n. 父母
+park|公园
+parking lot|停车场
+parrot|n. 鹦鹉
+part|n. 部分
+partner|n. 合作伙伴
+party|n. 派对，聚会
+pass|v. 通过
+passenger|n. 乘客
+passport|n. 护照
+password|n. 密码
+past|过去的
+pasta|n. 意大利面
+path|n. 路径
+pay|v. 支付
+PC|个人计算机
+pear|n. 梨
+pen|n. 钢笔
+pence|n. 便士
+pencil|n. 铅笔
+pencil case|铅笔盒
+penfriend|n. 笔友
+penny|n. 便士
+people|人
+pepper|n. 胡椒
+per|prep. 每
+perfect|adj. 完美的
+perform|表演
+performance|表演
+perfume|n. 香水
+perhaps|adv. 也许
+person|n. 人
+pet|n. 宠物
+petrol|n. 汽油
+petrol station|加油站
+pharmacy|n. 药房
+phone|电话；打电话
+photo|照片
+photographer|n. 摄影师
+photography|n. 摄影
+physics|n. 物理
+piano|n. 钢琴
+pick up|拿起；接
+picnic|n. 野餐
+picture|n. 图片
+piece|n. 一件
+pillow|n. 枕头
+pilot|n. 飞行员
+pink|adj. 粉红色
+pity|n. 可惜
+pizza|n. 披萨
+place|n. 地点
+plan|计划
+plane|n. 飞机
+plant|n. 植物
+plastic|塑料
+plate|n. 盘子
+platform|n. 平台
+play|玩
+player|n. 玩家
+playground|n. 游乐场
+pleasant|adj. 令人愉快的
+please|请
+pleased|adj. 高兴的
+plus|prep. 加
+p.m.|adv. 下午
+pocket|n. 口袋
+point|v. 点
+police|n. 警察
+police car|警车
+police officer|警察
+police station|警察局
+polite|adj. 有礼貌的
+pool|n. 池
+poor|adj. 贫穷的
+poor thing|可怜的人
+pop|n. 流行的
+popular|adj. 流行的
+port|n. 端口
+possible|adj. 可能的
+possibly|adv. 可能地
+post|发布；贴子
+postcard|n. 明信片
+poster|n. 海报
+post office|邮局
+potato|n. 马铃薯
+pound|英镑
+practice|n. 练习
+practise|v. 练习
+prefer|v. 更喜欢
+prepare|v. 准备
+present|n. 现在；礼物
+pretty|adj. 漂亮的
+price|n. 价格
+print|v. 打印
+printer|n. 打印机
+prize|n. 奖品
+probably|adv. 可能
+problem|n. 问题
+program|n. 计划；节目
+programme|n. 计划；节目
+project|n. 项目
+pull|v. 拉
+pupil|n. 学生
+purple|adj. 紫色的
+purse|n. 钱包
+push|v. 推
+put|v. 放置
+put on|穿上
+puzzle|n. 谜题，拼图
+quarter|n. 四分之一
+queen|n. 皇后
+question|n. 问题
+quick|adj. 很快的
+quickly|adv. 很快地
+quiet|adj. 安静
+quite|adv. 相当
+quiz|n. 测验
+rabbit|n. 兔子
+race|比赛；与……比赛
+racket|n. 球拍
+radio|n. 电台
+railway|n. 铁路
+rain|雨；下雨
+raincoat|n. 雨衣
+rap|n. 说唱
+read|v. 读
+reading|n. 阅读
+ready|adj. 准备好
+real|adj. 真实的
+really|adv. 真正地
+reason|n. 原因
+receipt|n. 收据
+receive|v. 接收
+receptionist|n. 接待员
+recipe|n. 食谱
+record|v. 记录
+red|adj. 红色
+refrigerator|n. 冰箱
+relax|放松
+relaxing|adj. 放松的
+remember|v. 记住
+rent|v. 租赁
+repair|v. 修理
+repeat|v. 重复
+rest|休息;剩下的
+restaurant|n. 餐厅
+return|返回；归还
+review|复习
+rice|n. 米饭
+rich|adj. 富有的
+ride|骑行
+right|右边；正确的
+right hand|右手
+ring|戒指；打电话
+river|n. 河流
+road|n. 道路
+roast|烤
+rock|n. 摇滚
+roof|n. 屋顶
+room|房间
+round|adj. 圆形的
+roundabout|n. 环岛，到处走走
+rubber|n. 橡胶；橡皮擦
+rubbish|垃圾
+rugby|n. 橄榄球
+ruler|n. 尺子
+run|v. 跑
+runner|n. 跑步者
+running|n. 跑步
+sad|adj. 伤心的
+safe|adj. 安全的
+sail|v. 航行
+sailing|n. 航行
+salad|n. 沙拉
+sale|n. 销售
+salt|n. 盐
+same|相同的
+sandwich|n. 三明治
+sauce|n. 酱汁
+sausage|n. 香肠
+save|v. 节省
+say|v. 说
+scared|adj. 害怕的
+scarf|n. 围巾
+scary|adj. 可怕的
+school|n. 学校
+schoolchild|n. 小学生
+science|n. 科学
+scientist|n. 科学家
+scissors|剪刀
+scooter|n. 滑板车
+screen|n. 屏幕
+sea|n. 大海
+season|n. 季节
+seat|n. 座位
+second|第二
+secretary|n. 秘书
+see|v. 看见
+seem|v. 似乎
+selfie|n. 自拍照
+sell|v. 卖
+send|v. 发送
+sentence|n. 句子
+serious|严肃的
+serve|v. 服务
+set|n. 组
+several|几个
+shall|v. 应该
+shame|n. 耻辱；惭愧
+shampoo|洗发水
+share|v. 分享
+she|pron. 她
+sheep|n. 羊
+sheet|n. 床单
+shelf|n. 架子
+ship|n. 船
+shirt|n. 衬衫
+shoe|n. 鞋
+shop|商店
+shop assistant|店员
+shopping|n. 购物
+short|adj. 短的
+shorts|短裤
+should|v. 应该
+shout|v. 喊
+show|显示
+shower|n. 淋浴
+shut|v. 关闭
+shy|adj. 害羞的
+sick|adj. 生病了
+side|n. 边
+sightseeing|n. 观光
+sign|n. 符号
+silver|银子；银色的
+similar|adj. 类似的
+simple|adj. 简单的
+since|prep. 自从
+sing|v. 唱歌
+singer|n. 歌手
+singing|n. 唱歌
+single|adj. 单个
+sink|n. 水槽
+sister|n. 妹妹
+sit|v. 坐
+sit down|坐下
+site|n. 站点
+sitting room|客厅
+size|n. 尺寸
+skate|v. 滑冰
+skateboard|n. 滑板
+skateboarding|n. 滑板
+skating|n. 滑冰
+ski|v. 滑雪
+skiing|n. 滑雪
+skirt|n. 裙子
+sky|n. 天空
+sleep|v. 睡觉
+slice|n. 切片
+slim|adj. 苗条的
+slow|adj. 慢慢的
+slowly|adv. 慢慢地
+small|adj. 小的
+smart|时髦的
+smoke|v. 抽烟
+smoking|n. 吸烟
+snack|n. 小吃
+snake|n. 蛇
+snow|雪；下雪
+snowboard|n. 滑雪板
+snowboarding|n. 单板滑雪
+so|所以
+soap|n. 肥皂
+soccer|n. 足球
+social media|社交媒体
+sock|n. 袜子
+sofa|n. 沙发
+soft|adj. 软的
+software|n. 软件
+some|一些
+somebody|pron. 某人
+someone|pron. 某人
+something|pron. 某事
+sometimes|adv. 有时
+somewhere|adv. 某处
+son|n. 儿子
+song|n. 歌曲
+soon|adv. 很快
+sorry|adj. 对不起
+sort|n. 种类；把……分类
+sound|v. 听起来
+soup|n. 汤
+south|南
+space|n. 空间
+spare|adj. 备用的，多余的
+speak|v. 说话
+speaker|n. 发言者；扬声器
+special|adj. 特别的
+spell|v. 拼写
+spelling|n. 拼写
+spend|v. 花费
+spoon|n. 勺子
+sport|n. 运动
+sports centre|体育中心
+spring|n. 春天
+square|正方形
+stadium|n. 体育场
+staff|n. 工作人员
+stage|n. 阶段
+stairs|楼梯
+stamp|n. 邮票
+stand|v. 站立
+star|明星
+start|v. 开始
+station|n. 车站
+stay|v. 留下来
+steak|n. 牛排
+steal|v. 偷窃
+still|adv. 仍然
+stomach|n. 胃
+stomach ache|胃痛
+stop|停止
+store|n. 商店
+storm|n. 风暴
+story|n. 故事
+straight|直直的
+strange|adj. 奇怪的
+strawberry|n. 草莓
+street|n. 街道
+striped|adj. 条纹的
+stripes|n. 条纹
+strong|adj. 强壮的
+student|n. 学生
+studies|学习
+study|v. 学习
+stuff|n. 东西
+subject|n. 主题；科目
+success|n. 成功
+successful|adj. 成功的
+such|det. 这样的，如此的
+suddenly|adv. 突然
+sugar|n. 糖
+suggest|v. 建议
+suit|n. 套装
+suitcase|n. 手提箱
+summer|n. 夏天
+sun|n. 太阳
+sunglasses|太阳镜
+sunny|adj. 晴朗的
+supermarket|n. 超市
+supper|n. 晚餐
+suppose|v. 认为，想
+sure|adj. 确定的
+surf|v. 冲浪
+surfboard|n. 冲浪板
+surfing|n. 冲浪
+surname|n. 姓氏
+surprise|n. 惊喜
+surprised|adj. 惊喜的
+surprising|adj. 令人惊讶的
+sweater|n. 毛衣
+sweet|甜蜜的；糖
+swim|游泳
+swimming|n. 游泳
+swimming costume|泳衣
+swimming pool|游泳池
+swimsuit|n. 泳衣
+table|n. 桌子
+table tennis|乒乓球
+tablet|n. 平板电脑
+take|v. 拿
+take off|起飞
+take part|参加
+talk|谈话
+tall|adj. 高高的
+tasty|adj. 美味的
+taxi|n. 出租车
+tea|n. 茶
+teach|v. 教导
+teacher|n. 老师
+team|n. 团队
+technology|n. 技术
+teenager|n. 青少年
+telephone|电话
+television|电视
+tell|v. 告诉
+temperature|n. 温度
+tennis|n. 网球
+tent|n. 帐篷
+term|n. 学期
+terrible|adj. 可怕的
+test|n. 测试
+text|文本
+textbook|n. 教科书
+text message|短信
+than|比
+thank|v. 谢谢
+thanks|int. 谢谢
+thank you|谢谢
+that|那个
+the|det. 那个，这个
+theatre|n. 剧院
+their|det. 他们的
+theirs|pron. 他们的
+them|pron. 他们
+themselves|pron. 他们自己
+then|adv. 然后
+there|adv. 那里
+these|这些
+they|pron. 他们
+thin|adj. 薄的
+thing|n. 事物
+think|v. 认为
+thirsty|adj. 口渴的
+this|这个
+those|那些
+through|prep. 通过
+throw|v. 投掷
+thunderstorm|n. 雷暴
+ticket|n. 票
+tidy|整洁的
+tidy up|整理
+tie|n. 领带
+tiger|n. 老虎
+tights|紧身衣
+till|prep. 直到
+time|n. 时间
+timetable|n. 时间表
+tired|adj. 累了的
+title|n. 标题
+to|prep. 到
+toast|n. 吐司
+today|今天
+toe|n. 脚趾
+together|adv. 在一起
+toilet|n. 厕所
+tomato|n. 番茄
+tomorrow|明天
+tonight|今晚
+too|adv. 也，太
+tooth|n. 牙齿
+toothache|n. 牙痛
+toothbrush|n. 牙刷
+top|n. 顶部
+topic|n. 主题
+total|总计
+tour|n. 游览
+tour guide|导游
+tourist|n. 游客
+tourist information centre|旅游信息中心
+towel|n. 毛巾
+town|n. 城镇
+toy|n. 玩具
+traffic|n. 交通
+traffic light|交通灯
+train|n. 火车
+training|培训
+tram|n. 有轨电车
+transport|n. 运输
+travel|v. 旅行
+tree|n. 树
+trip|n. 行程
+trouble|n. 麻烦
+trousers|裤子
+true|adj. 真的
+try|v. 尝试
+try on|试穿
+T-shirt|n. T恤
+tune|曲调
+turn|v. 旋转
+turn off|关闭
+turn on|打开
+twice|adv. 两次
+type|n. 类型
+tyre|n. 轮胎
+umbrella|n. 雨伞
+uncle|n. 叔叔
+under|prep. 下面
+underground|地下
+understand|v. 理解
+unfortunately|adj. 不幸的是
+unhappy|n. 不开心的
+uniform|n. 制服
+university|n. 大学
+until|prep. 直到
+unusual|adj. 不寻常的
+up|上去
+upload|v. 上传
+upset|adj. 心烦意乱的
+upstairs|adv. 楼上
+us|pron. 我们
+use|v. 使用
+useful|adj. 有用的
+usual|adj. 平常
+usually|adv. 通常
+v/versus|prep. 对比
+variety|n. 多样化；种类
+various|adj. 各种各样的
+vegetable|n. 蔬菜
+very|adv. 非常
+video|n. 视频
+video game|视频游戏
+view|n. 视野
+village|n. 村庄
+violin|n. 小提琴
+visit|v. 访问
+visitor|n. 访客
+vocabulary|n. 词汇
+volleyball|n. 排球
+wait|v. 等待
+waiter|n. 服务员
+waitress|n. 女服务员
+wake|v. 醒来
+wake up|醒来
+walk|步行
+walking|n. 步行
+wall|n. 墙
+wallet|n. 钱包
+want|v. 想要
+wardrobe|n. 衣柜
+warm|adj. 温暖的
+wash|v. 洗
+washing machine|洗衣机
+washing-up|n. 清洗
+wash up|洗餐具
+watch|观看
+water|n. 水
+way|n. 方式
+we|pron. 我们
+wear|v. 穿衣服
+weather|n. 天气
+web|n. 网络
+web page|网页
+website|n. 网站
+week|n. 周
+weekday|n. 工作日
+weekend|n. 周末
+weekly|每周
+welcome|欢迎
+well|好
+well known|著名的
+west|西
+wet|adj. 湿的
+whale|n. 鲸鱼
+what|什么
+wheel|n. 轮子
+when|adv. 当……时候
+where|adv. 哪里
+which|哪一个
+while|conj. 当……时候
+white|adj. 白色的
+who|pron. 谁
+whole|整体的
+whose|谁的
+why|adv. 为什么
+wide|adj. 宽的
+wife|n. 妻子
+wifi|n. 无线网络
+wild|adj. 野生的
+wildlife|n. 野生动植物
+will|将会
+win|v. 胜利
+wind|n. 风
+window|n. 窗口
+windsurfing|n. 风帆冲浪
+windy|adj. 有风的
+winner|n. 获胜者
+winter|n. 冬天
+wish|n. 愿望
+with|prep. 和
+without|prep. 没有
+woman|n. 女人
+wonderful|adj. 美妙的
+wood|n. 木材
+wooden|adj. 木制的
+wool|n. 羊毛
+word|n. 单词
+work|工作
+worker|n. 工人
+work out|锻炼
+world|n. 世界
+worried|adj. 担心
+worry|v. 担心
+worse|adj. 更加糟糕的
+worst|adj. 最坏的
+would|v. 会
+wow|int. 哇
+write|v. 写
+write down|写下
+writer|n. 作家
+writing|n. 写作
+wrong|adj. 错误的
+Yeah!|int. 是的！
+year|n. 年
+yellow|adj. 黄色的
+yes|adv. 是的
+yesterday|adv. 昨天
+yet|adv. 还
+yogurt|酸奶
+you|pron. 你
+young|adj. 年轻的
+your|det. 你的
+yours|pron. 你的
+yourself|pron. 你自己
+zero|n. 零
+zoo|n. 动物园`;
+/* Word books. Each group in BANK keeps the id L<index>; P5 groups come first so older saved choices still match. */
+const RAW_P6 = `
+wrong|错误的
+feeble|虚弱无力的
+unlikely|不太可能的
+impossible|不可能的
+steadily|稳定地
+securely|牢固地
+speedily|快速地
+stealthily|悄悄地，隐秘地
+conflict|冲突
+tension|（人际关系）紧张
+unhappiness|不开心，苦恼
+disagreement|意见不合，分歧
+candid|坦率直言的
+inspiring|鼓舞人心的
+talkative|健谈的
+optimistic|乐观的
+fell through|（计划）落空、失败
+fell behind|落后
+fell away|脱落，渐渐消失
+fell out|闹翻；脱落
+help|帮助
+ready|准备好的
+support|支持
+challenge|挑战
+hatred|憎恨
+enemy|敌人
+downfall|垮台，衰败
+weakness|弱点
+determination|决心
+responsibility|责任
+patience|耐心
+courage|勇气
+enthusiastically|热情地
+strenuously|费力地、刻苦地
+carefully|仔细地
+wearily|疲惫地
+scary|吓人的
+boring|无聊的
+painful|痛苦的
+demanding|费力的、要求高的
+ages|年龄
+heirs|继承人
+ancestors|祖先
+generations|世代、一代人
+bolted|狂奔
+paced|踱步
+strolled|悠闲散步
+trudged|艰难跋涉
+life|生活
+ends|终点
+ways|方式
+means|财力，收入
+brought along|带来
+brought about|导致，引起
+brought across|使理解
+brought around|说服；使苏醒
+barely|几乎不
+quietly|安静地
+highly|高度地
+remarkably|显著地，非凡地
+intriguing|引人好奇的
+appealing|吸引人的
+fascinating|迷人的
+depressing|令人沮丧的
+rashly|鲁莽地
+hastily|匆忙地
+suddenly|突然地
+frenziedly|疯狂地
+wind|风
+dim|昏暗的
+deserted|空无一人的
+abandoned|被抛弃的
+stood|站立
+halted|停下
+retreated|后退
+proceeded|继续前进
+sympathy|同情
+kindness|善意
+recognition|认出
+appreciation|感激；欣赏
+defaced|损毁外观
+tarnished|玷污（名声）
+smudged|弄脏（污渍）
+disfigured|使毁容
+infallible|永无过失的
+invincible|不可战胜的
+incredible|难以置信的
+indispensable|不可或缺的
+wind on|继续卷动
+wind up|停业，结束
+wind off|解开
+wind down|逐步缩减；放松
+pathetic|可悲的
+worthy|值得的
+fruitful|有成效的
+futile|徒劳的
+dilemma|进退两难
+problem|问题
+chaos|混乱
+plight|困境，苦境
+vices|恶习
+tricks|诡计
+antics|滑稽胡闹的举动
+quirks|怪癖
+invariably|总是，一成不变地
+regularly|定期地
+habitually|习惯性地
+periodically|周期性地
+only|仅仅
+main|主要的
+crucial|至关重要的
+original|原本的
+forced|被迫的
+obliged|有义务的
+ordered|命令
+persuaded|劝说
+attack|攻击
+advice|建议
+rebuke|斥责
+restraint|克制
+inappropriate|不恰当的
+inexpensive|不贵的
+insensitive|迟钝的
+inaccurate|不准确的
+weak|虚弱的
+trivial|琐碎的，无意义的
+minute|微小的
+reckless|鲁莽的
+ambiguous|模棱两可的
+suspicious|可疑的
+malicious|恶意的
+guilty|内疚的；有罪的
+cut up|切碎
+cut off|切断
+cut out|剪下；停止
+cut down|削减
+cut corners|偷工减料
+bite the bullet|硬着头皮做
+beat around the bush|拐弯抹角
+go on a wild-goose chase|白费功夫
+frequently|频繁地
+continuously|持续不断地
+permanently|永久地
+occasionally|偶尔
+stop|停下
+arrive|到达
+emerge|浮现
+approach|靠近
+recall|回忆起
+function|起作用
+reveal|露出
+publicise|公开
+remind|提醒
+recount|详细叙述
+reminisce|追忆缅怀
+poised|沉着镇静的
+peaceful|平和的
+certain|确信的
+calm|冷静的
+relaxed|放松的
+guiltless|无愧疚的
+careless|粗心的
+pointless|无意义的
+undeniable|无可否认的
+concernedly|关切地
+slowly|缓慢地
+seriously|严肃地
+maliciously|恶意地
+debate|辩论
+refuse|拒绝
+concede|让步
+suppress|镇压
+admiration|钦佩
+affection|喜爱
+aggression|侵略
+anticipation|期待
+useful|有用的
+popular|受欢迎的
+enriching|丰富的
+successful|成功的
+debut|首次推出，首发
+display|展示
+delivery|递送
+dispersal|分散
+eager|热切渴望的
+agitated|焦躁不安的
+decisive|果断的
+influential|有影响力的
+misled|误导
+rejected|拒绝，拒之门外
+despised|鄙视
+neglected|忽视
+steep|（价格）过高的
+logical|合乎逻辑的
+decent|合适的，尚可的
+rational|理性的
+culprits|犯事者
+abusers|滥用者
+suspects|嫌疑人
+offenders|违法者
+pick on|欺负
+pick up|学会；捡起
+pick off|摘掉
+pick out|挑选出
+rush|一阵匆忙
+climb|爬升
+surge|激增
+boost|推动增长
+acceptably|可接受地
+accurately|准确地
+adequately|充分地
+appropriately|适当地
+hair-raising|令人毛骨悚然的
+nerve-racking|令人极度紧张的
+gut-wrenching|令人悲痛的
+heart-stopping|惊心动魄的
+betray|背叛
+explain|解释
+disclose|透露，公开
+uncover|揭露（秘密）
+rapidly|快速地
+directly|直接地
+punctually|准时地
+immediately|立刻
+flipped|翻阅（书页）
+combed|仔细搜寻
+searched|搜索
+rummaged|翻找
+taking|拿
+having|带有，写有
+posting|张贴
+keeping|保存
+aimed at|旨在
+gone after|追逐
+looked for|寻找
+enquired about|询问
+insist|坚持
+bargain|讨价还价
+disagree|不同意
+compromise|妥协
+recklessly|鲁莽地
+unwittingly|无意地
+intentionally|故意地
+spontaneously|自发地
+turn in|上交
+turn up|出现；调大
+turn out|结果是，证明
+turn over|翻转
+risky|有风险的
+appalling|骇人听闻的
+destructive|破坏性的
+invigorating|使人精力充沛的
+out of the woods|脱离险境
+out of the picture|不再参与
+out of the running|退出竞争
+out of the question|不可能
+recognise|认出
+clear|清楚的
+specific|具体的
+thorough|彻底的
+beneficial|有益的
+minimal|最小限度的
+adequate|足够的
+moderate|适度的
+excessive|过度的
+cut in|插嘴
+effect|效果
+result|结果
+likelihood|可能性
+consequence|后果
+strained|（体力）透支的，紧绷的
+satisfied|满意的
+spectacular|壮观的
+spontaneous|自发的
+carry on|继续
+carry off|成功完成；夺走
+carry out|执行
+carry through|贯彻到底
+mangled|被损毁变形的
+dilapidated|破旧失修的
+remarkable|非凡的
+picturesque|风景如画的
+grief|悲痛
+remorse|懊悔，自责
+compassion|怜悯
+bent backwards|竭尽全力
+let their hair down|放松，无拘无束
+burnt their fingers|吃了亏，吸取教训
+gave the cold shoulder|冷淡对待
+instantly|立刻
+furiously|狂怒地
+excitedly|兴奋地
+relentlessly|不停歇地
+regretful|懊悔的
+worrying|令人担忧的
+gratifying|令人欣慰的
+bent over|弯腰
+leaned back|向后靠
+got prepared|做好准备
+crouched down|蹲下
+zest|热情，兴致
+anxiety|焦虑
+satisfaction|满足
+hopefulness|满怀希望
+joked|开玩笑
+argued|争论
+gossiped|闲聊八卦
+discussed|讨论
+get by|勉强度日
+get round|解决（难题）；绕过
+get away with|侥幸逃脱
+get along with|相处融洽
+stunning|极美的，令人震惊的
+ravishing|极其迷人的
+bedazzling|耀眼的
+rubble|碎石瓦砾
+carnage|大屠杀
+leftovers|剩余物
+wreckage|（失事）残骸
+impatient|不耐烦的
+impulsive|冲动的
+impromptu|即兴的
+immediate|立即的
+attentive|专心的
+abashed|羞愧的
+awkward|尴尬的
+apprehensive|担忧的，不安的
+slipped|滑倒
+dropped|掉下
+plunged|猛跌，坠入
+descended|下降
+disregard|漠视
+indifference|冷漠
+nonchalance|若无其事
+unawareness|无知觉，浑然不知
+flung|猛扔
+swept|卷走，冲走
+nudged|轻推
+bumped|碰撞
+twisted|扭曲的
+falsified|伪造的
+crooked|弯曲的
+magnified|放大的
+unwary|毫无防备的
+unalarmed|不惊慌的
+undeterred|毫不气馁的
+unimpressed|无动于衷的
+deletion|删除
+discharge|排放；解雇
+demolition|拆除（建筑）
+disintegration|瓦解，解体
+come apart|破碎
+come along|进展；过来
+come across|被理解；偶遇
+come around|苏醒；到访
+one piece|完整一块
+two minds|犹豫不决
+a million years|很久很久
+ones and twos|三三两两
+trimmed|修剪
+subsided|消退，减弱
+dissolved|溶解
+weakened|（力量）变弱
+exposed|暴露于
+disclosed|揭露
+concealed|隐藏
+unmasked|揭穿真面目
+think|思考
+suggest|建议
+brainstorm|头脑风暴
+investigate|调查
+spotted|看见，发现
+inspected|检查
+witnessed|目击
+overlooked|忽视
+urgently|紧急地
+deliberately|故意地
+consciously|有意识地
+critically|批判地；危急地
+indifferently|冷漠地
+queried|质疑
+lectured|训斥，说教
+punished|惩罚
+addressed|对……说话
+frugal|节俭的
+lavish|奢华的
+sparing|节约的；少量的
+modest|朴素的；谦虚的
+harmless|无害的
+hazardous|危险的
+unoffending|无冒犯的
+unfavourable|不利的
+evicted|驱逐（出房屋）
+eliminated|淘汰
+discharged|释放；解雇
+disqualified|取消资格
+story|故事
+history|历史
+mystery|谜，神秘事件
+memory|记忆
+clearly|清楚地
+evidently|显然地
+apparently|看来，似乎
+supposedly|据称，据说
+imagined|想象
+concluded|得出结论
+calculated|计算
+anticipated|预料，预想
+usual|平常的
+typical|典型的
+universal|普遍的
+traditional|传统的
+belief|信念
+position|立场
+direction|方向
+perspective|观点，角度
+very|非常
+fairly|相当
+really|真正
+extremely|极其
+burdens|重担，负担
+obstacles|障碍
+disadvantages|劣势
+put up|张贴；举起
+put off|推迟
+put across|讲清楚，使理解
+put through|接通（电话）
+dire|极其糟糕的
+remote|偏远的
+obscure|模糊的；鲜为人知的
+treacherous|（路况）危险的
+briskly|轻快地
+energetically|精力充沛地
+on cloud nine|极度开心
+over the moon|欣喜若狂
+at loggerheads|争执不下
+barking up the wrong tree|找错对象
+amplify|放大（声音）
+enlarge|（尺寸）放大
+magnify|放大（物体）
+escalate|（事态）升级
+triggered|触发，促使
+provoked|激怒
+motivated|激励
+sustain|维持
+comfort|安慰
+encourage|鼓励
+say|说
+affirm|断言
+repeat|重复
+emphasise|强调
+signal|信号
+gesture|手势，动作
+reaction|反应
+expression|表情
+warily|小心翼翼地
+attentively|专心地
+quizzically|疑惑地
+approvingly|赞许地
+takes in|吸收；收留
+takes to|开始喜欢
+takes on|承担；聘用
+takes after|长得像（长辈）
+reprimanded|训斥
+complimented|赞扬
+recommended|推荐
+complemented|补充
+rules|规则
+constraints|约束
+boundaries|界限
+parameters|参数，范围
+anoint|涂油；奉为
+acclaim|盛赞
+aggrieve|使受委屈
+appease|安抚，平息
+eminent|杰出的
+imminent|即将来临的
+dominant|占主导的
+prominent|显著的；著名的
+primarily|主要地
+probably|大概
+perpetually|总是，没完没了
+favoured|受偏爱
+victimised|受欺负
+ostracised|被排挤
+designated|被指定
+doubtful|怀疑的
+cautious|谨慎的
+resentful|愤恨的
+giggling|咯咯笑
+cackling|咯咯大笑
+chortling|开怀大笑
+guffawing|哄然大笑
+disgust|厌恶
+disdain|鄙视
+dismay|惊愕沮丧
+disbelief|难以置信
+toppled|倾倒
+exploded|爆炸
+dismantled|拆卸
+demolished|拆除（建筑物）
+aid|援助
+favour|恩惠
+benefit|益处
+sponsor|赞助方
+paid up|付清
+paid off|得到回报
+paid out|支付大笔钱
+paid back|偿还
+lists|清单
+menus|菜单
+recipes|食谱
+ingredients|食材
+motive|动机
+purpose|目的
+intention|意图
+incentive|激励因素
+hopeless|无望的
+instead|相反
+however|然而
+nevertheless|尽管如此
+consequently|因此
+tickled|挠痒
+jabbed|戳，刺
+pushed|推
+stroked|抚摸
+ran into|偶遇
+ran over|跑向
+ran around|四处跑
+ran towards|朝……跑去
+raise the bar|提高标准
+jump the gun|操之过急
+nip in the bud|防患于未然
+hold your horses|别急，沉住气
+plug|插头
+pull the plug chain|叫停项目链条
+rope|绳索
+strings|细绳
+shortly|不久，立刻
+concurrently|同时发生地
+intermittently|断断续续地
+ambled|缓步闲逛
+strutted|昂首阔步
+plodded|沉重缓慢行走
+bear on|与……有关；施压
+bear up|坚强挺住
+bear out|证实
+bear with|容忍，耐心等候
+conceited|自负的
+compliant|顺从的
+contented|心满意足的
+complacent|自满的，安于现状
+confined|被禁锢的
+detained|被拘留
+restricted|受限制的
+imprisoned|被囚禁
+replacement|替代品
+alternative|替代方案
+return|回报；返回
+stated|陈述
+raised|提出；举起
+hinted|暗示
+promoted|推广，发起
+contribution|捐款，贡献
+subsidy|补贴
+wage|工资
+fee|费用
+sternly|严厉地
+closely|紧密地
+precisely|精确地
+pick at|挑刺；少量吃
+timid|胆小的
+flailing|挥舞手脚的
+intrepid|无畏的，勇敢的
+sympathetic|富有同情心的
+voracious|贪吃的，渴求的
+auspicious|吉利的
+covetous|垂涎的，贪求的
+gratuitous|无偿的；无端的
+calamitous|灾难性的
+momentous|重大的
+dodging a bullet|躲过一劫
+grasping at straws|病急乱投医，抓救命稻草
+falling on deaf ears|充耳不闻
+reading between the lines|读懂言外之意
+ties|纽带，联系
+cords|绳索
+strains|压力，重负
+resentment|怨恨
+civic|城市的；公民的
+rural|乡村的
+rustic|乡土的
+idyllic|田园诗般的
+winner|赢家
+advocate|倡导者
+antagonist|对手，反派
+radically|彻底地，大幅度地
+gradually|逐渐地
+minimally|最低限度地
+held|握住
+retained|保留
+uprooted|被迫搬迁，流离失所
+regulated|受管控的
+barred|禁止；挡住
+curbed|抑制，约束
+prevented|阻止
+obstructed|遮挡，阻碍视线
+annually|每年一次
+biennially|每两年一次
+biannually|一年两次
+perennially|常年地
+keep on|继续做
+keep up|跟上，跟得上
+keep away|远离
+keep around|把……留在身边
+fad|一时流行的风尚
+style|风格
+habit|习惯
+fashion|时尚
+remembrance|纪念；回忆
+recollection|记忆，回想
+reminiscence|怀旧回忆
+retention|记忆力；留存
+vigorously|用力地
+thoroughly|彻底地
+consistently|一贯地
+connected|相联系的
+combined|结合的
+blended|混合的
+rooted|植根于
+easily|轻易地
+possibly|有可能
+certainly|毫无疑问地
+doubtfully|怀疑地
+uneasiness|不安
+restlessness|焦躁不安
+hopelessness|绝望
+urged|极力劝说
+begged|乞求
+requested|礼貌请求
+earnestly|认真地
+grudgingly|不情愿地，勉强地
+abrupt|突然的，戛然而止的
+eventful|多事的
+unrealistic|不切实际的
+astounding|令人震惊的
+beyond the call of duty|超出职责
+tour|巡回
+time|时间
+care|关心
+put in|投入（时间精力）
+put down|写下；镇压
+put aside|把……放到一边，搁置分歧
+enlisted|谋求（帮助）；征募
+enrolled|注册入学
+mustered|鼓起（勇气）
+volunteered|自愿做
+antique|古老的
+charming|迷人的，古雅可爱的
+run-down|破败失修的
+area|区域，场地
+zone|地带
+garden|花园
+neighbourhood|街坊社区
+burgled|遭入室盗窃
+wrecked|遭到毁坏
+vandalised|遭蓄意破坏
+hiding|藏匿
+sufficient|充足的
+authentic|真实的
+hospitable|好客的
+generous|慷慨的
+selfish|自私的
+greedy|贪婪的
+stingy|吝啬小气的
+trauma|精神创伤
+awareness|意识
+discernment|洞察力
+berates|斥责
+reveres|崇敬，敬重
+ostracises|排挤
+empowers|赋予权力
+intangible|无形的
+incoherent|语无伦次的
+insufficient|不足的
+bring in|引进
+bring up|提出；抚养
+bring out|使显现
+bring about|促成，带来
+diversion|改道，绕行
+distraction|使人分心的事物
+digression|离题
+disturbance|骚乱干扰
+take|拿取
+reap|收获，获取（好处）
+extract|提取，榨取
+procure|设法获得
+yield|产生（结果）
+cause|造成
+submit|提交，屈服
+one year|一年
+ten years|十年
+twenty years|二十年
+one hundred years|一百年
+signed in|签到
+signed on|签约受雇
+signed up|报名参加，招募
+signed off|签字结束
+entirely|完全地
+crucially|至关重要地
+naturally|自然而然地
+unnerving|令人心神不安的
+exasperating|令人恼火的
+demoralising|令人士气低落的
+discouraging|令人沮丧泄气的
+overflowing|泛滥溢出的
+overarching|包罗万象的
+overpowering|浓烈强烈，令人难以承受
+overshadowing|使黯然失色
+took on|承担；聘用
+took up|开始从事；占据
+took off|（事业）腾飞；起飞
+took away|拿走
+shielded|被防护遮挡
+screened|接受筛查；检查
+segregated|被隔离分开
+safeguarded|被保护
+dispute|争执
+distortion|扭曲
+staggered|摇摇晃晃，蹒跚行走
+scampered|蹦蹦跳跳快跑
+sharp|尖锐响亮的
+distinct|清晰分明的
+inaudible|听不见的
+jolt|震动，颠簸
+thump|重击砰砰声
+collision|碰撞
+vibration|震动
+viewing|观看
+guarding|看守，守护
+checking|检查
+observing|观察
+access|通道；使用权
+avenue|大道；途径
+entrance|入口
+admission|准许进入；录取
+protest|抗议
+objection|反对意见
+accusation|指控，指责
+conspiracy|阴谋
+threw in|投入；附赠
+threw off|摆脱；甩掉
+threw out|扔掉；否决
+threw away|丢掉；错失（机会）
+lift|提起
+raise|抬高
+push|推动
+mere|仅仅的
+scarce|稀缺的
+meagre|微薄（薪资）
+wondered|思索，琢磨
+decided|决定
+contemplated|仔细思索，深思
+disallow from|不准许
+disapprove of|不赞成，不认同
+disconnect from|断开联系
+disregard for|漠视，无视
+routinely|例行地，惯常地
+sporadically|零星偶尔地
+irregularly|不规律地
+unafraid|无所畏惧的
+unrivalled|无与伦比的
+unsure|没有把握的
+unwavering|坚定不移的
+hurriedly|仓促急忙地
+fell in|塌陷；集合
+fell off|脱落；下降
+fell down|摔倒，倒塌
+scrapped|废弃，作废
+cancelled|取消
+amusement|消遣，好笑
+desperation|绝望
+exasperation|恼怒
+bewilderment|困惑不解
+title|标题
+caption|图片说明文字
+footnote|脚注
+headline|新闻大标题
+paranoid|多疑偏执的
+meticulous|一丝不苟的
+fortune|财富，运气
+prosperity|繁荣昌盛
+accomplishment|成就
+acknowledgement|认可，致谢
+tricked|欺骗，哄骗
+trained|训练
+tempted|引诱，哄诱
+threatened|威胁恐吓
+renewed|更新的
+animated|使鲜活，赋予生气
+invigorated|使精力充沛
+enlightened|启发开导
+grew|增长
+soared|飙升，猛涨
+multiplied|成倍增加
+escalated|逐步升级
+local|本地的
+global|全球的，全世界的
+national|全国的
+regional|地区性的
+harm|伤害
+hamper|妨碍，拖累
+alleviate|减轻（痛苦）
+aggravate|使恶化，加重
+shyly|害羞地
+bashfully|腼腆地
+haughtily|傲慢地
+confidently|自信地
+broke in|打断（谈话），闯入
+broke out|爆发
+broke from|挣脱
+broke away|脱离逃走
+fertile|肥沃的
+frivolous|轻浮无聊的
+off the cuff|即兴随口
+off the hook|摆脱责罚，脱身
+off the leash|不受约束
+off the charts|创纪录的
+indifferent|漠不关心的
+unimportant|不重要的
+unavoidable|不可避免的
+incomprehensible|难以理解的
+first|首次的，最初的
+last|最后的
+recent|最近的
+dusk|黄昏
+noon|正午
+sunrise|黎明，日出
+midnight|午夜
+led|引领
+hindered|阻碍
+discouraged|使气馁
+loyalty|忠诚
+hostility|敌意
+aversion|厌恶，反感
+fondness|喜爱，嗜好
+criticised|批评
+penalised|处罚
+visualised|想象，设想
+scrutinised|仔细审阅，细看
+appalled|惊骇，大为震惊
+awestruck|肃然起敬的
+disordered|混乱无序的
+disoriented|迷失方向的
+preference|偏好
+emphasis|重点，强调
+fulfillment|成就感，完成
+priority|优先事项
+nonchalantly|若无其事地
+hysterically|歇斯底里地，狂笑
+agitatedly|焦躁不安地
+casually|随意地
+pass up|放弃，错失（机会）
+pass out|昏倒；分发
+pass over|不予考虑，跳过
+pass down|代代相传
+stationery|文具
+motionless|一动不动的
+tense|紧张的
+alarming|令人担忧的
+upsetting|令人难过痛心的
+offensive|冒犯性的
+watched|注视，观察
+detected|察觉发现
+monitored|监视，留意
+presently|目前；不久
+subsequently|随后，后来
+instantaneously|即刻，一瞬间
+pleasant news|令人愉快的消息
+shocking news|令人震惊的消息
+satisfying news|令人满意的消息
+unbelievable news|难以置信的消息
+fell for|上当；爱上
+deterrent|威慑物，震慑
+restriction|限制规定
+hindrance|妨碍，阻碍物
+intensely|强烈地
+profusely|大量地
+meticulously|一丝不苟地，精细地
+called it a day|到此收工
+sat on the fence|持观望态度，骑墙
+covered their tracks|掩盖踪迹
+left no stone unturned|千方百计，不遗余力
+allay|减轻（恐惧忧虑）
+pacify|安抚，使平静
+relieve|缓解
+subdue|制服，压制
+intuitively|凭直觉地
+hesitantly|犹豫地
+cautiously|小心谨慎地
+raging|暴怒的
+hurried|匆忙的
+confused|困惑的
+hysterical|歇斯底里的，失控的
+barged|闯入
+charged|猛冲
+stormed|怒气冲冲闯进去
+scrambled|仓促乱跑
+admired|钦佩
+endorsed|公开支持，背书
+commended|赞扬，嘉奖
+warmth|温暖
+tenderness|温柔温情
+woefully|悲伤地
+discreetly|谨慎小心地
+impulsively|冲动地
+conveniently|方便地
+broke up|分手；解散
+broke off|突然中断（讲话）
+slink|偷偷溜走
+ramble|漫无边际闲聊；漫步
+wander|闲逛游荡
+meander|蜿蜒闲逛
+exacting|严苛的，高要求的
+acceptable|可接受的
+reasonable|合理的
+conventional|传统惯例的
+delight|喜悦
+respite|喘息，短暂休憩
+keen|热切的
+frequent|频繁的
+potential|潜在的
+reduce|减少
+present|造成，带来（风险）；呈现
+encounter|遭遇
+contact|接触
+connection|联系
+association|关联，协会
+acquaintance|熟人
+task|任务
+effort|努力，尝试
+survey|调查
+episode|片段，事件
+stern|严厉的
+similar|相似的
+recurrent|反复出现的
+redundant|多余的
+strictly|严格地
+smoothly|顺利地
+constantly|持续不断地
+rigorously|严苛地
+break a leg|祝好运（习语）
+turn a blind eye|视而不见
+get out of hand|失控
+jump out of my skin|吓一大跳
+reeling|眩晕踉跄
+fainting|昏倒
+faltering|步履踉跄
+hopping|蹦跳
+tolerable|可容忍的
+advisable|明智可取的
+permissible|可准许的
+compulsory|强制的，必须做的
+worried|担忧的
+terrified|受惊吓的
+helpless|无助的
+ashamed|羞愧的
+the first|第一名
+the best|最好的
+the tallest|最高的
+the winner|获胜者
+as he so wished|如他所愿
+as long as he could|只要他可以
+as much as he could|尽其所能
+as frequently as possible|尽可能频繁地
+indolent|懒惰的
+arrogant|傲慢的
+unintelligent|愚笨的
+unjustly cruel|蛮横残暴的
+abruptly|突然地
+sneakily|偷偷摸摸地
+unexpectedly|出乎意料地`;
+const RAW_P4 = `
+bland|平淡的
+ghastly|可怕的
+delicious|美味的
+aromatic|芳香的
+return|返回
+retake|重考
+receive|收到
+retrieve|取回
+purse|钱包
+suitcase|手提箱
+briefcase|公文包
+backpack|背包
+bad egg|坏蛋
+jack of all trades|万事通
+cat on hot bricks|热锅上的蚂蚁
+snake in the grass|潜伏的敌人
+acts|法案
+laws|法律
+rules|规则
+notices|告示
+fair|公平的
+light|明亮的
+pale|苍白的
+pink|粉红色的
+image|图像
+imitation|模仿
+impression|印象
+imagination|想象力
+racing|比赛
+revising|修订
+reaching|达到
+rehearsing|排练
+called on|拜访
+called up|征召
+called for|要求
+called off|取消
+keeps to|遵守
+keeps on|继续
+keeps off|不接近
+keeps from|克制
+mixed|混合
+dissolved|溶解
+separated|分离
+evaporated|蒸发
+lesson|课程
+donation|捐赠
+campaign|活动
+conservation|保护
+float|漂浮
+loiter|闲逛
+crawl|爬行
+slither|滑行
+neglected|被忽视的
+adaptable|适应性强的
+aggressive|有攻击性的
+enthusiastic|热情的
+victims|受害者
+witnesses|证人
+spectators|观众
+participants|参与者
+melted|融化的
+disappeared|消失的
+thirsty|口渴的
+satisfied|满意的
+famished|极度饥饿的
+exhausted|精疲力竭的
+pod|一群
+bevy|一群
+class|班级
+brood|一窝
+took in|领会
+took on|承担
+took off|起飞
+took out|取出
+bill|账单
+fee|费用
+ticket|票
+receipt|收据
+excite|使兴奋
+inspire|激励
+puzzle|使困惑
+amuse|逗乐
+sincere|真诚的
+patient|耐心的
+diligent|勤奋的
+persistent|坚持的
+food|食物
+cutlery|餐具
+materials|材料
+ingredients|原料
+relieved|如释重负的
+surprised|惊讶的
+contented|满足的
+asked|询问
+invited|邀请
+offered|提供
+advised|建议
+myself|我自己
+himself|他自己
+ourselves|我们自己
+themselves|他们自己
+bang|重击
+crash|碰撞
+splash|飞溅
+smash|打碎
+crept|爬行
+limped|跛行
+strolled|散步
+shuffled|拖着脚走
+honest|诚实的
+inspiring|鼓舞人心的
+unusual|不寻常的
+encouraging|鼓励人的
+price|价格
+saving|储蓄
+expense|开支
+total|总计
+entire|整个的
+thorough|彻底的
+complete|完整的
+edited|编辑过的
+written|书面的
+illustrated|有插图的
+reviewed|审查过的
+pillar|柱子
+cabinet|橱柜
+window|窗户
+all ears|全神贯注地听
+in hot water|陷入困境
+the apple of his eye|他的掌上明珠
+turning over a new leaf|改过自新
+experiment|实验
+competition|比赛
+performance|表演
+announcement|公告
+murky|黑暗的
+cooling|冷却的
+gloomy|阴暗的
+sparkling|闪闪发光的
+erased|擦除
+grabbed|抓住
+vacuumed|用吸尘器打扫
+disinfected|消毒
+wilful|任性的
+careful|仔细的
+deceitful|欺骗的
+resentful|愤恨的
+fleet|舰队
+deck|甲板
+panel|面板
+bouquet|花束
+sit on the fence|保持中立
+lead by the nose|牵着鼻子走
+bite the hands that feed you|恩将仇报
+put the cart before the horse|本末倒置
+lunge|猛冲
+scoot|疾走
+ramble|漫步
+saunter|闲逛
+consistent|一致的
+resistant|抵抗的
+insistent|执着的
+looked up|查找
+looked for|寻找
+looked into|调查
+looked after|照顾
+rang|响了
+rings|响铃
+has rung|已经响过
+is ringing|正在响
+fly|飞
+flew|飞过
+flies|飞行
+are flying|正在飞
+captured|捕获
+collected|收集
+controlled|控制
+confiscated|没收
+teased|取笑
+whined|抱怨
+grinned|咧嘴笑
+frowned|皱眉
+diary|日记
+report|报告
+directory|目录
+handbook|手册
+plan|计划
+route|路线
+location|位置
+destination|目的地
+amazed|惊讶的
+amused|被逗乐的
+annoyed|恼怒的
+ashamed|羞愧的
+loyal|忠诚的
+daring|大胆的
+helpful|乐于助人的
+curious|好奇的
+read|阅读
+reads|阅读
+is reading|正在阅读
+was reading|曾经在阅读
+need|需要
+might|可能
+would|将会
+should|应该
+solving|解决
+conducting|进行
+researching|研究
+investigating|调查
+viewers|观众
+criminals|罪犯
+suspects|嫌疑犯
+slowly|缓慢地
+promptly|迅速地
+hesitantly|犹豫地
+reluctantly|不情愿地
+rim|边缘
+brim|边缘
+brink|边缘
+edge|边缘
+in broad daylight|光天化日之下
+in the nick of time|在关键时刻
+at the eleventh hour|在最后时刻
+once in a blue moon|千载难逢
+turned in|上交
+turned up|出现
+turned out|结果是
+turned over|翻倒
+recipe|食谱
+equipment|设备
+scuffled|扭打
+scorched|烧焦
+scrunched|揉皱
+scampered|蹦跳
+limited|有限的
+admitted|被承认的
+prohibited|被禁止的
+obstructed|被阻碍的
+cheerful|愉快的
+cautious|谨慎的
+concerned|关心的
+came in|进入
+came to|恢复
+came up|出现
+came down|下降
+knit|编织
+build|建造
+stamp|盖章
+weave|编织
+slept|睡过
+sleeps|睡觉
+has slept|已经睡过
+is sleeping|正在睡觉
+visit|访问
+visited|访问过
+was visiting|曾经在访问
+have visited|已经访问过
+take|拿
+will take|将拿
+have taken|已经拿
+were taking|曾经在拿
+evicted|驱逐
+expelled|开除
+escaped|逃脱
+evacuated|疏散
+begged|乞求
+pleaded|恳求
+apologised|道歉
+complained|抱怨
+chided|责骂
+shouted|喊叫
+approved|批准
+commended|表扬
+as brave as a lion|勇猛如狮
+as happy as a lark|快乐如云雀
+as quick as lightning|快如闪电
+as stubborn as a mule|固执如骡
+floods|洪水
+famine|饥荒
+infection|感染
+diseases|疾病
+televised|电视转播
+published|出版
+composed|创作
+performed|表演
+is showing|正在展示
+has shown|已经展示
+showed|展示过
+shows|展示
+buy|买
+bought|买过
+was buying|曾经在买
+have bought|已经买过
+gentle|温柔的
+polite|礼貌的
+considerate|体贴的
+menu|菜单
+manual|手册
+schedule|时间表
+stung|蜇伤
+struck|打击
+wounded|受伤
+poisoned|中毒
+exactly|精确地
+rightly|正确地
+correctly|正确地
+completely|完全地
+wind|风
+drought|干旱
+storm|风暴
+blizzard|暴风雪
+stiff|僵硬的
+sturdy|结实的
+heavy|重的
+powerful|强大的
+judge|法官
+coach|教练
+umpire|裁判员
+referee|裁判
+fairness|公平
+teamwork|团队合作
+determination|决心
+sportsmanship|体育精神
+angry|生气的
+upset|沮丧的
+frightened|受惊吓的
+disappointed|失望的
+cried|哭泣
+instructed|指示
+mumbled|嘟囔
+requested|请求
+sign up|注册
+sign in|登录
+sign off|签退
+sign over|签署转让
+take sides|偏袒一方
+get the ball rolling|开始行动
+see eye to eye|意见一致
+put on a brave front|强装勇敢
+humble|谦逊的
+grateful|感激的
+courteous|有礼貌的
+thoughtful|体贴的
+called out|叫喊
+bored|无聊的
+clinked|叮当作响
+softened|软化
+trip|旅行
+slip|滑倒
+skid|打滑
+move|移动
+peer|窥视
+view|观看
+watch|观看
+examine|检查
+guest|客人
+visitor|访客
+passer-by|路人
+passenger|乘客
+jealous|嫉妒的
+suspicious|怀疑的
+protective|保护的
+located|定位
+cleared|清除
+disrupted|扰乱
+festival|节日
+ceremony|仪式
+celebration|庆祝活动
+presentation|展示
+turn to|求助于
+turn in|上交
+turn over|翻过来
+turn down|拒绝
+clumsy|笨拙的
+drowsy|昏昏欲睡的
+awkward|笨拙的
+furious|狂怒的
+anxious|焦虑的
+slid|滑落
+slipped|滑倒
+stepped|踏
+stomped|跺脚
+audience|观众
+onlookers|旁观者
+competitors|参赛者
+strived|努力
+sieved|筛选
+shoved|猛推
+swerved|突然转向
+ignorant|无知的
+ferocious|凶猛的
+ungrateful|忘恩负义的
+fiery|炽热的
+bizarre|奇异的
+chaotic|混乱的
+devastating|毁灭性的
+resentment|怨恨
+predicament|困境
+embarrassment|尴尬
+accomplishment|成就
+cowed|恐吓
+loathed|厌恶
+numbed|麻木
+discouraged|气馁
+oven|烤箱
+freezer|冰柜
+toaster|烤面包机
+cupboard|橱柜
+paws|爪子
+claws|爪子
+beaks|喙
+hooves|蹄
+lowest|最低的
+highest|最高的
+deepest|最深的
+heaviest|最重的
+untied|解开
+unrolled|展开
+unlocked|解锁
+unwrapped|拆开包装
+terrified|恐惧的
+embarrassed|尴尬的
+rattle|发出咔嗒声
+sway|摇摆
+bounce|弹跳
+joyous|快乐的
+negligent|疏忽的
+generous|慷慨的
+hauled|拖拽
+collided|碰撞
+skidded|打滑
+snapped|折断
+inspectors|检查员
+hollered|大喊
+muttered|嘟囔
+squeaked|尖叫
+whispered|低语
+access|访问
+assess|评估
+achieve|实现
+put in|放入
+put on|穿上
+put up|搭起
+put off|推迟
+alarming|令人担忧的
+mystical|神秘的
+miraculous|奇迹般的
+spectacular|壮观的
+review|回顾
+register|登记
+recollect|回忆
+recognise|认出
+fled|逃跑
+ambled|缓行
+trudged|跋涉
+sprinted|冲刺
+motorists|驾车者
+customers|顾客
+commuters|通勤者
+pedestrians|行人
+gazed|凝视
+glinted|闪烁
+glanced|瞥见
+glimpsed|一瞥
+warily|警惕地
+excitedly|兴奋地
+carelessly|粗心地
+frantically|疯狂地
+athletes|运动员
+journalists|记者
+performers|表演者
+supporters|支持者
+strict|严格的
+observant|观察力敏锐的
+understanding|理解人的
+step in|介入
+step up|提高
+step out|出去
+step down|下台
+adapt|适应
+abuse|滥用
+acquire|获得
+innocent|无辜的
+infamous|声名狼藉的
+indignant|愤慨的
+inquisitive|好奇的
+instructing|指导
+murmuring|低语
+threatening|威胁
+interrogating|审问
+frail|虚弱的
+weak|虚弱的
+fragile|脆弱的
+bystanders|旁观者
+vain|虚荣的
+proud|骄傲的
+arrogant|傲慢的
+snobbish|势利的
+appliances|电器
+instructions|说明
+accessories|配件
+burst|爆裂
+spoilt|溺爱
+cracked|破裂
+arranged|安排
+displayed|展示
+decorated|装饰
+organised|组织
+filthy|肮脏的
+smooth|光滑的
+attractive|有吸引力的
+fiddled|摆弄
+flickered|闪烁
+fumbled|摸索
+frolicked|嬉戏
+attacks|攻击
+bruises|瘀伤
+injuries|伤害
+frugal|节俭的
+stingy|吝啬的
+thrifty|节俭的
+spendthrift|挥霍者
+theatre|剧院
+nursery|托儿所
+stadium|体育场
+laboratory|实验室
+faded|褪色
+crumpled|起皱
+splattered|溅污
+casualties|伤亡者
+eyewitnesses|目击者
+paramedics|医护人员
+startled|惊吓的
+excited|兴奋的
+routine|常规的
+familiar|熟悉的
+common|常见的
+well-known|众所周知的
+sincerely|真诚地
+anxiously|焦虑地
+profusely|大量地
+zealously|热情地
+drains|排水沟
+puddles|水坑
+fountains|喷泉
+reservoirs|水库
+jogged|慢跑
+championship|冠军
+spoke|说话
+screaming|尖叫
+squeaking|吱吱叫
+screeching|发出刺耳声
+stammering|口吃
+dry|干的
+spicy|辛辣的
+greasy|油腻的
+browse|浏览
+analyse|分析
+observe|观察
+debris|碎片
+leftover|剩菜
+garbage|垃圾
+greenery|绿植
+tree|树
+bush|灌木
+plant|植物
+shrub|灌木丛
+aisle|过道
+alley|小巷
+track|小径
+corridor|走廊
+gingerly|小心翼翼地
+recklessly|鲁莽地
+inconsistently|不一致地
+ways|方法
+forms|形式
+benefits|好处
+tiring|累人的
+satisfactory|令人满意的
+complicated|复杂的
+disappointing|令人失望的
+detect|察觉
+witness|目击
+revealed|揭示
+exhibited|展览
+demonstrated|演示
+support|支持
+attention|注意力
+permission|允许
+acceptance|接受
+serious|严肃的
+ambitious|有雄心的
+dangerous|危险的
+adventurous|爱冒险的
+herself|她自己
+mule|骡子
+band|一伙
+troupe|剧团
+peeked|窥视
+spotted|发现
+squinted|眯眼看
+lift a finger|帮忙
+keep your eyes peeled|保持警惕
+live from hand to mouth|勉强糊口
+goodness|善良
+frankness|坦率
+weakness|弱点
+awareness|意识
+scurried|疾走
+wandered|漫步
+quietly|安静地
+sneakily|偷偷地
+gracefully|优雅地
+suspiciously|怀疑地
+outline|概述
+account|描述
+description|描写
+explanation|解释
+intrude|侵入
+interfere|干涉
+interrupt|打断
+intersect|相交
+bellowed|吼叫
+stammered|口吃
+convinced|说服
+threatened|威胁
+replace|替换
+keenly|敏锐地
+curiously|好奇地
+dejectedly|沮丧地
+vacation|假期
+visitation|探望
+expedition|远征
+usually|通常
+instantly|立即
+gradually|逐渐
+eventually|最终`;
+const RAW_P3 = `
+a bunch of keys|一串钥匙
+a hearty meal|一顿丰盛的饭菜
+a loaf of bread|一条面包
+abandon|放弃
+abandon a plan|放弃计划
+accept|接受
+accidentally|不小心地
+accompany|陪伴
+achieve a goal|实现目标
+act of kindness|善举
+active|活跃的
+acute|敏锐的
+acute sense of hearing|敏锐的听觉
+adjust|调整
+admire|钦佩；欣赏
+admission|入场；入场费
+adopt|收养
+adopt a dog|领养一只狗
+adoptive parents|养父母
+adorable|可爱的
+adult|成年人
+adventure|冒险
+advertisement|广告
+advise|劝告；建议
+affectionate|充满爱意的
+affordable|负担得起的
+after all|毕竟；原来
+against|反对
+aggressive|好斗的
+agreeable|令人愉快的；乐于同意的
+aim|目的
+alarm|使惊慌
+album|相册
+alert|提醒；警告；警觉的
+all by oneself|独自；靠自己
+allow|允许
+amaze|使惊奇
+amazing|令人惊奇的；令人惊叹的
+amount|数量
+amused|觉得好笑的
+announcement|通知；广播
+annoyed|恼怒的
+anxious|焦急的
+anxiously|焦急地
+apologise|道歉
+apparatus|仪器；装置
+appreciate|感激；欣赏
+approach|走近
+arch one's eyebrows|扬起眉毛
+artist|艺术家
+artwork|艺术作品
+as blind as a bat|视力极差；像蝙蝠一样看不见
+as busy as a bee|像蜜蜂一样忙碌
+as fierce as a lion|像狮子一样凶猛
+as graceful as a swan|像天鹅一样优雅
+as hungry as a bear|像熊一样饥饿
+as proud as a peacock|像孔雀一样骄傲
+as timid as a mouse|像老鼠一样胆小
+as wise as an owl|像猫头鹰一样聪明
+ascend|往上爬；上升
+ashamed|羞愧的
+assignment|作业
+astronaut|宇航员
+at a time|一次；每次
+at dawn|在黎明时
+at the last minute|在最后一刻
+attack|攻击
+attempt|尝试
+attraction|吸引人的项目
+attractive|有吸引力的
+audience|观众
+author|作者
+automatic|自动的
+available|可获得的；可使用的
+award|奖项
+badge|徽章
+badly|非常；迫切地
+bake|烘烤
+bare-footed|赤脚的
+battery pack|电池组
+be admitted to hospital|住院
+be blessed with|有幸得到
+be interested in|对……感兴趣
+beamed|眉开眼笑
+beaming|笑容满面的
+beehive|蜂巢
+beetle|甲虫
+beg|乞求
+belong to|属于
+beneath|在……下面
+bestseller|畅销书
+betray|背叛
+beyond|超过
+bite|咬
+blessed|受到祝福的；有幸的
+blissful|极幸福的
+block|阻挡
+board a bus|上公共汽车
+boast|吹嘘
+bond|建立感情
+booming|隆隆声
+booth|摊位
+borrow|借入
+bountiful|丰富的；充足的
+bowl|碗
+branch|树枝
+breathtaking|令人惊叹的
+brick|砖块
+brochure|宣传小册子
+bruise|瘀青
+bundle up|捆成一束
+burglar|入室盗窃者
+busker|街头艺人
+buzz with excitement|兴奋不已
+by themselves|他们独自地
+cactus|仙人掌
+caffeine|咖啡因
+calm|冷静的；平静的
+campsite|露营地
+canteen|食堂
+canvas|画布
+capture|捕捉；拍摄
+cardboard|硬纸板
+carelessly|粗心地
+carnival|嘉年华；游乐活动
+cast a shadow|投下影子
+category|类别
+cave|洞穴
+celebrate|庆祝
+celebration|庆祝活动
+certificate|证书
+challenging|有挑战性的
+change one's mind|改变主意
+charge into|冲进
+chase|追赶
+chase away|赶走
+chatter|喋喋不休地说
+check on|查看情况
+cheer|欢呼；加油
+cheerful|开朗的；愉快的；乐观的
+cheetah|猎豹
+chef|厨师
+chemical|化学物质
+chess set|一副国际象棋
+chickenpox|水痘
+chuckled|轻声笑了起来
+claim|声称
+clap|鼓掌
+close-knit|关系亲密的
+cloth|布
+clumsily|笨手笨脚地
+clutter|杂乱的东西
+coach|教练
+cockroach|蟑螂
+collect|收集
+colony|群体；群落
+comforted|受到安慰的
+commend|表扬
+comment|评论
+communicate|交流
+companion|伙伴
+compassion|同情心
+compete against|与……竞争
+competition|比赛
+competitor|参赛者
+complain|抱怨
+complaint|抱怨
+complete|完成
+concerned|担心的；在意的
+concerned about|担心
+confident|自信的
+confused|困惑的
+congratulate|祝贺
+conscientious|认真负责的
+consider|考虑
+considerate|体贴的
+console|安慰
+construction site|建筑工地
+contagious|有传染性的
+contain|含有
+contented|满足的
+contest|竞赛
+continue|继续
+corner|把……逼入角落
+corridor|走廊
+courageous|勇敢的
+cousin|堂（表）兄弟姐妹
+crawl|爬行
+creation|创作；作品
+creative|有创意的；有创造力的
+creativity|创造力
+creature|生物；动物
+cub|幼兽
+cuddly|适合搂抱的
+curious|好奇的
+cutlery|餐具（刀、叉、匙等）
+damage|损坏
+dare|敢于
+day by day|一天天地
+delicious|美味的
+delighted|非常高兴的
+deliver|递送
+dentist|牙医
+desperately|迫切地；非常渴望地
+despite|尽管
+destination|目的地
+destroy|破坏；摧毁
+determined|下定决心的
+dictionary|词典
+diligent|勤奋的
+diligently|勤奋地
+dirt|污垢
+disappear|消失
+disappointed|失望的
+discouraged|灰心的
+discover|发现
+disease|疾病
+dish|菜肴
+dispenser|分配器；取用装置
+display|展示；陈列
+dissatisfied|不满意的
+distance|距离
+donate|捐赠
+doorbell|门铃
+drenched|浑身湿透的
+drought|干旱
+dustbin|垃圾桶
+duty|职责
+eagle|鹰
+earn|赚取
+earn money|赚钱
+easel|画架
+edge|边缘
+effect|影响
+effort|努力
+elderly|年老的
+enclosure|围栏；圈养区
+encourage|鼓励
+engrossed|全神贯注的
+engrossed in|专心于
+enquiry|询问；咨询
+ensure|确保
+enthusiastically|热情地
+entire|整个的
+environment|环境
+equal|相等的
+equipment|设备；用具
+escape|逃脱
+especially|尤其
+event|活动；事件
+eventually|最终
+evil|邪恶的
+excellent|优秀的；极好的
+excited|兴奋的
+exclaim|惊呼
+exhausted|筋疲力尽的
+exhibition|展览
+expect|预料
+expensive|昂贵的
+experience|经历；经验
+explanation|解释
+explore|探索
+extremely|极其；非常
+eyebrow|眉毛
+eyes lit up|眼睛一亮
+eyesight|视力
+faint|虚弱的；快要晕倒的
+faithful|忠诚的
+famous|著名的
+fan-like|像扇子一样的
+fascinated|着迷的
+fascinating|迷人的；引人入胜的
+favourite|最喜爱的
+fearless|无所畏惧的
+ferocious|凶猛的
+fiddle|小提琴
+fierce|猛烈的；凶猛的
+find out|查明
+fire alarm|火警警报
+fish out|捞出
+fishing net|渔网
+flash|闪现；一闪而过
+flat|公寓；组屋
+flight|飞行；一群飞鸟
+flock|一群（鸟或羊）
+flour|面粉
+folk|人们
+folks|人们
+follow orders|服从命令
+fondly|充满爱意地
+food package|食品包裹
+footsteps|脚步声
+for the sake of|为了
+forgetful|健忘的
+forgive|原谅
+fork|叉子
+fortunate|幸运的
+fragile|易碎的
+frail|虚弱的
+frantically|慌乱地
+free of charge|免费的
+front row|前排
+frown|皱眉
+frowned|皱起眉头
+frustrated|沮丧的；懊恼的
+fungus|真菌
+fur|动物的毛
+furious|非常愤怒的
+galaxy|星系
+gather|收集
+gather materials|收集材料
+generous|慷慨的
+gentle|轻柔的；温和的
+get married|结婚
+giggled|咯咯地笑了起来
+gingerly|小心翼翼地
+give out|分发
+give up|放弃
+gladly|乐意地
+glare|怒视
+go through|仔细查看
+goodie bag|礼品袋
+grab|抓住
+gracefully|优雅地
+graciously|礼貌而亲切地
+gradually|逐渐地
+grain|谷物
+grains|谷粒
+grasshopper|蚱蜢
+grassland|草原
+grateful|感激的
+gratefully|感激地
+greedy|贪婪的
+greet|打招呼
+groan|呻吟
+growl|低吼
+grumble|抱怨；嘟囔
+guppy|孔雀鱼
+habitat|栖息地
+hamster|仓鼠
+hand sanitiser|洗手消毒液
+hardworking|勤劳的
+harmful|有害的
+headscarf|头巾
+heal|愈合
+healthy|健康的
+heartbeat|心跳
+hearty meal|丰盛的一餐
+heavy|沉重的
+heed the advice|听从劝告
+helmet|头盔
+hesitation|犹豫
+highlight|亮点；精彩部分
+hiking|徒步旅行
+homeless|无家可归的
+hoot|猫头鹰的叫声
+humbly|谦卑地
+hunger|饥饿
+hunt|猎捕
+hurriedly|匆忙地
+ideal|理想的
+ignore|忽视；不理会
+imagination|想象力
+immediately|立即
+impatient|不耐烦的
+impossible|不可能的
+impress|给……留下深刻印象
+impressively|令人印象深刻地
+in a flash|转眼间
+in action|在活动中；在行动中
+in case|以防
+in charge of|负责
+in dismay|惊愕地；沮丧地
+in good health|身体健康
+in horror|惊恐地
+in hot soup|陷入麻烦
+in the wild|在野外
+incessantly|不停地
+independently|独立地
+injured|受伤的
+innocently|无辜地
+inquisitive|好奇的
+insect|昆虫
+inspect|检查
+instantly|立即
+instead|代替；反而
+instruct|指示；吩咐
+instrument|乐器；仪器
+intelligence|智力
+intelligent|聪明的
+interested in|对……感兴趣
+intruder|闯入者
+invention|发明
+invincible|不可战胜的
+invite|邀请
+iron|熨烫
+jaw|颌；下巴
+jaw dropped|惊讶得张开嘴
+jealous|嫉妒的
+jiggle|轻轻快速摇动
+jog|慢跑
+joyfully|快乐地
+judge|评委；裁判
+judging criteria|评判标准
+keen|热切的；渴望的
+kindly|亲切地
+kindness|善良；善意
+knee-deep|深及膝盖的
+kneel|跪下
+knock off|碰落
+land on|降落在……上
+lap|大腿上方（坐着时）
+lead to|导致
+leap|跳跃
+leap forward|向前跳
+leave in peace|不打扰
+lighthouse|灯塔
+lighthouse keeper|灯塔管理员
+limited slots|名额有限
+lioness|母狮
+litter|垃圾；乱扔垃圾
+litterbug|乱丢垃圾的人
+lively|活泼的；热闹的
+local|当地的
+locate|找到；确定位置
+lock|锁上
+lonely|孤独的
+long for|渴望
+long-awaited|期待已久的
+longingly|渴望地
+look after|照顾
+look for|寻找
+look forward to|期待
+look into|调查；查看
+look out for|照顾；留意
+look up|查阅
+lose track of|失去……的踪迹
+lower|低下；降低
+loyal|忠诚的
+lyrics|歌词
+machine|机器
+magazine|杂志
+mainly|主要地
+make a difference|带来改变
+make a dream come true|实现梦想
+mammal|哺乳动物
+manage to|设法做到
+marriage|婚姻
+match|比赛
+materials|材料
+mean|刻薄的
+medical bill|医疗账单
+menacingly|威胁地；凶狠地
+mess|一团糟
+mildly|轻微地；温和地
+mind|介意
+mischievous|调皮的
+miserable|痛苦的；非常难过的
+misfortune|不幸；厄运
+missing|不见的；丢失的
+mouth agape|嘴巴张得大大的
+move|棋步；动作
+mural|壁画
+murmuring|低语声；轻柔的响声
+musician|音乐家
+mutter|低声嘟囔
+nasty|恶劣的；令人讨厌的
+nearby|附近的
+needy|贫困的；需要帮助的
+neighbourhood|邻里；社区
+nervous|紧张的
+nervousness|紧张不安
+nest|鸟巢
+newspaper|报纸
+nibble|小口啃食
+nod|点头
+notice|注意到
+obey|服从
+observe|观察
+occur|发生
+odour|气味（多指臭味）
+offer|主动提出
+officer|官员；工作人员
+on duty|值班
+on land|在陆地上
+on one's own|独自地
+opening|开口
+operation|手术
+opponent|对手
+orderly manner|有秩序的方式
+ounce|盎司；少量
+outburst|突然的情绪爆发
+outrageous|令人气愤的；离谱的
+over-consumed|过量摄入的
+overjoyed|欣喜若狂的
+owl|猫头鹰
+owner|主人
+pack|一群（狼等动物）
+pack up|收拾东西
+palm|手掌
+participant|参加者
+participate|参加
+particular|特定的
+passer-by|路人
+pat|轻拍
+patient|有耐心的
+patrol|巡逻
+pay close attention to|密切注意
+peaceful|平静的；安宁的
+peanut butter|花生酱
+perform|履行；执行
+perform tricks|表演把戏
+performance|表演；表现
+permission|许可；允许
+persevere|坚持不懈
+pharmacist|药剂师
+photo booth|拍照亭
+pickpocket|扒窃；扒手
+picnic|野餐
+picnic basket|野餐篮
+pie|馅饼
+pile|一堆
+pitch a tent|搭帐篷
+plain water|白开水
+plant fiber|植物纤维
+play one's part|尽自己的一份力
+playful|爱玩耍的
+pleaded|恳求
+please|使满意
+pleased|高兴的；满意的
+point out|指出
+poke|戳；刺
+politely|有礼貌地
+pollute|污染
+portrait|肖像画
+position|位置
+postman|邮递员
+pot|锅
+potted plant|盆栽植物
+pounce on|猛扑向
+pound|（心脏）剧烈跳动
+pouring heavily|下着倾盆大雨
+powerful|强有力的
+practise|实践；练习
+praise|表扬
+prefect|学生领袖；纪律委员
+prepare|准备
+presence|在场；存在
+prevent|防止
+prey|猎物
+prickle|尖刺（如植物的小刺）
+pride|骄傲；自负
+printer|打印机
+prize|奖品
+prod|捅；戳
+promise|承诺；答应
+properly|正确地；适当地
+protect|保护
+proud|自豪的
+proudly|自豪地
+punctually|准时地
+punish|惩罚
+puppy|小狗
+purchase|购买
+purring|呼噜声
+purse|钱包
+put a stop to|制止
+put back|放回原处
+put on|穿上
+put out|扑灭
+put skills to the test|检验技能
+put up|搭建；张贴
+quarrel|争吵
+quietly|安静地
+quit|退出；放弃
+race|赛跑；竞赛
+raincoat|雨衣
+rainy weather|下雨的天气
+rattan|藤条
+readily|爽快地
+realise|意识到
+reasonably priced|价格合理的
+recent|最近的
+recess|课间休息时间
+recipe|食谱
+recklessly|鲁莽地
+recklessness|鲁莽
+recognise|认出
+recyclable|可回收的
+recyclable materials|可回收材料
+recycling|回收利用
+refuse|拒绝
+register|报名；登记
+registration|报名；登记
+regret|后悔
+relative|亲戚
+release|释放；放归
+remain|剩下；仍然存在
+remark|说道；评论
+remind|提醒
+remove|移除
+report|报告；汇报
+reprimand|训斥
+request|请求
+rescue|营救；救出
+resident|居民
+respect|尊重
+response|回应
+responsible|负责任的
+retired|退休的
+retirement|退休
+revision|复习
+reward|奖赏
+ring|（铃）响
+ripple|涟漪
+roam|漫游；四处走动
+rowdy|吵闹的
+rumble|发出隆隆声；（肚子）咕咕叫
+rummage|翻找
+run out of|用完
+rustling|沙沙声
+sack|大袋
+Samsui woman|三水女工；红头巾女工
+satisfied|满意的
+satisfy|使满意
+save the environment|保护环境
+scenery|景色
+scowl|生气地皱眉；怒视
+scraps|废料；碎片
+scratch|抓；挠
+scrub|用力擦洗
+scurry|急匆匆地跑
+scuttle|急促地小步跑
+search everywhere|到处寻找
+security|安全保卫
+see the brighter side|看到好的一面
+seed|种子
+seldom|很少
+select|挑选
+selfish|自私的
+sense|察觉
+sense of hearing|听觉
+sequence|顺序
+serious tone|严肃的语气
+seriously|认真地
+shake hands|握手
+shelf|架子
+shell|壳
+sheltered walkway|有遮盖的走道
+shocked|震惊的
+shophouse|店屋（楼下开店，楼上住人）
+shore|岸边
+short distance|短距离
+show-off|爱炫耀的人
+showcase|展示
+shrink|缩小
+shyly|害羞地
+sibling|兄弟姐妹
+side gate|侧门
+sigh|叹气
+sign|迹象
+sign up|报名
+silent|安静的；无声的
+simple life|简单朴素的生活
+sing-along|跟唱活动
+situation|处境；情况
+skill|技能
+skyline|城市建筑映衬出的天际线
+sleep soundly|睡得很熟
+slippery|湿滑的；容易滑倒的
+slither|滑行（像蛇一样）
+slow down|放慢速度；减慢
+snail|蜗牛
+snatch|一把夺走
+sneer|冷笑
+sob|抽泣
+soccer|足球
+softly|轻声地
+soldier|士兵
+solve|解决
+sow|播种
+space|太空
+species|物种
+spill the beans|泄露秘密
+spoil|损坏；破坏
+sponsor|赞助者；赞助商
+spot|发现；看见
+spread|传播
+sputter|结结巴巴地说
+squat|蹲下
+squirrel|松鼠
+stadium|体育场
+stagnant water|积水（不流动的水）
+staircase|楼梯
+stammer|结巴地说
+stand a chance|有机会
+stargazing|观星
+starting line|起跑线
+startle|使吃惊；使惊吓
+startled|受惊的
+starve|挨饿
+stay afloat|浮在水面上
+steadily|稳定地
+steep|陡峭的
+stew|炖菜
+stomp|跺着脚走
+store|储存
+storm off|气冲冲地离开
+stranger|陌生人
+stream|小溪
+strict|严格的
+stride|迈大步走
+stroll|散步；悠闲地走
+struggle|挣扎；搏斗
+stuffed toy|毛绒玩具
+subject|学科
+substance|物质
+successfully|成功地
+suddenly|突然地
+suggest|建议
+sum|金额
+summit|山顶
+sunflower|向日葵
+supervisor|主管
+support oneself|自食其力；养活自己
+supported|受到支持的
+surgeon|外科医生
+suspicious|可疑的；起疑心的
+swarm|一大群（昆虫）
+sway|摇摆
+sweaty|出汗的
+symbol|象征；符号
+take a glance|瞥一眼
+take care of|照顾；爱护
+take over|接管；接替
+take part in|参加
+task|任务
+tear apart|拆散
+technique|技巧
+telescope|望远镜
+terrible|可怕的；糟糕的
+theme|主题
+throw away|扔掉
+tiny|极小的
+tip|倾斜
+tirelessly|不知疲倦地
+tiring|令人疲倦的
+tissue paper|纸巾
+to one's heart's content|尽情地
+touched|感动的
+tower|塔
+training|训练
+trap|陷阱；捕捉装置
+tray|托盘
+treat patients|治疗病人
+trophy|奖杯
+troublesome|麻烦的
+trust|信任
+tusk|长牙（如象牙）
+twisted ankle|扭伤的脚踝
+uncontrollably|无法控制地
+unfortunately|不幸的是
+uniform|制服
+unwilling|不愿意的
+unwrap|拆开包装
+up to|多达；高达
+upset|难过的；心烦的
+upset stomach|胃部不适
+used|用过的；二手的
+utter|说出
+variety|多种多样
+various|各种各样的
+vet|兽医
+villager|村民
+visitor|访客
+volunteer|志愿者
+voucher|礼券
+waddle|摇摇摆摆地走
+wade|涉水行走
+wait for one's turn|等待轮到自己
+wander|闲逛；漫步
+warm up|热身
+warn|警告；提醒
+wart|疣；皮肤上的小突起
+waterway|水道
+weed|杂草；水草
+weight gain|体重增加
+well-liked|受人喜爱的
+whiskers|动物的胡须
+whisper|低声说
+whispered|小声说
+wide smile|灿烂的笑容
+widen|睁大；变宽
+wiggle|扭动；摆动
+wild boar|野猪
+wipe|擦拭
+wispy|稀疏纤细的（头发）
+wither|枯萎
+wizard|巫师
+wonder|想知道
+worth|价值；值……钱
+wrench|猛拉；猛扭
+yell|大喊
+zookeeper|动物园管理员`;
+const RAW_PET = `
+a / an|一（个）
+abandon|抛弃
+ability|能力
+able|能够
+about|关于
+above|以上
+abroad|国外
+absolute|绝对的
+absolutely|绝对地
+academic|学术的
+accept|接受
+acceptable|可接受的
+access|入口，通道
+accident|事故
+accommodation|住宿
+accompany|陪伴，伴随
+according to|根据
+account|帐户；认为是
+accurate|准确的
+accuse|控告
+achieve|实现
+achievement|成就
+acknowledge|承认
+acquire|获得
+across|穿过
+act|行为；一段表演
+action|动作
+active|积极的
+activity|活动
+actor|男演员
+actress|女演员
+actual|实际的
+actually|实际上
+ad|广告
+adapt|适应
+add|添加
+addition|加法
+additional|额外的
+address|地址
+administration|行政管理
+admire|佩服
+admit|承认
+adopt|采用
+adult|成人
+advance|前进
+advanced|先进的
+advantage|优势
+adventure|冒险
+advertise|做广告
+advertisement|广告
+advertising|广告
+advice|忠告
+advise|建议
+affair|事务
+affect|影响
+afford|买得起
+afraid|害怕
+after|在……后
+afternoon|下午
+afterwards|之后
+again|再次
+against|反对
+age|年龄
+aged|年老的
+agency|机构
+agenda|议程
+agent|代理人
+aggressive|进取的；好斗的
+ago|以前
+agree|同意
+agreement|协议
+ah|啊
+ahead|在前面，在前方
+aid|辅助
+aim|目标；打算；想要
+air|空气
+aircraft|飞机
+airline|航空公司
+airport|机场
+alarm|闹钟
+album|相册
+alcohol|酒精
+alcoholic|酒精的
+alive|活着的
+all|所有的
+all right|好的
+allow|允许
+almost|几乎
+alone|单独的
+along|沿着
+already|已经
+also|也
+alter|改变
+alternative|备选的
+although|虽然
+always|总是
+amazed|惊讶的
+amazing|令人惊讶的
+ambition|抱负；志向；雄心
+ambitious|雄心勃勃的
+among|在……之中
+amount|数额
+analyse|分析
+analysis|分析
+ancient|古代的
+and|和
+anger|愤怒
+angle|角度
+angry|生气的
+animal|动物
+ankle|脚踝
+anniversary|周年纪念日
+announce|宣布
+announcement|公告
+annoy|打搅；使烦恼
+annoyed|生气的；烦恼的
+annoying|讨厌的；恼人的
+annual|一年一度的
+another|另一个
+answer|回答
+anxious|焦虑的
+any|任何
+anybody|任何人
+any more|再次
+anyone|任何人
+anything|任何事
+anyway|不管怎样
+anywhere|任何地方
+apart|分开
+apartment|公寓
+apologize|道歉
+app|应用程序
+apparent|明显的
+apparently|显然
+appeal|求助，恳求；吸引力；魅力
+appear|出现
+appearance|外观
+apple|苹果
+application|应用程序
+apply|申请
+appointment|约会
+appreciate|欣赏，感谢
+approach|方法
+appropriate|适当的
+approval|批准
+approve|批准
+approximately|大约
+April|四月
+architect|建筑师
+architecture|建筑学
+area|面积
+argue|争论
+argument|争论
+arise|出现
+arm|手臂
+armed|武装的
+arms|武器
+army|军队
+around|大约，围绕
+arrange|安排
+arrangement|安排
+arrest|逮捕
+arrival|到达
+arrive|到达
+art|艺术
+article|文章
+artificial|人工的；仿造的
+artist|艺术家
+artistic|艺术的
+as|作为
+ashamed|惭愧的
+ask|问
+asleep|睡着的
+aspect|方面
+assess|评估
+assessment|评估
+assignment|作业，任务
+assist|协助
+assistant|助理
+associate|联系
+associated|关联的
+association|协会
+assume|假设
+at|在
+athlete|运动员
+atmosphere|气氛
+attach|附加
+attack|攻击
+attempt|尝试
+attend|参加
+attention|关注
+attitude|态度
+attract|吸引
+attraction|吸引力
+attractive|有吸引力的
+audience|听众
+August|八月
+aunt|阿姨
+author|作者
+authority|权威；当局
+autumn|秋天
+available|可用的
+average|平均的
+avoid|避免
+award|奖励
+aware|意识到
+away|去（或在）别处；向一边
+awful|可怕的
+baby|小宝宝
+back|后退
+background|背景
+backwards|向后
+bacteria|细菌
+bad|不好的
+badly|严重地
+bag|袋子
+bake|烘焙
+balance|平衡
+ball|球
+ban|禁止；禁令
+banana|香蕉
+band|乐队
+bank (money)|银行
+bank (river)|河岸
+bar|酒吧
+barrier|障碍；界限
+base|底部，基础
+baseball|棒球
+based|有根基的
+basic|基本的
+basically|基本上
+basis|基础
+basketball|篮球
+bath|洗澡
+bathroom|浴室
+battery|电池
+battle|战斗
+be|be 动词
+beach|海滩
+bean|豆子
+bear (deal with)|忍受；容忍
+bear (animal)|熊
+beat|打败；跳动
+beautiful|美丽的
+beauty|美女，美丽
+because|因为
+bed|床
+bedroom|卧室
+bee|蜜蜂
+beef|牛肉
+beer|啤酒
+before|之前
+beg|乞求
+begin|开始
+beginning|开始
+behave|表现
+behaviour|行为
+behind|在……之后
+being|是
+belief|相信；信心；信念；看法
+believe|相信
+bell|铃铛
+belong|属于
+below|在……以下
+belt|腰带
+bend|弯曲
+benefit|好处；优势；受益
+bent|弯曲的
+best|最好的
+bet|打赌
+better|更好的
+between|在两者之间
+beyond|超越，在……之外
+bicycle|自行车
+big|大的
+bike|自行车
+bill|账单
+billion|十亿
+bin|垃圾桶
+biology|生物学
+bird|鸟
+birth|出生
+birthday|生日
+bit|一点
+bite|咬
+bitter|苦涩的
+black|黑色的
+blame|责备
+blank|空白的
+blind|盲目的
+block|街区；阻挡
+blog|博客
+blonde|金发女郎
+blood|血液
+blow|吹
+blue|蓝色的
+board|板；上船/火车/飞机/汽车
+boat|船
+body|身体
+boil|煮沸
+bomb|炸弹
+bone|骨头
+book|书
+boot|靴子
+border|边界
+bored|无聊的
+boring|令人无聊的
+born|出生
+borrow|借
+boss|老板
+both|两者都
+bother|打扰
+bottle|瓶子
+bottom|底部
+bowl|碗
+box|盒子
+boy|男孩
+boyfriend|男朋友
+brain|大脑
+branch|树枝；分支机构
+brave|勇敢的
+bread|面包
+break|打破
+breakfast|早餐
+breast|胸部
+breath|呼吸
+breathe|呼吸
+breathing|呼吸
+bride|新娘
+bridge|桥
+brief|简短的
+bright|明亮的
+brilliant|聪颖的；技艺高超的；明亮的；鲜艳的
+bring|带来
+broad|广泛的
+broadcast|广播
+broken|破碎的
+brother|兄弟
+brush|刷
+bubble|泡泡
+budget|预算
+build|建造
+building|建筑物
+bullet|子弹
+bunch|一串，一束
+burn|烧伤
+bury|埋葬
+bus|公共汽车
+bush|灌木丛
+business|生意
+businessman|商人
+busy|忙碌的
+but|但是
+butter|黄油
+button|按钮
+buy|购买
+by|通过
+cable|电缆
+cafe|咖啡馆；餐馆
+cake|蛋糕
+calculate|计算
+call|给……命名；称呼；打电话
+calm|冷静
+camera|照相机
+camp|营地
+campaign|运动，活动
+camping|露营
+campus|校园
+can|能够；罐，听
+cancel|取消
+cancer|癌症
+candidate|候选人
+cannot|不能
+cap|帽子
+capable|有能力的
+capital|首都；大写字母
+captain|船长
+capture|捕捉
+car|汽车
+card|卡片
+care|关心
+career|职业生涯
+careful|小心的
+carefully|仔细地
+careless|粗心的
+carpet|地毯
+carrot|胡萝卜
+carry|携带
+cartoon|卡通
+case|案例
+cash|现金
+cast|投，掷
+castle|城堡
+cat|猫
+category|类别
+cause|原因
+CD|光盘
+ceiling|天花板
+celebrate|庆祝
+celebration|庆祝活动
+celebrity|名人
+cell|细胞
+cent|分
+central|中央的
+centre|中心
+century|世纪
+ceremony|仪式
+certain|某些的
+certainly|当然地
+chain|链
+chair|椅子
+chairman|主席
+challenge|挑战
+chance|机会
+change|改变
+channel|频道
+chapter|章节
+character|人物
+characteristic|特征
+charge|充电，收费
+charity|慈善机构
+chart|图表
+chat|聊天
+cheap|便宜的
+cheat|欺骗；作弊
+check|检查
+cheerful|愉快的
+cheese|奶酪
+chef|厨师
+chemical|化学的
+chemistry|化学
+chest|胸部
+chief|最重要的；首领
+child|孩子
+childhood|童年
+chip|炸薯条
+chocolate|巧克力
+choice|选择
+choose|选择
+church|教堂
+cigarette|香烟
+cinema|电影院
+circle|圆形
+circumstance|情况
+cite|引用
+citizen|公民
+city|城市
+civil|公民的；文明的
+claim|声称；索要（钱）
+class|班级
+classic|经典的
+classroom|教室
+clause|条款，从句
+clean|干净的
+clear|清楚的；清除
+clearly|清楚地
+clever|聪明的
+click|点击
+client|客户
+climate|气候
+climb|攀登
+clock|时钟
+close|关闭；亲密的，近的
+closed|关闭的
+closely|亲密地
+cloth|布
+clothes|衣服
+clothing|服装
+cloud|云
+clue|线索
+coach|教练
+coal|煤炭
+coast|海岸
+coat|大衣
+code|代码
+coffee|咖啡
+coin|硬币
+cold|冷的
+collapse|倒塌
+colleague|同事
+collect|收集
+collection|收藏品
+college|大学
+colour|颜色
+coloured|有颜色的；彩色的
+column|列，柱子
+combination|组合
+combine|合并
+comedy|喜剧
+comfort|安慰，舒适
+comfortable|舒服的
+command|命令
+comment|评论
+commercial|商业的
+commission|佣金
+commit|做（违法或错误的事）；承诺
+commitment|承诺
+committee|委员会
+common|普通的
+commonly|通常
+communicate|沟通
+communication|交流，通信
+community|社区
+company|公司
+compare|比较
+comparison|比较
+compete|竞争
+competition|竞争
+competitive|有竞争力的
+competitor|竞争者
+complain|抱怨
+complaint|投诉
+complete|完全的
+completely|完全地
+complex|复杂的
+complicated|复杂的
+component|成分
+computer|计算机
+concentrate|集中
+concentration|浓度
+concept|概念
+concern|关注
+concerned|关注的
+concert|音乐会
+conclude|总结
+conclusion|结论
+conduct|进行，管理
+conference|会议
+confidence|信心
+confident|自信的
+confirm|确认
+conflict|冲突
+confuse|混淆，困惑
+confused|困惑的
+confusing|令人困惑的
+connect|连接
+connected|连接的
+connection|连接
+conscious|有意识的
+consequence|结果
+conservative|保守的
+consider|考虑
+consideration|考虑
+consist|组成
+consistent|一致的
+constantly|不断地
+construct|构造
+construction|建设
+consume|消费
+consumer|消费者
+contact|接触，联系
+contain|包含
+container|容器
+contemporary|当代的；同时期的
+content|内容
+contest|竞赛
+context|语境，上下文
+continent|大陆，洲
+continue|继续
+continuous|连续的
+contract|合同；收缩
+contrast|对比
+contribute|贡献
+contribution|贡献
+convenient|方便的
+conversation|谈话
+convert|转换
+convince|说服
+convinced|确信的
+cook|做饭；厨师
+cooker|炊具
+cooking|做饭
+cool|凉爽的，冷静的，很酷的
+copy|副本，复制，抄袭
+core|核心
+corner|角落
+corporate|公司
+correct|正确的；更正
+correctly|正确地
+cost|费用；花费
+costume|服装，戏服
+cottage|小屋
+cotton|棉花
+council|理事会
+count|计数
+country|国家
+countryside|乡村
+county|郡，县
+couple|夫妇，情侣；一对
+courage|勇气
+course|课程
+court|球场，赛场
+cousin|堂（表）兄弟（姐妹）
+cover|封面
+covered|覆盖的
+cow|奶牛
+crash|崩溃
+crazy|疯狂的，荒唐的
+cream|奶油；奶油色的
+create|创建
+creation|创造
+creative|创造性的
+credit|信用
+crew|全体船员，全体机组人员
+crime|犯罪
+criminal|罪犯
+crisis|危机
+criterion|标准，准则
+critic|批评家
+critical|批判性的
+criticism|批评
+criticize|批评
+crop|农作物
+cross|交叉；越过；十字架；生气的
+crowd|人群
+crowded|拥挤的
+crucial|至关重要的
+cruel|残酷的
+cry|哭泣；流泪；呼喊
+cultural|文化的
+culture|文化
+cup|杯子
+cupboard|橱柜
+cure|治愈
+curly|卷曲的
+currency|货币
+current|现在的，趋势
+currently|目前
+curtain|窗帘
+curve|曲线
+curved|弯曲的
+custom|习俗；海关
+customer|顾客
+cut|切，剪，削减
+cycle|骑自行车
+dad|爸爸
+daily|每日的
+damage|损坏
+dance|跳舞
+dancer|舞者
+dancing|跳舞
+danger|危险
+dangerous|危险的
+dark|暗的
+data|数据
+date|日期，追溯到，约会
+daughter|女儿
+day|天
+dead|死的
+deal|处理
+dear|亲爱的；啊（表感叹）
+death|死亡
+debate|辩论
+decade|十年
+December|十二月
+decent|体面的，相当好的
+decide|决定
+decision|决定
+declare|宣告
+decline|下降
+decorate|装饰
+decoration|装饰品
+decrease|减少
+deep|深深的
+deeply|深深地
+defeat|击败
+defence|防御
+defend|保卫
+define|定义
+definite|确定的，一定的
+definitely|绝对地
+definition|定义
+delay|延迟
+deliberate|故意的，深思熟虑的
+deliberately|故意地
+delicious|美味的
+delight|喜悦
+delighted|高兴的
+deliver|交付，递送，分娩
+delivery|交货，传递，分娩
+demand|需求；要求
+demonstrate|证明
+dentist|牙医
+deny|否认
+department|部门
+departure|离开
+depend|取决于
+depressed|沮丧的
+depressing|令人沮丧的
+depth|深度
+describe|描述
+desert|沙漠
+deserve|应得，值得
+design|设计
+designer|设计师
+desire|渴望
+desk|办公桌
+desperate|绝望的
+despite|尽管
+destination|目的地
+destroy|破坏
+detail|细节
+detailed|详细的
+detect|检测
+detective|侦探
+determine|决定，确定
+determined|确定的
+develop|发展
+development|发展
+device|设备
+dialogue|对话
+diamond|钻石
+diary|日记
+dictionary|词典
+die|死
+diet|饮食
+difference|差异
+different|不同的
+differently|不同地
+difficult|困难的
+difficulty|困难
+dig|挖
+digital|数字的
+dinner|晚餐
+direct|直接的
+direction|方向
+directly|直接地
+director|导演，指挥者
+dirt|泥土，灰尘
+disadvantage|劣势
+disagree|不同意
+disappear|消失
+disappointed|失望的
+disappointing|令人失望的
+disaster|灾难
+disc|光盘
+discipline|纪律
+discount|折扣
+discover|发现
+discovery|发现
+discuss|讨论
+discussion|讨论
+disease|疾病
+dish|菜
+dishonest|不诚实的
+dislike|不喜欢
+dismiss|驳回，解散，开除
+display|显示
+distribute|分发，分布
+distribution|分发，分布
+district|区
+divide|除以，隔开，分开
+division|分开，划分，除法
+divorced|离婚的
+do|做，干
+doctor|医生，博士
+document|文件
+documentary|纪录片
+dog|狗
+dollar|美元
+domestic|国内的
+dominate|在……中占首要地位
+donate|捐赠
+door|门
+double|两倍的，双重的，翻倍
+doubt|怀疑
+download|下载
+downstairs|楼下的
+downwards|向下
+dozen|十二个
+draft|草稿，草图，起草
+drag|拖
+drama|戏剧
+dramatic|戏剧性的
+draw|画画
+drawing|绘图
+dream|梦
+dress|服装，打扮，穿衣
+dressed|打扮好的
+drink|饮料；喝
+drive|开车，驱动，迫使
+driver|司机
+driving|驾驶
+drop|下降，跌倒，滴
+drug|药物
+drunk|醉酒的
+dry|干的
+due|应有的，到期的，应付的
+during|在……期间
+dust|灰尘
+duty|职责，税
+DVD|光碟
+each|每个
+ear|耳朵
+early|早期的
+earn|赚
+earth|地球，泥土
+earthquake|地震
+easily|容易地
+east|东部
+eastern|东部的
+easy|简单的
+eat|吃
+economic|经济的
+economy|经济
+edge|边
+edit|编辑
+edition|版本
+editor|编辑
+educate|教育
+educated|受过教育的
+educational|教育的
+effect|效果
+effective|有效的
+effectively|有效地
+efficient|高效的
+effort|努力
+egg|鸡蛋
+eight|八
+eighteen|十八
+eighty|八十
+either|（两者中）任何一个
+elderly|年长的
+elect|选举
+election|选举
+electric|电
+electrical|电的
+electricity|电，电流
+electronic|电子的
+element|部分；部件
+eleven|十一
+else|其他
+elsewhere|别处
+email|电子邮件
+embarrassed|尴尬的
+embarrassing|令人尴尬的
+emerge|涌现，出现
+emergency|紧急情况
+emotion|情感
+emotional|情感（上）的
+emphasis|强调
+emphasize|强调
+employ|雇用
+employee|雇员
+employer|雇主
+employment|就业
+empty|空的
+enable|能够遭遇，遇到，偶然碰
+encourage|鼓励
+end|结尾
+ending|结尾
+enemy|敌人
+energy|能量
+engage|参与，预定
+engaged|（电话）占线的；订婚的
+engine|发动机
+engineer|工程师
+engineering|工程
+enhance|增强
+enjoy|享受
+enormous|巨大的
+enough|足够的
+enquiry|询问
+ensure|确保
+enter|输入，进入
+entertain|招待
+enthusiasm|热情
+enthusiastic|热情的
+entire|整个的
+entirely|完全地
+entrance|入口
+entry|进入，入口
+environment|环境
+environmental|环境的
+episode|（尤指电视或广播节目的）一集；事件
+equal|相等的；等于
+equally|同样地
+equipment|设备
+error|错误
+escape|逃脱
+especially|尤其是
+essay|论文
+essential|必要的
+establish|建立
+estimate|估计
+ethical|道德的
+euro|欧元
+evaluate|评估
+even|甚至；即使
+evening|傍晚
+event|事件
+eventually|最终
+ever|曾经
+every|每个
+everybody|每个人
+everyday|每天
+everyone|每个人
+everything|一切
+everywhere|无处不在
+evidence|证据
+evil|邪恶的，恶魔
+exact|确切的
+exactly|完全是，正是
+examination|考试
+examine|检查
+example|例子
+excellent|优秀的
+except|除了
+exchange|交换
+excited|兴奋的
+excitement|兴奋
+exciting|令人兴奋的
+excuse|借口
+executive|行政人员
+exercise|练习
+exhibition|展览
+exist|存在
+existence|存在
+expand|展开，扩张，增加
+expect|期待
+expectation|期望
+expected|预期的
+expense|费用
+expensive|昂贵的
+experience|经历，经验
+experienced|有经验的
+experiment|实验
+expert|专家
+explain|解释
+explanation|解释
+explode|爆炸
+exploration|探索，探险
+explore|探索
+explosion|爆炸
+export|出口
+expose|揭露，曝光，暴露
+express|表达
+expression|表达，表现
+extend|延长
+extent|范围
+external|外部的
+extraordinary|非凡的
+extreme|极端的
+extremely|非常地
+eye|眼睛
+face|脸
+facility|设施
+fact|事实
+factor|因素
+factory|工厂
+fail|失败
+failure|失败
+fair|合理的；公平的
+fairly|相当地，公正地
+faith|信任，信心；信仰
+fall|跌倒，落下，秋天
+false|虚假的，错误的
+familiar|熟悉的
+family|家庭
+famous|著名的
+fan|扇子，迷（狂热爱好者）
+fancy|迷恋，想象，豪华装饰的，昂贵的
+far|远
+farm|农场
+farmer|农夫，农场主
+farming|务农；养殖
+fascinating|迷人的
+fashion|时尚
+fashionable|时髦的
+fast|快速
+fasten|系好，扣紧
+fat|胖的，脂肪
+father|父亲
+fault|缺点，过错
+favour|支持；赞同
+favourite|最喜欢的
+fear|恐惧
+feather|羽毛
+feature|特征，特点；以……为特色
+February|二月
+feed|喂养
+feedback|反馈
+feel|感觉
+feeling|感觉
+fellow|同胞
+female|女性
+fence|栅栏
+festival|节日
+few|少数
+fiction|小说
+field|领域
+fifteen|十五
+fifth|第五个
+fifty|五十
+fight|战斗
+fighting|战斗
+figure|图片
+file|文件
+fill|填写
+final|最后的
+finally|最后地
+finance|资金；财力
+financial|财务的
+find|找到
+finding|发现
+fine|很好的
+finger|手指
+finish|完成
+fire|火
+firm|公司
+first|第一
+firstly|首先
+fish|鱼
+fishing|钓鱼
+fit|合适的；健康的
+fitness|健身
+five|五
+fix|固定；修理
+fixed|固定的
+flag|国旗
+flame|火焰
+flash|闪光
+flat|公寓；平坦的
+flexible|灵活的
+flight|航班
+float|漂浮；飘动
+flood|洪水
+floor|楼层
+flour|面粉
+flow|流动
+flower|花
+flu|流感
+fly|飞
+flying|飞
+focus|中心，焦点
+fold|折叠
+folding|折叠的
+follow|跟随
+following|接着的
+food|食物
+foot|脚
+football|足球
+for|为了
+force|力量
+foreign|外国的
+forest|森林
+forever|永远
+forget|忘记
+forgive|原谅
+fork|叉子
+form|表格
+formal|正式的
+former|以前的
+fortunately|幸运地
+fortune|运气；一大笔钱
+forty|四十
+forward|前进
+found|发现
+four|四
+fourteen|十四
+fourth|第四
+frame|框架；支架
+free|自由的；释放
+freedom|自由
+freeze|冻结
+frequency|频率
+frequently|经常地
+fresh|新鲜的
+Friday|星期五
+fridge|冰箱
+friend|朋友
+friendly|友好的
+friendship|友谊
+frighten|吓唬
+frightened|害怕的
+frog|青蛙
+from|从
+front|前面
+frozen|冰冻的；冰凉的
+fruit|水果
+fry|炒，煎
+fuel|燃料
+full|满的；充满的
+fully|完全地
+fun|有趣的
+function|功能，用途；运作
+fund|资金；资助
+fundamental|基本的
+funding|资助
+funny|有趣的
+fur|毛皮
+furniture|家具
+further|进一步
+furthermore|此外
+gain|获得
+gallery|画廊
+game|游戏
+gang|犯罪团伙
+gap|缺口
+garage|车库
+garden|花园
+gas|气体
+gate|大门
+gather|收集
+general|一般的
+generally|通常地
+generate|生成
+generation|世代
+generous|慷慨的
+genre|风格；类型
+gentle|温柔的
+gentleman|绅士
+geography|地理
+ghost|幽灵
+giant|巨大的
+gift|礼物
+girl|女孩
+girlfriend|女朋友
+give|给
+glad|高兴的
+glass|玻璃
+global|全球的
+glove|手套
+go|去
+goal|目标
+god|上帝
+gold|黄金
+golf|高尔夫球
+good|好的
+goodbye|再见
+goods|货物
+govern|治理
+grab|抓住
+grade|年级
+gradually|逐渐地
+graduate|毕业生；毕业
+grain|谷物
+grand|宏伟的；壮丽的
+grandfather|爷爷
+grandmother|祖母
+grandparent|祖父母
+grant|同意，授予；补助金
+grass|草地
+grateful|感激的
+great|伟大的
+green|绿色
+greet|问候
+grey|灰色的
+ground|地面
+group|组
+grow|成长
+guarantee|保证
+guard|守卫
+guess|猜测
+guest|客人
+guide|向导；导游
+guilty|内疚的
+guitar|吉他
+gun|枪
+guy|男人
+gym|健身房
+habit|习惯
+hair|头发
+half|一半
+hall|大厅
+hand|手
+handle|处理
+hang|悬挂
+happen|发生
+happily|愉快地
+happiness|幸福
+happy|快乐的
+hard|硬的
+hardly|几乎不
+harm|伤害
+harmful|有害的
+hat|帽子
+hate|讨厌
+have|有
+have to|必须
+he|他
+head|头
+headache|头疼
+headline|标题；内容提要
+health|健康
+healthy|健康的
+hear|听到
+hearing|听力
+heart|心脏
+heat|热
+heating|加热
+heaven|天堂
+heavily|严重地
+heavy|重的
+heel|脚后跟
+height|高度
+helicopter|直升飞机
+hell|地狱；悲惨的境况
+hello|你好
+helpful|有帮助的
+her|她的
+here|这里
+hero|英雄
+hers|她的（所有物）
+herself|她自己
+hesitate|犹豫
+hey|嘿
+hi|嗨
+hide|隐藏
+high|高的
+highlight|强调
+highly|高度地
+hill|小山
+him|他
+himself|他自己
+hire|雇用
+his|他的
+historic|有历史意义的
+history|历史
+hit|打
+hobby|爱好
+hockey|曲棍球
+hold|拿着；控制
+hole|洞
+holiday|假期
+hollow|空心的
+holy|神圣的
+home|家
+homework|家庭作业
+honest|诚实的
+honour|荣誉
+hope|希望
+horrible|可怕的
+horror|恐怖
+horse|马
+hospital|医院
+host|主持人；主办
+hotel|酒店
+hour|小时
+house|房子
+household|家庭
+housing|住房
+how|怎么
+however|然而
+huge|巨大的
+human|人类
+humorous|幽默的
+humour|幽默
+hundred|百
+hungry|饿的
+hunt|打猎；寻找
+hunting|打猎
+hurricane|飓风
+hurry|赶快
+hurt|伤害
+husband|丈夫
+I|我
+ice|冰
+ice cream|冰淇淋
+idea|想法
+ideal|理想的
+identify|认出，识别
+identity|身份
+if|如果
+ignore|忽略
+ill|生病的
+illegal|非法的
+illness|疾病
+illustrate|说明
+illustration|插图
+image|图片
+imaginary|想象的；虚构的
+imagination|想象力
+imagine|想象
+immediate|立即的
+immigrant|移民
+impact|影响
+impatient|不耐烦的
+imply|暗示
+import|进口
+importance|重要性
+important|重要的
+impose|推行
+impossible|不可能的
+impress|给……留下深刻印象
+impressed|印象深刻的
+impression|印象
+impressive|令人印象深刻的
+improve|改进
+improvement|改进
+in|在里面
+inch|英寸
+incident|事件
+include|包括
+including|包括
+income|收入
+increase|增加
+increasingly|越来越多地
+incredible|令人难以置信的
+incredibly|令人难以置信地
+indeed|确实
+independent|独立的
+indicate|指示；象征；显示
+indirect|间接的
+individual|个人；个别的
+indoor|室内的
+indoors|在室内
+industrial|工业的
+industry|工业
+infection|感染
+influence|影响
+inform|告知
+informal|非正式的
+ingredient|成分，原料
+initial|初始的
+initially|最初地
+initiative|倡议
+injure|伤害
+injured|受伤的
+injury|伤害
+inner|内部的
+innocent|无辜的
+insect|昆虫
+inside|在里面
+insight|洞察力
+insist|坚持
+inspire|启发
+install|安装
+instance|实例
+instead|相反
+institute|研究所
+institution|机构
+instructor|导师
+instrument|乐器
+insurance|保险
+intelligence|智力
+intelligent|聪明的
+intend|打算
+intended|有意的
+intense|集中的
+intention|意图
+interest|利息
+interested|感兴趣的
+interesting|有趣的
+internal|内部的
+international|国际的
+internet|互联网
+interpret|解释
+interrupt|中断
+interview|面试
+into|进入
+introduction|介绍
+invent|发明
+invention|发明
+invest|投资
+investigate|调查
+investigation|调查
+investment|投资
+invitation|邀请
+invite|邀请
+involve|涉及
+involved|复杂的
+iron|铁；烫平
+island|岛屿
+issue|问题
+IT|它
+item|物品
+its|它的
+itself|它本身
+jacket|夹克
+jam|果酱
+January|一月
+jazz|爵士乐
+jeans|牛仔裤
+jewellery|珠宝首饰
+job|工作
+join|加入
+joke|笑话
+journal|杂志；报纸
+journalist|记者
+journey|旅途
+joy|欢乐
+judge|法官
+judgement|判断
+juice|果汁
+July|七月
+jump|跳跃
+June|六月
+just|只是
+justice|正义
+justify|证明
+keen|敏锐的
+keep|保持
+key|钥匙
+keyboard|键盘
+kick|踢
+kid|孩子
+kill|杀死
+killing|谋杀
+kilometre|公里
+kind (type)|类型
+kind (caring)|宽容的；体贴的
+king|国王
+kiss|亲吻
+kitchen|厨房
+knee|膝盖
+knife|刀
+knock|敲
+know|知道
+knowledge|知识
+lab|实验室
+label|标签；贴标签
+laboratory|实验室
+labour|劳动
+lack|缺乏
+lady|女士
+lake|湖
+lamp|灯
+land|土地
+landscape|景观
+language|语言
+laptop|笔记本电脑
+large|大的
+largely|大部分
+last (final)|最后
+last (taking time)|持续
+late|迟到的
+later|晚些时候
+latest|最新的
+laugh|笑
+laughter|笑声
+launch|启动仪式，发布会
+law|法律
+lawyer|律师
+lay|躺着
+layer|层
+lazy|懒惰的
+lead|带领
+leader|领导者
+leadership|领导
+leading|领先的
+leaf|叶子
+league|联盟
+lean|倾斜
+learn|学习
+learning|学习
+least|最少
+leather|皮革
+lecture|讲座
+left|左
+leg|腿
+legal|合法的
+leisure|休闲
+lemon|柠檬
+lend|借
+length|长度
+less|更少，较小
+lesson|（一节）课
+let|让
+letter|信
+level|等级；平的；使平整
+library|图书馆
+licence|许可证
+lie|躺着
+lie (tell a lie)|说谎
+life|生活
+lifestyle|生活方式
+light (from the sun/a lamp)|光
+light (not heavy)|轻的
+like (similar)|像
+like (find sb/sth pleasant)|喜欢
+likely|很可能的，可能要发生的
+limit|限制
+limited|有限的
+line|线
+link|联系，关联；关系
+lion|狮子
+lip|嘴唇
+liquid|液体
+list|列表
+listen|听
+listener|听众
+literature|文学
+little|小的；幼小的
+live|居住；活的，现场直播的
+lively|生气勃勃的；活跃的
+living|活着的；现存的
+load|负重
+loan|贷款
+local|当地的
+locate|定位
+located|位于
+location|位置
+lock|锁
+logical|合理的
+lonely|孤独的
+long|长的
+long - term|长期的
+look|看
+loose|松弛的
+lord|主
+lorry|货车
+loss|损失
+lost|丢失的
+lot|很多
+loud|响亮的
+loudly|大声地
+love|爱
+lovely|可爱的
+low|低的
+lower|降低，减少
+luck|运气
+lucky|幸运的
+lunch|午餐
+lung|肺
+luxury|奢华
+machine|机器
+mad|疯狂的
+magazine|杂志
+magic|魔术
+mail|邮件
+main|主要的
+mainly|主要是
+maintain|维持
+major|主要的
+majority|多数
+make|制作
+male|男性
+mall|购物中心
+man|男人
+manage|管理
+management|管理
+manager|经理
+manner|方式，方法
+many|许多
+March|三月
+mark|标记
+market|市场
+marketing|市场营销
+marriage|婚姻
+married|已婚的
+marry|嫁给
+mass|大量
+massive|巨大的
+master|主人；大师
+match (contest/correspond)|比赛；相配；配对
+matching|匹配的
+material|材料
+mathematics|数学
+maths|数学
+matter|事情；问题；要紧
+maximum|最大的
+May|可能；五月
+maybe|也许
+me|我
+meal|饭
+mean|意味着
+meaning|意思
+means|方法
+meanwhile|同时
+measure|措施
+measurement|测量
+meat|肉
+media|媒体
+medical|医疗的
+medicine|药品
+medium|手段；媒介；媒体
+meet|遇见
+meeting|会议
+melt|融化
+member|会员
+memory|记忆
+mention|提及
+menu|菜单
+mess|肮脏；杂乱
+message|消息
+metal|金属
+method|方法
+metre|米
+middle|中间的
+midnight|午夜
+might|可能
+mild|温和的
+mile|英里
+military|军事的
+milk|牛奶
+million|百万
+mind|头脑；精神；介意
+mine (belongs to me)|我的
+mine (hole in the ground)|矿井，矿
+minimum|最小的
+minister|部长
+minor|次要的
+minority|少数民族
+minute|分钟
+mirror|镜子
+miss|小姐；想念
+missing|丢失的
+mission|任务
+mistake|错误
+mix|混合
+mixed|混合的
+mixture|混合物
+mobile|移动的
+model|模型
+modern|现代的
+modify|修改
+moment|时刻
+Monday|星期一
+monitor|监视器；监视
+monkey|猴子
+month|月份
+mood|心情
+moon|月亮
+moral|道德的
+more|更多
+morning|早上
+most|大多数
+mostly|主要地；通常
+mother|妈妈
+motor|发动机
+motorcycle|摩托车
+mount|安装
+mountain|山
+mouse|鼠标
+mouth|嘴
+move|移动
+movement|运动
+much|很多
+mud|泥
+multiple|多种的
+multiply|乘法
+mum|妈妈
+murder|谋杀
+muscle|肌肉
+museum|博物馆
+music|音乐
+musical|音乐的
+musician|音乐家
+must|必须
+my|我的
+myself|我自己
+mysterious|神秘的
+mystery|神秘
+nail|指甲
+name|名字
+narrative|故事；叙述
+narrow|狭窄的
+nation|国家
+national|国家的
+native|本地的
+natural|自然的
+naturally|自然地
+nature|自然
+near|靠近
+nearly|几乎
+neat|整洁的
+necessarily|必然地
+necessary|必要的
+neck|颈部
+need|需要
+needle|针
+negative|否定的；拒绝的
+neighbour|邻居
+neighbourhood|邻居
+neither|两者都不
+nerve|紧张不安
+nervous|紧张的
+net|网
+network|网络
+never|从不
+nevertheless|尽管如此
+new|新的
+news|新闻
+newspaper|报纸
+next|下一个
+next to|在旁边
+nice|愉快的；美好的
+night|晚上
+nightmare|噩梦
+nine|九
+nineteen|十九
+ninety|九十
+no|没有
+no one|没有人
+nobody|没有人
+noise|噪音
+noisy|嘈杂的
+none|没有一个（人或事物）
+nor|也不，也没有
+normal|正常的
+normally|通常
+north|北部
+northern|北部的
+nose|鼻子
+not|不是
+note|便条；注意
+nothing|没有东西
+notice|注意
+notion|观念
+November|十一月
+now|现在
+nowhere|任何地方都不
+nuclear|核能的
+number|数字；编号
+numerous|无数的
+nurse|护士
+nut|坚果
+obey|服从
+object|物体；反对
+objective|目的；客观的
+obligation|义务
+observation|观察
+observe|观察
+obtain|获得
+obvious|明显的
+obviously|显然地
+occasion|场合
+occasionally|偶尔地
+occur|发生
+ocean|海洋
+o’clock|点钟
+October|十月
+odd|奇怪的
+of|……的
+off|离开
+offence|冒犯；犯罪行为
+offensive|冒犯的
+offer|提供；主动帮忙
+office|办公室
+officer|警官；长官
+official|官方的；官员
+often|经常
+oh|哦
+oil|油
+OK|好的
+old|旧的
+old - fashioned|老式的
+on|在上面
+once|一次
+one|一个
+onion|洋葱
+online|网上的；在网上
+only|只有
+onto|到上面
+open|开放的
+operate|操作
+operation|操作
+opinion|意见
+opponent|对手
+opportunity|机会
+oppose|反对
+opposed|反对的
+opposite|相反的；对面的；在……对面
+opposition|反对
+option|选项
+or|或者
+orange|橙色
+order|命令
+ordinary|普通的
+organ|器官
+organization|组织
+organize|组织
+organized|有组织的
+origin|起源
+original|原来的
+originally|原本地
+other|其他的
+otherwise|否则
+ought|应该
+our|我们的
+ours|我们的
+ourselves|我们自己
+out|出来
+outcome|结果
+outdoor|户外
+outdoors|户外
+outer|远离中心的
+outline|大纲；概括
+outside|外面
+oven|烤箱
+over|在上面
+overall|总体
+owe|欠
+own|自己的
+owner|所有者；主人
+pace|步速；速度
+pack|打包，收拾（行李）
+package|包裹
+page|页
+pain|疼痛
+painful|痛苦的
+paint|油漆
+painter|画家
+painting|绘画
+pair|一对
+palace|宫殿
+pale|苍白的
+pan|平底锅
+panel|专家小组
+pants|内裤
+paper|纸
+paragraph|段落
+parent|父母
+park|公园；停车
+parking|停车
+parliament|议会
+part|部分
+participant|参与者
+participate|参加
+particular|特别的
+particularly|特别是
+partly|部分地
+partner|伙伴，同伴
+party|聚会
+pass|通过
+passage|过道，走廊
+passenger|乘客
+passion|激情
+passport|护照
+past|过去的
+path|路，小道
+patient|病人；有耐心的
+pattern|图案
+pay|支付
+payment|付款
+peace|和平
+peaceful|宁静的
+pen|笔
+pencil|铅笔
+penny|便士
+pension|养老金
+people|人
+pepper|胡椒
+per|每，每一
+percent|百分之……
+percentage|百分比
+perfect|完美的
+perfectly|完美地
+perform|做，进行
+performance|表演，演出
+perhaps|可能
+period|时期
+permanent|永久的
+permission|许可
+permit|允许
+person|人
+personal|个人的，私人的
+personality|个性
+personally|就个人而言
+perspective|观点
+persuade|劝服；说服
+pet|宠物
+petrol|汽油
+phase|阶段
+phenomenon|现象
+philosophy|哲学
+phone|电话；打电话
+photo|照片
+photograph|照片；照相
+photographer|摄影师
+photography|摄影
+phrase|短语
+physical|身体的
+physics|物理学
+piano|钢琴
+pick|挑选；采，摘
+picture|图画；照片
+piece|块；片；段
+pig|猪
+pile|堆
+pilot|飞行员
+pin|别针；钉住，固定
+pink|粉红的；粉红色
+pipe|管子
+pitch|运动场地
+place|地方；放置
+plain|朴素的；简单的
+plan|计划
+plane|飞机
+planet|行星
+planning|规划
+plant|植物；种植
+plastic|塑料
+plate|盘子
+platform|站台，月台
+play|玩；演出
+player|运动员；游戏者
+pleasant|令人愉快的
+please|请
+pleased|开心的；满意的
+pleasure|愉快；满意
+plenty|很多
+plot|情节
+plus|并且；加上；优势，好处
+pocket|口袋
+poem|诗
+poet|诗人
+poetry|诗歌
+point|观点；想法；比分，得分
+pointed|尖的
+poison|毒药
+poisonous|有毒的
+police|警察
+policeman|男警察
+policy|政策
+polite|有礼貌的
+political|政治的
+politician|政治家
+politics|政治
+pollution|污染
+pool|游泳池
+poor|可怜的
+pop|流行音乐
+popular|流行的
+popularity|流行
+population|人口
+port|港口
+portrait|画像；人像照片
+pose|姿势
+position|位置
+positive|积极的
+possess|拥有
+possession|所有物，个人物品
+possibility|可能性
+possible|可能的
+possibly|可能地
+post|邮件；（在网站上）发（帖）
+poster|海报
+pot|罐，壶
+potato|土豆
+potential|潜在的；潜力
+pound|英镑
+pour|倒
+poverty|贫穷
+powder|粉末
+power|电力；影响力
+powerful|强大的；有权力的；有力量的
+practical|实际的；有实际经验的
+practice|练习
+practise|练习
+praise|赞美
+pray|祈祷
+prayer|祷文，祷词
+predict|预测
+prediction|预测
+prefer|更喜欢
+pregnant|怀孕的
+preparation|准备
+prepare|准备
+prepared|准备好的
+presence|出席，在场；（事物的）存在
+present|在场的，存在的；现在，目前
+presentation|报告，演讲
+preserve|保护，维护；保留；保养
+president|总统
+press|按
+pressure|压力
+pretend|假装
+pretty|漂亮的
+prevent|预防
+previous|以前的
+previously|以前地
+price|价格
+priest|牧师
+primary|小学的
+prime|主要的；基本的
+prince|王子
+princess|公主
+principle|原则
+print|打印
+printer|打印机
+printing|印刷
+priority|优先考虑的事
+prison|监狱
+prisoner|囚犯
+privacy|隐私权
+private|私人的；秘密的
+prize|奖品
+probably|可能
+problem|问题
+procedure|程序
+process|过程；处理
+produce|生产；制造；引起
+producer|生产商
+product|产品
+production|生产
+profession|职业
+professional|专业的；专业人员
+professor|教授
+profile|人物简介
+profit|利润
+program|程序
+programme|（电视或广播中的）节目
+progress|进展
+project|项目
+promise|答应；保证
+promote|提升，晋升
+pronounce|发（音），读（音）
+proof|证据
+proper|适合的；正确的
+properly|正确地
+property|财产
+proposal|建议；计划
+propose|建议；提出
+prospect|（发生好事情的）可能性，机会
+protect|保护
+protection|保护
+protest|抗议；反对
+proud|骄傲的
+prove|证明
+provide|提供
+psychologist|心理学家
+psychology|心理学
+pub|酒吧
+public|公共的
+publication|出版物
+publish|公布；出版；发表
+pull|拉
+punish|惩罚
+punishment|惩罚
+pupil|学生
+purchase|购买
+pure|纯的，不掺杂的
+purple|紫色的
+purpose|目的
+pursue|追求
+push|推
+put|把……放在；放置
+qualification|资格证书
+qualified|合格的
+qualify|符合条件
+quality|质量
+quantity|数量
+quarter|季度
+queen|皇后
+question|问题
+queue|队列；排队
+quick|快速的
+quickly|很快
+quiet|安静的
+quietly|悄悄地
+quit|离开；放弃
+quite|相当
+quotation|引文
+quote|引用
+race (competition)|赛跑
+race (people)|种族
+racing|（速度）比赛
+radio|收音机
+railway|铁路
+rain|雨
+raise|抬起；增加；提高
+range|（一）系列
+rank|等级
+rapid|快速的
+rapidly|迅速地
+rare|罕见的
+rarely|很少
+rate|速度
+rather|相当
+raw|（食物）生的
+reach|到达
+react|作出回应
+reaction|反应
+reader|读者
+reading|阅读
+ready|准备好的；现成的
+real|现实的；真实的
+realistic|现实的；务实的；逼真的
+reality|现实；事实
+realize|实现
+really|事实上；真正地
+reason|原因
+reasonable|合理的
+recall|回想起；记得
+receipt|收据
+receive|得到；收到
+recent|最近的
+recently|最近
+reception|接待处，前台
+recipe|食谱
+recognize|认出，认识
+recommendation|推荐
+record|记录
+recording|录音
+recover|恢复
+recycle|回收
+red|红色
+reduce|减少
+reduction|减少
+refer|参考
+reference|参考书目
+reflect|反映
+refuse|拒绝
+regard|考虑，思考
+region|区域，地区
+regional|地区的；区域的
+register|登记，注册
+regret|遗憾
+regular|经常发生的；经常做的
+regularly|经常地
+reject|拒绝
+relate|涉及，关于
+related|有关的；相关的
+relation|关系
+relationship|关系
+relative|亲戚，亲属
+relatively|相对地
+relax|放松
+relaxed|放松的
+relaxing|令人轻松的
+release|释放
+relevant|相关的
+reliable|可靠的
+relief|宽慰，轻松
+religion|宗教
+religious|宗教的
+rely|依赖
+remain|留下；仍然是
+remark|谈论；评论
+remind|提醒
+remote|远的；遥远的
+remove|移开；拿开；去掉
+rent|租金；租用
+repair|修理；修补
+repeat|重复
+repeated|重复的
+replace|替换；更换
+reply|回复
+report|报告
+reporter|记者
+represent|表示；代表
+representative|代表，代理人
+reputation|名誉；声望
+request|要求，请求
+require|需要；要求
+requirement|需要；要求
+rescue|救援；营救
+research|研究
+reservation|预订；预约
+reserve|预订；预约
+resident|居民；住户
+resist|忍住；拒受……的影响
+resolve|解决
+resort|旅游胜地
+resource|资源
+respect|尊重；尊敬
+respond|回答；回应
+response|回答；回应
+responsibility|责任
+responsible|负责……
+rest (remaining part)|剩余部分；其余
+rest (sleep/relax)|休息
+restaurant|餐厅
+result|结果
+retain|保持；保留
+retire|退休
+retired|退休的
+reveal|揭示
+review|评论
+revise|复习；温习
+revolution|革命
+reward|报偿；酬谢；奖赏
+rhythm|节奏
+rice|大米
+rich|丰富的
+rid|清除；丢弃
+ride|骑（自行车、摩托车或马等），乘（车）
+right|正确的；准确的；向右地
+ring|戒指；打电话，（使）响起铃声
+rise|上升
+risk|风险；冒险做
+river|河
+robot|机器人
+rock (stone)|岩石，石头
+rock (music)|摇滚乐
+role|角色；职责
+roll|卷；绕
+romantic|浪漫的
+roof|屋顶
+room|房间
+root|根
+rope|绳子
+rough|粗糙的；高低不平的；粗略的
+round|圆形的；圆；围绕；到处
+route|路线
+routine|惯例；例行公事；常规的
+row|一排；一行；一列
+royal|皇家的
+rubber|橡胶
+rubbish|垃圾
+rude|粗鲁的
+rugby|橄榄球
+rule|规则；控制；统治
+run|跑；（使）运作
+runner|奔跑的人
+running|跑步
+rural|乡村的，农村的
+rush|赶紧；冲
+sad|悲伤的
+sadly|可悲的是
+safe|安全的
+safety|安全
+sail|驾驶帆船
+sailing|航行
+sailor|水手
+salad|沙拉
+salary|工资
+sale|卖，出售
+salt|盐
+same|相同的
+sample|样品；尝试
+sand|沙子
+sandwich|三明治
+satellite|卫星
+satisfied|满意的
+satisfy|使满足，使满意
+Saturday|星期六
+sauce|酱汁
+save|保存
+saving|存款
+say|说
+scale|刻度；大小；规模
+scan|扫描
+scared|害怕的
+scary|吓人的，恐怖的
+scene|情景，场景
+schedule|时刻表；安排
+scheme|方案，计划
+school|学校
+science|科学
+scientific|科学的
+scientist|科学家
+score|得（分）；得分，成绩
+scream|尖叫
+screen|屏幕
+script|电影剧本；剧本
+sculpture|雕塑
+sea|海
+search|搜索
+season|季节
+seat|座位
+second (next after the first)|第二
+second (unit of time)|秒
+secondary|中学的
+secondly|其次
+secret|秘密
+secretary|秘书
+section|部分；片段
+sector|部门
+secure|扣紧，拴牢；牢固的
+security|安全
+see|见
+seed|种子
+seek|寻找
+seem|似乎；仿佛
+select|选择
+selection|选择
+self|自我
+sell|出售
+send|发送
+senior|级别高的；年龄大一些的
+sense|感觉；理解；意识到；感觉到
+sensible|明智的
+sensitive|敏感的
+sentence|句子；判决
+separate|各自的；单独的；（使）分离；（使）分开
+September|九月
+sequence|顺序，次序
+series|系列
+serious|严肃的；严重的
+seriously|严重地；恶劣地
+servant|仆人
+serve|提供（食物或饮料）；接待，招待
+service|服务
+session|一段时间（或集会）；一场；一节
+set (put)|设置
+set (group)|套；副
+setting|位置；环境；情节背景
+settle|确定；决定；解决
+seven|七
+seventeen|十七
+seventy|七十
+several|一些；几个
+severe|非常严重的；严厉的
+sex|性别
+sexual|性别的
+shade|阴凉；阴影；色度
+shadow|阴影，影子
+shake|摇动；抖动；发抖
+shall|将要，将会；应该
+shallow|浅的，不深的
+shame|可惜，遗憾；羞愧
+shape|形状
+share|分享
+sharp|锋利的；尖的
+she|她
+sheep|羊
+sheet|床单
+shelf|架子
+shell|壳
+shelter|掩蔽（处）；躲避
+shift|移动；改变
+shine|闪耀
+shiny|有光泽的
+ship|船；运输，运送
+shirt|衬衫
+shock|震惊；生气
+shocked|震惊的
+shoe|鞋
+shoot|开（枪），射（箭）
+shooting|射击
+shop|商店；购买
+shopping|购物
+short|短的；矮的
+shot|射击；攻击，击打
+should|应该
+shoulder|肩膀
+shout|呼喊
+show|出示；显示；解释，说明
+shower|淋浴
+shut|关闭
+shy|害羞的
+sick|生病的；想吐的
+side|侧面，面；边
+sight|视力；名胜，景点
+sign|签（名）；签字；告示，标志
+signal|信号
+significant|重要的
+significantly|显著地；相当数量地
+silence|沉默；宁静
+silent|宁静的；寂静的
+silk|丝绸
+silly|愚蠢的
+silver|银色，银子；银色的
+similar|相似的，近似的
+similarity|类似；相似
+similarly|同样地；相似地
+simple|简单的，容易的
+simply|完全地；绝对地；仅仅；只不过
+since|此后，从此；自从……
+sincere|真诚的，诚实的
+sing|唱歌；演唱
+singer|歌手
+singing|歌唱
+single|单一的；单身的；唯一的
+sink|（使）沉没；（使）陷入
+sir|先生
+sister|姐妹
+sit|坐
+site|地点，位置；现场
+situation|处境，情况
+six|六
+sixteen|十六
+sixty|六十
+size|尺寸；大小；规模
+ski|滑雪
+skiing|滑雪
+skill|技能，技巧
+skin|皮肤
+skirt|女裙，半身裙
+sky|天空
+slave|奴隶
+sleep|睡觉
+slice|薄片；切成薄片
+slide|（使）滑动，（使）滑行
+slight|少量的，微小的
+slightly|稍微，略微
+slip|滑倒
+slope|山坡；斜坡
+slow|缓慢的；减速
+slowly|慢慢地
+small|小的
+smart|整洁漂亮的；聪明的
+smartphone|智能手机
+smell|发出……气味；闻到；气味
+smile|微笑
+smoke|烟雾
+smoking|吸烟
+smooth|光滑的，平滑的
+snake|蛇
+snow|雪
+so|所以
+soap|肥皂
+soccer|足球
+social|社交的，交际的
+society|社会
+sock|袜子
+soft|软的
+software|软件
+soil|泥土，土壤
+solar|太阳的；来自太阳的
+soldier|士兵
+solid|坚固的；坚硬的
+solution|解决方案
+solve|解决
+some|一些
+somebody|某人
+someone|某人
+something|某物；某事
+sometimes|有时
+somewhat|有点
+somewhere|某处
+son|儿子
+song|歌曲
+soon|不久，很快
+sorry|抱歉的，对不起的
+sort|种类；把……分类
+soul|灵魂
+sound|声音
+soup|汤
+source|来源
+south|南方
+southern|南方的
+space|空间；太空
+speak|说话
+speaker|发言者；演讲者；喇叭
+special|特别的
+specialist|专家
+species|物种
+specific|具体的；特有的
+specifically|特别地
+speech|演讲
+speed|速度
+spell|拼写
+spelling|拼写
+spend|花费
+spending|支出
+spicy|辣的
+spider|蜘蛛
+spirit|精神
+spiritual|精神的
+split|（使）裂开；（使）分开
+spoken|口头的
+sponsor|赞助商
+spoon|勺子
+sport|运动
+spot|地点
+spread|传播
+spring|春天
+square|正方形；广场
+stable|稳定的
+stadium|体育场
+staff|全体员工
+stage|阶段；舞台
+stair|楼梯
+stamp|邮票
+stand|站立；在；位于
+standard|标准
+star|明星；星星；担任主演
+stare|凝视
+start|开始；创办
+state|州；声明
+statement|声明
+station|车站
+statistic|统计数字
+statue|雕像
+status|状态
+stay|停留；停留时间
+steady|稳步的；持续的
+steal|偷
+steel|钢
+steep|陡峭的
+step|步骤；迈步；踩
+stick (push into/attach)|粘住，粘贴；固定住
+stick (piece of wood)|木棍
+sticky|黏的；涂有黏胶的
+stiff|硬的，坚实的；僵硬的
+still|仍然
+stock|存货
+stomach|胃
+stone|石头
+stop|停止
+store|商店；储存
+storm|暴风雨
+story|故事
+straight|直的；直率的
+strange|奇怪的
+stranger|陌生人
+strategy|策略
+stream|小河；流动
+street|街道
+strength|强度
+stress|压力；重读；强调
+stretch|伸长；拉伸
+strict|严格的
+string|细绳；线
+strong|强壮的；强烈的
+strongly|强烈地
+structure|结构；构成
+struggle|奋斗，努力；争斗
+student|学生
+studio|录制室，演播室；电影公司，摄影棚
+study|学习；攻读；书房
+stuff|物品，东西
+stupid|愚蠢的
+style|风格，作风
+subject|主题，话题；学科；科目
+submit|提交
+substance|物质；材料
+succeed|成功；实现目标
+success|成功
+successful|成功的
+successfully|成功地
+such|这样的；如此，这么
+sudden|突然的
+suddenly|突然
+suffer|受苦；受折磨
+sugar|糖
+suggest|建议
+suggestion|建议
+suit|套装；适合，适宜于
+suitable|合适的
+sum|金额；总数
+summarize|总结
+summary|总结
+summer|夏天
+sun|太阳
+Sunday|星期日
+supermarket|超市
+supply|供应，提供
+support|支持；赞成；拥护
+supporter|支持者，拥护者
+suppose|设想；( 根据所知 ) 认为
+sure|确定的，肯定的
+surely|当然
+surface|表面
+surgery|外科手术
+surprise|惊喜；使惊奇
+surprised|惊讶的
+surprising|令人惊讶的
+surround|环绕，包围
+surrounding|周围的
+survey|调查
+survive|存活
+suspect|怀疑；可疑分子
+swear|发誓
+sweater|毛衣
+sweep|打扫，清扫；带走，卷走
+sweet|甜的；迷人的；糖果
+swim|游泳
+swimming|游泳
+switch|打开/关闭（开关）；转换
+symbol|标志，象征
+sympathy|同情（心），理解
+symptom|症状
+system|系统
+table|表
+tablet|平板电脑
+tail|尾巴
+take|拿；夺取；取走
+tale|故事
+talent|天分，天赋；天才
+talented|有才能的
+talk|谈话
+tall|高的
+tank|容器
+tape|磁带；录音带
+target|目标
+task|任务
+taste|味道；味觉；尝……的味道
+tax|税；税款
+taxi|出租车
+tea|茶
+teach|教
+teacher|老师
+teaching|教学
+team|团队
+tear|撕开，撕掉；眼泪
+technical|技术的
+technique|技术
+technology|技术
+teenage|青少年的
+teenager|（13 岁至 19 岁的）青少年
+telephone|电话；给……打电话
+television|电视
+tell|告诉
+temperature|温度
+temporary|临时的
+ten|十
+tend|倾向；易于
+tennis|网球
+tent|帐篷
+term|学期；术语
+terrible|糟糕的；可怕的
+test|测试
+text|正文；教科书；发短信
+than|比
+thank|谢谢
+thanks|谢意；感谢
+that|那；那个；那人
+the|这，那（定冠词）
+theatre|剧院
+their|他们的
+theirs|他们的
+them|他们
+theme|主题
+themselves|他们自己
+then|然后
+theory|理论
+therapy|治疗；疗法
+there|那里
+therefore|因此
+they|他们
+thick|厚的
+thief|小偷
+thin|薄的
+thing|事物
+think|认为
+thinking|思考
+third|第三
+thirsty|口渴的
+thirteen|十三
+thirty|三十
+this|这个
+though|尽管
+thought|想法
+thousand|千
+threat|威胁
+threaten|威胁
+three|三
+throat|喉咙
+through|通过
+throughout|在各处；自始至终
+throw|投；掷；扔
+Thursday|星期四
+thus|因此
+ticket|票；入场券
+tidy|整洁的
+tie|打结；系；领带
+tight|紧的；密封的
+till|直到
+time|时间
+tin|罐头盒
+tiny|微小的
+tip|指点，指导；小费
+tired|疲倦的
+title|标题
+to|朝，向
+today|今天
+toe|脚趾
+together|一起；共同
+toilet|厕所
+tomato|番茄
+tomorrow|明天
+tone|语气，口吻
+tongue|舌头
+tonight|今晚
+too|太
+tool|工具
+tooth|牙齿
+top|顶部
+topic|话题；主题
+total|总数；总的，全部的
+totally|完全
+touch|碰，触摸
+tough|（食物）老的；结实的；坚固的
+tour|参观；旅行；巡回演出
+tourism|旅游业
+tourist|游客
+towards|向，朝；对着
+towel|毛巾
+tower|塔
+town|城镇，市镇
+toy|玩具
+track|轨道；小道；跑道
+trade|贸易
+tradition|传统
+traditional|传统的
+traffic|交通
+train|火车
+trainer|运动鞋
+training|训练
+transfer|转移
+transform|使大变样
+transition|转变；过渡
+translate|翻译
+translation|翻译
+transport|运输
+travel|旅行
+traveller|游客
+treat|对待；医治；请（客）
+treatment|治疗
+tree|树
+trend|趋势；倾向
+trial|审判；试用
+trick|骗局；恶作剧
+trip|旅行
+tropical|热带的
+trouble|问题，麻烦；困境
+trousers|裤子
+truck|卡车
+true|真正的；正确的
+truly|真实地；确实地
+trust|信任，信赖
+truth|真实性；事实
+try|尝试
+T-shirt|T 恤衫
+tube|软管；管子
+Tuesday|星期二
+tune|曲调，曲子，旋律
+tunnel|隧道
+turn|翻动；翻转；翻身
+TV|电视
+twelve|十二
+twenty|二十
+twice|两次
+twin|双胞胎之一
+two|（数字）2
+type|类型；打字
+typical|典型的
+typically|典型地
+tyre|轮胎
+ugly|丑陋的
+ultimately|最终
+umbrella|伞
+unable|不能做，无法做
+uncle|叔叔
+uncomfortable|不舒服的
+unconscious|昏迷的，不省人事的
+under|在（或到）下面
+underground|在地下
+understand|理解
+understanding|理解
+underwear|内衣
+unemployed|失业的
+unemployment|失业
+unexpected|出乎意料的
+unfair|不公平的
+unfortunately|不幸的是
+unhappy|不高兴的
+uniform|制服
+union|联合；合并；统一
+unique|独特的
+unit|单位
+united|联合的；统一的
+universe|宇宙
+university|大学
+unknown|未知的
+unless|除非
+unlike|与……不同
+unlikely|不大可能发生的
+unnecessary|不必要的
+unpleasant|令人不快的
+until|直到
+unusual|不寻常的
+up|向上；向较高处
+update|更新
+upon|在……上
+upper|较上的；上层的
+upset|难过的；失望的；使难过；使生气
+upstairs|楼上的
+upwards|向上
+urban|城市的
+urge|敦促
+us|我们
+use|使用
+used|熟悉的；用过的，二手的
+used to|过去常常做……
+useful|有用的
+user|用户
+usual|通常的；惯常的
+usually|通常
+vacation|假期
+valley|山谷
+valuable|值钱的，贵重的
+value|价值；价格；重视
+van|有盖小货车
+variety|多样化；变化
+various|各种各样的
+vary|变化
+vast|巨大的；广大的
+vegetable|蔬菜
+vehicle|车辆
+venue|场地
+version|版本；说法
+very|非常
+via|通过
+victim|受害者
+victory|胜利
+video|视频
+view|观点；看法；景象；观看
+viewer|观众
+village|村庄
+violence|暴力
+violent|暴力的
+virtual|虚拟的
+virus|病毒
+vision|幻像；视力
+visit|访问
+visitor|访客
+visual|视觉的；视力的
+vital|极其重要的
+vitamin|维生素
+voice|声音
+volume|体积
+volunteer|志愿者
+vote|投票
+wage|工资
+wait|等
+waiter|男服务员
+wake|醒来；叫醒
+walk|走
+wall|墙
+want|想要
+war|战争
+warm|温暖的；暖和的
+warn|警告
+warning|警告
+wash|洗
+washing|洗衣服
+waste|浪费；滥用；废品，垃圾
+watch|观看；注视；手表
+water|水；浇水
+wave|波浪；挥（手）；招手
+way|道路；路线
+we|我们
+weak|虚弱的，无力的；不够好的
+weakness|虚弱；弱点；不足
+wealth|财富
+wealthy|富有的
+weapon|武器
+wear|穿（衣服）；戴（首饰等）
+weather|天气
+web|网
+website|网站
+wedding|婚礼
+Wednesday|星期三
+week|星期
+weekend|周末
+weigh|有……重；称……的重量
+weight|重量
+welcome|欢迎
+well|很好地，令人满意地
+west|西，西方
+western|位于西面；西方国家的
+wet|湿的
+what|什么
+whatever|任何事物；任何东西
+wheel|轮子
+when|当
+whenever|每当，无论何时
+where|去哪里；在哪里
+whereas|尽管；但是；却
+wherever|无论到哪里；无论什么地方
+whether|是否
+which|哪个
+while|在……的时候；与……同时
+whisper|小声说话；耳语
+white|白色
+who|谁
+whole|整个
+whom|谁
+why|为什么
+wide|宽的
+widely|广泛地
+wife|妻子
+wild|野生的；疯狂的；猛烈的
+wildlife|野生动物
+will|将，将要
+willing|愿意，乐意
+win|获胜；赢
+wind|风；缠绕，曲折前进
+window|窗口，窗户
+wine|酒
+wing|翅膀；机翼
+winner|获胜者；冠军
+winter|冬天
+wire|金属线；电线；导线
+wise|聪明的
+wish|愿望
+with|和……一起
+within|在……里，在……内；不超过
+without|没有；缺少
+witness|目击者；目击，看到
+woman|女人
+wonder|想知道；惊讶；惊叹
+wonderful|绝妙的，极好的
+wood|木头
+wooden|木的
+wool|羊毛
+word|字；单词
+work|工作
+worker|工人
+working|工作
+world|世界
+worldwide|全世界的
+worried|担心的；忧虑的；发愁的
+worry|担心
+worse|更坏的；更糟的；更差的
+worst|最差的；最糟的；最严重的
+worth|值……钱的；价格；价值
+would|会
+wound|伤口；伤害
+wow|哇
+wrap|包，裹；包裹物
+writer|作家
+writing|写作
+written|书面的
+wrong|错误的
+yard|院子
+yeah|是的
+year|年
+yellow|黄色
+yes|是的
+yesterday|昨天
+yet|还；迄今
+you|你
+young|年轻的
+your|你的
+yours|你的
+yourself|你自己
+youth|青年
+zero|零
+zone|地带，地区
+`;
+const BOOKS = [{id: 'P3', name: 'P3 词汇'}, {id: 'P4', name: 'P4 词汇'}, {id: 'P5', name: 'P5 词汇'}, {id: 'P6', name: 'P6 词汇'}, {id: 'KET', name: 'KET 词汇'}, {id: 'PET', name: 'PET 词汇'}];
+const BANK = [];
+for (let i = 0; i < ALL.length; i += 50) BANK.push({book: 'P5', name: `第 ${i + 1}–${Math.min(i + 50, ALL.length)} 个`, words: ALL.slice(i, i + 50)});
+(() => {
+  const ket = RAW_KET.trim().split('\n').map(l => l.split('|').map(s => s.trim())).filter(p => p.length === 2 && p[0] && p[1]);
+  const GROUPS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'JKL', 'M', 'NO', 'P', 'QR', 'S', 'T', 'UV', 'W', 'XYZ'];
+  for (const g of GROUPS) {
+    const words = ket.filter(([w]) => g.includes(w[0].toUpperCase()));
+    if (!words.length) continue;
+    const label = g.length > 1 ? `${g[0]}–${g[g.length - 1]}` : g;
+    const parts = Math.ceil(words.length / 70), size = Math.ceil(words.length / parts);
+    for (let j = 0; j < parts; j++) BANK.push({book: 'KET', name: parts > 1 ? `${label} 开头（${j + 1}/${parts}）` : `${label} 开头`, words: words.slice(j * size, (j + 1) * size)});
+  }
+})();
+/* Newer books are added at the end of BANK so the group ids saved by students stay the same. */
+for (const [book, raw] of [['P6', RAW_P6], ['P4', RAW_P4], ['P3', RAW_P3]]) {
+  const ws = raw.trim().split('\n').map(l => l.split('|').map(s => s.trim())).filter(p => p.length === 2 && p[0] && p[1]);
+  for (let i = 0; i < ws.length; i += 50) {
+    const end = ws.length - (i + 50) < 10 ? ws.length : i + 50; /* a tiny last group joins the one before */
+    BANK.push({book, name: `第 ${i + 1}–${end} 个`, words: ws.slice(i, end)});
+    if (end === ws.length) break;
+  }
+}
+/* PET (B1) is grouped by first letter like KET, and added last so earlier group ids stay the same. */
+(() => {
+  const pet = RAW_PET.trim().split('\n').map(l => l.split('|').map(s => s.trim())).filter(p => p.length === 2 && p[0] && p[1]);
+  const GROUPS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'JK', 'L', 'M', 'N', 'O', 'P', 'QR', 'S', 'T', 'UV', 'WXYZ'];
+  for (const g of GROUPS) {
+    const words = pet.filter(([w]) => g.includes(w[0].toUpperCase()));
+    if (!words.length) continue;
+    const label = g.length > 1 ? `${g[0]}–${g[g.length - 1]}` : g;
+    const parts = Math.ceil(words.length / 70), size = Math.ceil(words.length / parts);
+    for (let j = 0; j < parts; j++) BANK.push({book: 'PET', name: parts > 1 ? `${label} 开头（${j + 1}/${parts}）` : `${label} 开头`, words: words.slice(j * size, (j + 1) * size)});
+  }
+})();
+const BANK_NOTE = '老师词库：P3、P4、P5、P6 英语词汇表，KET（A2）和 PET（B1）词汇表，重复出现的单词只算一次';
+
+const MIN = 60e3, HR = 36e5, DAY = 864e5;
+const INT = [5*MIN, 30*MIN, 12*HR, DAY, 2*DAY, 4*DAY, 7*DAY, 15*DAY];
+const INT_L = ['5 分钟','30 分钟','12 小时','1 天','2 天','4 天','7 天','15 天'];
+const LK = 'vocab-trainer-v1';
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* Each account's data lives under its own key: vocab-trainer-v1:<username> */
+const fresh = () => ({prog: {}, mine: [], set: {n: 10, auto: true, scope: 'all'}});
+let S = fresh(), USER = null;
+function loadUser(u) {
+  S = fresh();
+  try { const r = JSON.parse(localStorage.getItem(LK + ':' + u) || 'null'); if (r) { S.prog = r.prog || {}; S.mine = r.mine || []; Object.assign(S.set, r.set || {}); } } catch (e) {}
+}
+let setTimer = 0, lastSet = '';
+const saveL = () => {
+  if (!USER) return;
+  if (FIREBASE) {
+    const js = JSON.stringify(S.set); if (js === lastSet) return;
+    clearTimeout(setTimer); setTimer = setTimeout(() => { lastSet = js; cloudWrite({set: S.set}); }, 800); return;
+  }
+  try { localStorage.setItem(LK + ':' + USER, JSON.stringify(S)); } catch (e) {}
+};
+
+const $ = id => document.getElementById(id);
+const key = w => String(w).trim().toLowerCase().replace(/\s+/g, ' ');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const listName = id => id === 'mine' ? '我的单词' : id.startsWith('book:') ? '全部 ' + ((BOOKS.find(b => b.id === id.slice(5)) || {}).name || '') : (L => L ? `${L.book} ${L.name}` : '')(BANK[+id.slice(1)]);
+
+/* ---------- words ---------- */
+let W = new Map();
+function buildWords() {
+  W = new Map();
+  BANK.forEach((L, i) => L.words.forEach(([w, zh]) => {
+    const k = key(w);
+    if (!W.has(k)) W.set(k, {k, w, zh, lists: ['L' + i], books: [L.book], mine: false});
+    else { const o = W.get(k); o.lists.push('L' + i); if (!o.books.includes(L.book)) o.books.push(L.book); }
+  }));
+  S.mine.forEach(x => {
+    const k = key(x.w);
+    if (!W.has(k)) W.set(k, {k, w: x.w, zh: x.zh, lists: ['mine'], books: [], mine: true});
+    else { const o = W.get(k); o.lists.push('mine'); o.mine = true; }
+  });
+}
+const inScope = (x, sc) => sc === 'all' || (sc.startsWith('book:') ? x.books.includes(sc.slice(5)) : x.lists.includes(sc));
+const bookOf = sc => sc.startsWith('book:') ? sc.slice(5) : sc.startsWith('L') ? (BANK[+sc.slice(1)] || {}).book : '';
+const recs = () => Object.entries(S.prog).filter(([k]) => W.has(k));
+const dueNow = () => recs().filter(([, r]) => r.s === 'l' && r.due <= Date.now()).sort((a, b) => a[1].due - b[1].due).map(([k]) => k);
+const learning = () => recs().filter(([, r]) => r.s === 'l').sort((a, b) => a[1].due - b[1].due);
+const newIn = sc => [...W.values()].filter(x => inScope(x, sc) && !S.prog[x.k]);
+
+function fmtDue(t) {
+  const d = t - Date.now();
+  if (d <= 0) return '现在';
+  if (d < HR) return Math.ceil(d / MIN) + ' 分钟后';
+  if (d < DAY) return Math.round(d / HR) + ' 小时后';
+  return Math.round(d / DAY) + ' 天后';
+}
+
+/* ---------- online saving: one Firestore document per student, users/<uid> ---------- */
+const enc = k => k;
+let CLOUD = null, REF = null, unsub = null, pending = 0;
+function syncNote(t) { const n = $('sync'); if (n) n.textContent = t; }
+function cloudWrite(obj) {
+  if (!REF) return;
+  pending++; syncNote('保存中…');
+  REF.set(Object.assign(obj, {updated: firebase.firestore.FieldValue.serverTimestamp()}), {merge: true})
+    .then(() => { if (!--pending) syncNote('已保存'); })
+    .catch(() => { pending = Math.max(0, pending - 1); syncNote('保存失败，请检查网络'); });
+}
+function dbSet(id, data) {
+  if (!REF) return;
+  if (id.startsWith('p_')) { const {type, k, ...rec} = data; cloudWrite({prog: {[k]: rec}}); }
+  else if (id.startsWith('m_')) cloudWrite({mine: S.mine});
+}
+function dbDel(id) {
+  if (!REF) return;
+  if (id.startsWith('p_')) REF.update(new firebase.firestore.FieldPath('prog', id.slice(2)), firebase.firestore.FieldValue.delete()).catch(() => syncNote('保存失败，请检查网络'));
+  else if (id.startsWith('m_')) cloudWrite({mine: S.mine});
+}
+
+function setProg(k, rec) { rec.t = Date.now(); S.prog[k] = rec; saveL(); dbSet('p_' + enc(k), Object.assign({type: 'p', k}, rec)); }
+function delProg(k) { delete S.prog[k]; saveL(); dbDel('p_' + enc(k)); }
+function addMine(w, zh) {
+  w = w.trim().replace(/\s+/g, ' '); zh = zh.trim();
+  const k = key(w);
+  if (!w || !zh) return false;
+  if (S.mine.some(x => key(x.w) === k)) return false;
+  const x = {w, zh, t: Date.now()};
+  S.mine.push(x); saveL(); dbSet('m_' + enc(k), Object.assign({type: 'm', k}, x));
+  return true;
+}
+function delMine(k) {
+  S.mine = S.mine.filter(x => key(x.w) !== k); saveL(); dbDel('m_' + enc(k));
+  buildWords(); if (!W.has(k)) delProg(k);
+}
+
+/* ---------- accounts (stored in this browser; passwords are kept only as salted hashes) ---------- */
+const AK = 'vocab-trainer-accounts-v1', SK = 'vocab-trainer-session';
+const loadAcc = () => { try { return JSON.parse(localStorage.getItem(AK) || 'null') || {users: {}}; } catch (e) { return {users: {}}; } };
+const saveAcc = a => { try { localStorage.setItem(AK, JSON.stringify(a)); return true; } catch (e) { return false; } };
+const ukey = u => u.trim().toLowerCase();
+const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+/* Plain-JS SHA-256 for browsers without crypto.subtle (pages served over plain http). */
+function sha256(str) {
+  const s = unescape(encodeURIComponent(str)), rr = (v, n) => (v >>> n) | (v << (32 - n));
+  const P = 2 ** 32, H = [], K = [], comp = {};
+  for (let c = 2, n = 0; n < 64; c++) if (!comp[c]) { for (let i = 0; i < 313; i += c) comp[i] = 1; H[n] = (c ** .5 * P) | 0; K[n++] = (c ** (1 / 3) * P) | 0; }
+  let m = s + '\x80'; while (m.length % 64 - 56) m += '\x00';
+  const w = []; for (let i = 0; i < m.length; i++) w[i >> 2] |= m.charCodeAt(i) << ((3 - i) % 4) * 8;
+  w.push((s.length * 8 / P) | 0, s.length * 8);
+  let h = H.slice(0, 8);
+  for (let j = 0; j < w.length;) {
+    const x = w.slice(j, j += 16), o = h; h = h.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const a = h[0], e = h[4], x15 = x[i - 15], x2 = x[i - 2];
+      if (i >= 16) x[i] = (x[i - 16] + (rr(x15, 7) ^ rr(x15, 18) ^ (x15 >>> 3)) + x[i - 7] + (rr(x2, 17) ^ rr(x2, 19) ^ (x2 >>> 10))) | 0;
+      const t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ (~e & h[6])) + K[i] + x[i];
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h = [(t1 + t2) | 0].concat(h); h[4] = (h[4] + t1) | 0;
+    }
+    for (let i = 0; i < 8; i++) h[i] = (h[i] + o[i]) | 0;
+  }
+  return h.slice(0, 8).map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+async function hashPw(pw, salt, alg) {
+  if (alg === 'pbkdf2') {
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations: 100000, hash: 'SHA-256'}, km, 256));
+  }
+  let h = salt + pw; for (let i = 0; i < 3000; i++) h = sha256(salt + h); return h;
+}
+const canPbkdf2 = () => !!(window.crypto && crypto.subtle && crypto.subtle.importKey);
+const newSalt = () => { const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256); return hex(a); };
+
+let mode = 'login';
+function setMode(m) {
+  mode = m;
+  $('m-login').setAttribute('aria-selected', m === 'login'); $('m-signup').setAttribute('aria-selected', m === 'signup');
+  $('ap2w').hidden = m === 'login'; $('ago').textContent = m === 'login' ? '登录' : '注册并开始学习';
+  $('ap').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+  $('aerr').textContent = '';
+}
+function lock(on) {
+  $('auth').hidden = !on;
+  document.querySelector('header').inert = on; document.querySelector('main').inert = on;
+  if (on) setTimeout(() => ($('au').value ? $('ap') : $('au')).focus(), 0);
+}
+function showApp(name) {
+  buildWords(); Q = null; tab('study'); renderAll();
+  $('who').textContent = name;
+  $('t-acct').hidden = !(FIREBASE && CLOUD && !isAdmin());
+  $('t-admin').hidden = !isAdmin(); $('addetail').innerHTML = ''; ADM = null;
+  $('ap').value = ''; $('ap2').value = '';
+  lock(false);
+  showRank();
+}
+
+/* ---------- sign-up number: "你是本网站第 N 位用户", counted by sign-up time ----------
+   Online, each student adds one entry {created} to the "order" collection (no names or progress in it);
+   their number is how many entries were created at or before theirs. The admin account is not counted. */
+async function myRank() {
+  if (isAdmin()) return 0;
+  if (!FIREBASE) {
+    const acc = JSON.parse(localStorage.getItem(AK) || '{"users":{}}'), me = (acc.users || {})[USER];
+    if (!me) return 0;
+    return Object.entries(acc.users).filter(([k, u]) => k !== ADMIN && (u.created || 0) <= (me.created || 0)).length;
+  }
+  const reg = CLOUD.db.collection('order'), ref = REF, mine = reg.doc(ref.id);
+  let snap = await mine.get();
+  if (!snap.exists) {
+    const u = await ref.get({source: 'server'}), created = u.exists && u.data().created;
+    if (!created) return 0;
+    await mine.set({created});
+    snap = await mine.get({source: 'server'});
+  }
+  const q = reg.where('created', '<=', snap.data().created);
+  if (typeof q.count === 'function') return (await q.count().get()).data().count;
+  return (await q.get()).size;
+}
+async function showRank() {
+  const el = $('rank'), who = USER;
+  el.hidden = true;
+  let n = 0;
+  try { n = await myRank(); } catch (e) {}
+  if (n && USER === who) { el.innerHTML = `你是本网站第 <b>${n}</b> 位用户`; el.hidden = false; }
+}
+function enter(name, remember) {
+  USER = ukey(name);
+  try { sessionStorage.setItem(SK, USER); } catch (e) {}
+  try { if (remember) localStorage.setItem(SK, USER); else localStorage.removeItem(SK); } catch (e) {}
+  loadUser(USER); showApp(name);
+}
+async function logout() {
+  clearTimeout(setTimer); if (FIREBASE && REF) cloudWrite({set: S.set}); else saveL();
+  clearTimeout(timer);
+  try { sessionStorage.removeItem(SK); localStorage.removeItem(SK); } catch (e) {}
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+  if (unsub) { unsub(); unsub = null; }
+  REF = null; USER = null; S = fresh(); Q = null; ADM = null; $('t-admin').hidden = true; $('rank').hidden = true; $('adlist').innerHTML = ''; $('addetail').innerHTML = '';
+  buildWords(); tab('study'); renderAll(); syncNote('');
+  $('au').value = ''; $('ap').value = ''; $('ap2').value = ''; $('arem').checked = false;
+  setMode('login'); lock(true);
+  if (CLOUD) try { await CLOUD.auth.signOut(); } catch (e) {}
+}
+
+/* ---------- teacher's page: only the account named ONEEDU sees it ----------
+   Online, Firestore's rules decide who may read other students' records (see SETUP.md); this check only shows the tab. */
+const ADMIN = 'oneedu', ADMIN_EMAIL = 'a-oneedu@students.example.com';
+let ADM = null, admSel = null;
+function isAdmin() {
+  if (FIREBASE) return !!(CLOUD && CLOUD.auth.currentUser && CLOUD.auth.currentUser.email === ADMIN_EMAIL);
+  return USER === ADMIN;
+}
+const tsMs = v => !v ? 0 : typeof v === 'number' ? v : v.toMillis ? v.toMillis() : 0;
+const fmtTime = t => t ? new Date(t).toLocaleString('zh-CN', {year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}) : '—';
+function agoText(t) {
+  if (!t) return '从未';
+  const d = Date.now() - t;
+  if (d < HR) return Math.max(1, Math.round(d / MIN)) + ' 分钟前';
+  if (d < DAY) return Math.round(d / HR) + ' 小时前';
+  return Math.round(d / DAY) + ' 天前';
+}
+function studentRow(id, v, created) {
+  const prog = v.prog || {}, vals = Object.values(prog);
+  const lastWord = vals.reduce((m, r) => Math.max(m, r.t || 0), 0);
+  return {
+    id, v, name: v.name || id, created,
+    last: Math.max(tsMs(v.lastSeen), tsMs(v.updated), lastWord),
+    seen: vals.length, learning: vals.filter(r => r.s === 'l').length, known: vals.filter(r => r.s !== 'l').length,
+    due: vals.filter(r => r.s === 'l' && r.due <= Date.now()).length, mine: (v.mine || []).length,
+    book: ((BOOKS.find(b => b.id === (v.set || {}).book) || {}).name) || '—'
+  };
+}
+async function loadAdmin() {
+  if (!isAdmin()) return;
+  $('adinfo').textContent = '正在读取学生记录…'; $('adrefresh').disabled = true;
+  try {
+    const list = [];
+    if (FIREBASE) {
+      const snap = await CLOUD.db.collection('users').get();
+      snap.forEach(d => { const v = d.data(); if (ukey(v.name || '') !== ADMIN && d.id !== USER) list.push(studentRow(d.id, v, tsMs(v.created))); });
+      /* Give students who signed up before numbers existed their place in the sign-up order. */
+      const reg = CLOUD.db.collection('order'), have = new Set((await reg.get()).docs.map(d => d.id));
+      for (const s of list) if (!have.has(s.id) && s.v.created) try { await reg.doc(s.id).set({created: s.v.created}); } catch (e) {}
+    } else {
+      const acc = JSON.parse(localStorage.getItem(AK) || '{"users":{}}');
+      for (const [k, u] of Object.entries(acc.users || {})) {
+        if (k === ADMIN) continue;
+        let v = {}; try { v = JSON.parse(localStorage.getItem(LK + ':' + k) || '{}') || {}; } catch (e) {}
+        list.push(studentRow(k, Object.assign({name: u.name}, v), u.created || 0));
+      }
+    }
+    [...list].sort((a, b) => (a.created || 0) - (b.created || 0)).forEach((s, i) => { s.no = s.created ? i + 1 : 0; });
+    ADM = list.sort((a, b) => b.last - a.last);
+    $('adinfo').textContent = (FIREBASE ? '所有在网上注册的学生。' : '这台设备上注册的学生（本地模式只能看到这台设备的账号）。') + '更新时间：' + fmtTime(Date.now());
+    renderAdmin();
+  } catch (e) {
+    ADM = null;
+    $('adinfo').textContent = e && e.code === 'permission-denied'
+      ? '没有权限读取学生记录：请在 Firebase 的 Firestore → 规则里加入管理员规则（见 SETUP.md）。'
+      : '读取失败，请检查网络后点“刷新”。';
+    $('adstats').innerHTML = ''; $('adlist').innerHTML = '';
+  } finally { $('adrefresh').disabled = false; }
+}
+function renderAdmin() {
+  if (!ADM) return;
+  const now = Date.now(), act = d => ADM.filter(s => s.last && now - s.last < d).length;
+  const st = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+  $('adstats').innerHTML = st(ADM.length, '注册学生') + st(act(DAY), '24 小时内使用') + st(act(7 * DAY), '7 天内使用') + st(act(30 * DAY), '30 天内使用') +
+    st(ADM.reduce((n, s) => n + s.seen, 0), '一共学过的单词');
+  const q = ($('adq').value || '').trim().toLowerCase();
+  const list = ADM.filter(s => !q || s.name.toLowerCase().includes(q));
+  $('adlist').innerHTML = list.length ? `<div class="scroll"><table class="stack"><thead><tr><th>编号</th><th>学生</th><th>最近使用</th><th>学过</th><th>生词本</th><th>该复习</th><th>已掌握</th><th>自己添加</th><th>正在学</th><th>注册时间</th><th></th></tr></thead><tbody>` +
+    list.map(s => `<tr${s.id === admSel ? ' class="sel"' : ''}><td>${s.no ? '第 ' + s.no + ' 位' : '—'}</td><td class="w">${esc(s.name)}</td><td title="${esc(fmtTime(s.last))}">${agoText(s.last)}</td><td>${s.seen}</td><td>${s.learning}</td><td>${s.due}</td><td>${s.known}</td><td>${s.mine}</td><td>${esc(s.book)}</td><td class="note">${fmtTime(s.created)}</td><td><button class="btn alt sm" data-stu="${esc(s.id)}">查看</button></td></tr>`).join('') +
+    `</tbody></table></div>` : `<div class="empty">${ADM.length ? '没有找到这个学生。' : '还没有学生注册。'}</div>`;
+}
+function renderStudent(id) {
+  const s = (ADM || []).find(x => x.id === id); if (!s) return;
+  admSel = id; renderAdmin();
+  const mineZh = {}; (s.v.mine || []).forEach(m => { mineZh[key(m.w)] = m.zh; });
+  const word = k => { const x = W.get(k); return {w: x ? x.w : k, zh: x ? x.zh : (mineZh[k] || '')}; };
+  const prog = Object.entries(s.v.prog || {});
+  const learning = prog.filter(([, r]) => r.s === 'l').sort((a, b) => a[1].due - b[1].due);
+  const known = prog.filter(([, r]) => r.s !== 'l').sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+  const tbl = (head, rows) => rows.length ? `<div class="scroll"><table class="stack"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="note">没有。</p>`;
+  $('addetail').innerHTML = `<div class="panel" style="margin-top:20px">
+    <div class="head"><h3 style="margin:0">${esc(s.name)} 的记录</h3><button class="btn alt sm" data-act="adclose" type="button">关闭</button></div>
+    <p class="note">注册：${fmtTime(s.created)} · 最近使用：${fmtTime(s.last)} · 正在学：${esc(s.book)}</p>
+    <h3>生词本（${learning.length}）</h3>` +
+    tbl(['单词', '中文', '复习进度', '答错次数', '下次复习'], learning.map(([k, r]) => { const x = word(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td>${r.st || 0} / 8</td><td>${r.wr || 0}</td><td>${fmtDue(r.due)}</td></tr>`; })) +
+    `<h3 style="margin-top:20px">已掌握（${known.length}）</h3>` +
+    tbl(['单词', '中文', '时间'], known.map(([k, r]) => { const x = word(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td class="note">${fmtTime(r.t)}</td></tr>`; })) +
+    `<h3 style="margin-top:20px">自己添加的单词（${(s.v.mine || []).length}）</h3>` +
+    tbl(['单词', '中文'], (s.v.mine || []).map(m => `<tr><td class="w" lang="en">${esc(m.w)}</td><td class="z">${esc(m.zh)}</td></tr>`)) + `</div>`;
+  $('addetail').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+$('adrefresh').addEventListener('click', loadAdmin);
+$('adq').addEventListener('input', renderAdmin);
+$('p-admin').addEventListener('click', e => {
+  const b = e.target.closest('[data-stu]'); if (b) { renderStudent(b.dataset.stu); return; }
+  if (e.target.closest('[data-act=adclose]')) { admSel = null; $('addetail').innerHTML = ''; renderAdmin(); }
+});
+
+/* ---------- online accounts (Firebase): username + password, data saved per student ---------- */
+const FBV = '10.12.2';
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
+/* Firebase signs in with an e-mail address, so each username is turned into a made-up address that is never e-mailed. */
+function toEmail(name) {
+  const k = ukey(name);
+  if (/^[a-z0-9][a-z0-9_-]*$/.test(k)) return 'a-' + k + '@students.example.com';
+  const b = new TextEncoder().encode(k);
+  if (b.length > 30) return null;
+  return 'u-' + Array.from(b, x => x.toString(16).padStart(2, '0')).join('') + '@students.example.com';
+}
+function authMsg(code) {
+  return ({
+    'auth/email-already-in-use': '这个用户名已经有人用了，请换一个，或者直接登录。',
+    'auth/invalid-credential': '用户名或密码不对，请再试一次。',
+    'auth/invalid-login-credentials': '用户名或密码不对，请再试一次。',
+    'auth/wrong-password': '用户名或密码不对，请再试一次。',
+    'auth/user-not-found': '用户名或密码不对，请再试一次。',
+    'auth/weak-password': '密码至少要 6 个字符。',
+    'auth/too-many-requests': '尝试次数太多，请过几分钟再试。',
+    'auth/network-request-failed': '连不上网络，请检查网络后再试。',
+    'auth/operation-not-allowed': '老师还没有在 Firebase 里打开“电子邮件/密码”登录。',
+    'auth/user-disabled': '这个账号已被停用，请联系老师。',
+    'auth/popup-closed-by-user': '',
+    'auth/cancelled-popup-request': '',
+    'auth/operation-not-supported-in-this-environment': '请不要直接打开文件，请用网站地址（https://oneedusg.github.io/…）打开再用 Google 登录。',
+    'auth/account-exists-with-different-credential': '这个邮箱已经用别的方式注册过了。请先用原来的方式登录，再到“账号”里连接。',
+    'auth/operation-not-allowed': '这种登录方式还没有在 Firebase 里打开，请老师设置。',
+    'auth/popup-blocked': '浏览器拦截了弹出窗口，请允许弹窗后再试。',
+    'auth/unauthorized-domain': '这个网址还没有加入 Firebase 的“已授权网域”，请老师设置。',
+  })[code] ?? (/api-key|invalid-api|configuration|app-not-authorized|unauthorized-domain/.test(code || '') ? 'Firebase 设置不对，请老师检查 index.html 里的 FIREBASE 设置。' : '出错了，请再试一次。');
+}
+let pendingSignup = null;
+async function initCloud() {
+  $('ago').disabled = true; $('aerr').textContent = '';
+  $('anote').textContent = '正在连接…';
+  try {
+    for (const m of ['app', 'auth', 'firestore']) await loadScript(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`);
+    firebase.initializeApp(FIREBASE);
+    CLOUD = {auth: firebase.auth(), db: firebase.firestore()};
+  } catch (e) {
+    $('aerr').textContent = '连不上服务器，请检查网络后刷新页面。';
+    $('anote').textContent = ''; return;
+  }
+  $('anote').textContent = '账号保存在网上，在任何电脑、平板或手机上都能登录。请记住你的密码；忘记了请告诉老师。在公用电脑上学完请点“退出登录”。';
+  $('ago').disabled = false;
+  $('gwrap').hidden = false;
+  CLOUD.auth.onAuthStateChanged(u => { if (u) startCloud(u).catch(() => { $('aerr').textContent = '读取学习记录失败，请刷新页面再试。'; CLOUD.auth.signOut(); }); else if (!USER) lock(true); });
+}
+function applyRemote(v) {
+  S = fresh();
+  S.prog = v.prog || {}; S.mine = Array.isArray(v.mine) ? v.mine : []; Object.assign(S.set, v.set || {});
+  lastSet = JSON.stringify(S.set);
+}
+async function startCloud(user) {
+  const ref = CLOUD.db.collection('users').doc(user.uid);
+  const snap = await ref.get();
+  let name;
+  if (!snap.exists) {
+    const p = pendingSignup && pendingSignup.email === user.email ? pendingSignup : null;
+    name = p ? p.name : niceName(user);
+    const d = p ? p.data : fresh();
+    await ref.set({name, prog: d.prog, mine: d.mine, set: d.set, created: firebase.firestore.FieldValue.serverTimestamp()});
+    S = d;
+  } else { const v = snap.data(); name = v.name || niceName(user); applyRemote(v); }
+  pendingSignup = null;
+  REF = ref; USER = user.uid;
+  showApp(name); syncNote('已保存');
+  cloudWrite({lastSeen: firebase.firestore.FieldValue.serverTimestamp()}); /* for the teacher's page: when the student last opened the site */
+  /* Keep this page in step with changes made on another device. */
+  unsub = ref.onSnapshot(s => {
+    if (!s.exists || s.metadata.hasPendingWrites || REF !== ref) return;
+    applyRemote(s.data()); buildWords(); renderControls(); renderStats();
+    if (cur === 'book') renderBook(); if (cur === 'bank' && !document.activeElement.closest('#p-bank')) renderBank(); if (!Q) show();
+  }, () => syncNote('同步中断，请刷新页面'));
+}
+async function submitCloud(name, pw, err) {
+  const email = toEmail(name);
+  if (!email) { err.textContent = '用户名太长了（中文最多 10 个字）。'; return; }
+  if (pw.length < 6) { err.textContent = '密码至少要 6 个字符。'; $('ap').focus(); return; }
+  if (mode === 'signup' && pw !== $('ap2').value) { err.textContent = '两次输入的密码不一样。'; $('ap2').focus(); return; }
+  const P = firebase.auth.Auth.Persistence;
+  await CLOUD.auth.setPersistence($('arem').checked ? P.LOCAL : P.SESSION);
+  if (mode === 'signup') {
+    /* A student who already studied in this browser keeps that progress in the new online account. */
+    let data = fresh();
+    try { const r = JSON.parse(localStorage.getItem(LK + ':' + ukey(name)) || 'null'); if (r) { data.prog = r.prog || {}; data.mine = r.mine || []; Object.assign(data.set, r.set || {}); } } catch (x) {}
+    pendingSignup = {email, name, data};
+    await CLOUD.auth.createUserWithEmailAndPassword(email, pw);
+  } else await CLOUD.auth.signInWithEmailAndPassword(email, pw);
+}
+
+function niceName(u) {
+  const e = u.email || '';
+  const pre = /privaterelay\.appleid\.com$/i.test(e) ? '' : e.split('@')[0];
+  return (u.displayName || pre || '新同学').slice(0, 20);
+}
+const OAUTH = {
+  google: { id: 'google.com', label: 'Google', make: () => new firebase.auth.GoogleAuthProvider(), btn: 'agoogle', pre: 'g' },
+  yahoo: { id: 'yahoo.com', label: 'Yahoo', make: () => new firebase.auth.OAuthProvider('yahoo.com'), btn: 'ayahoo', pre: 'y' },
+  github: { id: 'github.com', label: 'GitHub', make: () => { const p = new firebase.auth.GithubAuthProvider(); p.addScope('user:email'); return p; }, btn: 'agithub', pre: 'h' }
+};
+
+async function oauthSignIn(key) {
+  const err = $('aerr'); err.textContent = '';
+  if (!CLOUD) return;
+  const o = OAUTH[key]; const b = $(o.btn); b.disabled = true;
+  try {
+    const P = firebase.auth.Auth.Persistence;
+    await CLOUD.auth.setPersistence($('arem').checked ? P.LOCAL : P.SESSION);
+    await CLOUD.auth.signInWithPopup(o.make());
+  } catch (x) { console.error(o.label + ' sign-in:', x); err.textContent = authMsg(x && x.code); }
+  finally { b.disabled = false; }
+}
+
+function renderAcct() {
+  const u = CLOUD && CLOUD.auth.currentUser;
+  Object.values(OAUTH).forEach(o => {
+    const info = u && u.providerData.find(d => d.providerId === o.id);
+    $(o.pre + 'msg').textContent = '';
+    $(o.pre + 'state').textContent = info ? '已连接 ' + o.label + '：' + (info.email || info.displayName || '') : '还没有连接 ' + o.label + ' 账号。';
+    $(o.pre + 'connect').hidden = !!info;
+  });
+}
+async function oauthConnect(key) {
+  const o = OAUTH[key]; const m = $(o.pre + 'msg'); m.textContent = '';
+  const u = CLOUD && CLOUD.auth.currentUser;
+  if (!u) return;
+  const b = $(o.pre + 'connect'); b.disabled = true;
+  try {
+    await u.linkWithPopup(o.make());
+    renderAcct(); $(o.pre + 'msg').textContent = '连接成功！';
+  } catch (x) {
+    console.error(o.label + ' link:', x);
+    const c = x && x.code;
+    m.textContent = c === 'auth/credential-already-in-use' ? '这个 ' + o.label + ' 账号已经连接了另一个账号，请换一个账号。'
+      : c === 'auth/provider-already-linked' ? '已经连接过了。'
+      : authMsg(c);
+  } finally { b.disabled = false; }
+}
+
+async function submitAuth(e) {
+  e.preventDefault();
+  const name = $('au').value.trim().replace(/\s+/g, ' '), pw = $('ap').value, k = ukey(name), err = $('aerr');
+  err.textContent = '';
+  if (!name) { err.textContent = '请输入用户名。'; $('au').focus(); return; }
+  if (FIREBASE) {
+    if (!CLOUD) return;
+    $('ago').disabled = true;
+    try { await submitCloud(name, pw, err); }
+    catch (x) { pendingSignup = null; err.textContent = authMsg(x && x.code); }
+    finally { $('ago').disabled = false; }
+    return;
+  }
+  if (pw.length < 4) { err.textContent = '密码至少要 4 个字符。'; $('ap').focus(); return; }
+  const acc = loadAcc();
+  $('ago').disabled = true;
+  try {
+    if (mode === 'signup') {
+      if (acc.users[k]) { err.textContent = '这个用户名已经有人用了，请换一个，或者直接登录。'; return; }
+      if (pw !== $('ap2').value) { err.textContent = '两次输入的密码不一样。'; $('ap2').focus(); return; }
+      const alg = canPbkdf2() ? 'pbkdf2' : 'sha', salt = newSalt();
+      const first = !Object.keys(acc.users).length;
+      acc.users[k] = {name, salt, alg, hash: await hashPw(pw, salt, alg), created: Date.now()};
+      if (!saveAcc(acc)) { err.textContent = '这个浏览器不能保存数据（可能是无痕模式），无法注册。'; return; }
+      /* Progress saved before accounts existed goes to the first account made in this browser. */
+      if (first) { try { const old = localStorage.getItem(LK); if (old && !localStorage.getItem(LK + ':' + k)) { localStorage.setItem(LK + ':' + k, old); localStorage.removeItem(LK); } } catch (x) {} }
+      enter(name, $('arem').checked);
+    } else {
+      const u = acc.users[k];
+      if (!u || (await hashPw(pw, u.salt, u.alg)) !== u.hash) { err.textContent = '用户名或密码不对，请再试一次。'; $('ap').select(); return; }
+      enter(u.name, $('arem').checked);
+    }
+  } catch (x) { err.textContent = '出错了，请再试一次。'; }
+  finally { $('ago').disabled = false; }
+}
+
+/* ---------- speech ---------- */
+let TTS = null;
+function speak(w) {
+  const fb = () => { try { const s = window.speechSynthesis; if (!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .9; s.speak(u); } catch (e) {} };
+  if (TTS) TTS.speak(w, {language: 'en', rate: .9}).catch(fb); else fb();
+}
+
+/* ---------- quiz ---------- */
+let Q = null, timer = 0;
+/* Wrong answers: never a near-synonym (shares a meaningful Chinese character), preferably the same kind of word. */
+const STOP = new Set(Array.from('的地得了被使把一不人有之者性所于以在上下中个们其而与和或等及到出为可'));
+const chars = zh => new Set(Array.from(zh.replace(/^[a-z]+\.\s*/i, '')).filter(c => /[一-鿿]/.test(c) && !STOP.has(c)));
+const kind = x => {
+  const p = (x.zh.match(/^[a-z]+\./i) || [''])[0].toLowerCase();
+  if (p) return p;
+  if (/[\s]/.test(x.w.trim())) return 'phrase';
+  const segs = x.zh.split(/[；;，,/]/).map(s => s.trim()).filter(Boolean);
+  if (/ly$/i.test(x.w) || segs.some(s => /地$/.test(s))) return 'adv';
+  if (segs.some(s => /的$/.test(s))) return 'adj';
+  return 'other';
+};
+function options(k) {
+  const x = W.get(k), xc = chars(x.zh), kx = kind(x);
+  /* Wrong answers come from the same word book when the word has one (KET words get KET-level meanings). */
+  const same = y => !x.books.length || y.books.some(b => x.books.includes(b));
+  const all = shuffle([...W.values()].filter(y => y.k !== k && y.zh !== x.zh && same(y)));
+  const far = all.filter(y => { for (const c of chars(y.zh)) if (xc.has(c)) return false; return true; });
+  const pools = [far.filter(y => kind(y) === kx), far, all];
+  const pick = [];
+  for (const pool of pools) for (const y of pool) {
+    if (pick.length === 2) break;
+    if (pick.includes(y.zh)) continue;
+    if (pick.length && [...chars(y.zh)].some(c => chars(pick[0]).has(c)) && pool !== all) continue;
+    pick.push(y.zh);
+  }
+  return shuffle([x.zh, ...pick]);
+}
+function start(mode) {
+  clearTimeout(timer);
+  let ks = [];
+  if (mode === 'learn') ks = shuffle(newIn(S.set.scope).map(x => x.k)).slice(0, +S.set.n);
+  else if (mode === 'review') ks = dueNow();
+  else ks = shuffle(learning().map(([k]) => k));
+  Q = {mode, queue: ks.map(k => ({k})), i: 0, ok: 0, bad: 0, added: 0, done: 0, empty: !ks.length};
+  tab('study'); show();
+  $('card').scrollIntoView({block: 'nearest'});
+}
+const MODE_L = {learn: '学新词', review: '复习生词', practice: '额外练习'};
+function show() {
+  const c = $('card');
+  if (!Q) { c.innerHTML = welcome(); return; }
+  if (Q.empty) {
+    const msg = Q.mode === 'learn' ? ['这个范围的新词都学完了', '换一个学习范围，或者到“词库”添加自己的单词。']
+      : Q.mode === 'review' ? ['现在没有要复习的单词', nextDueText()] : ['生词本是空的', '学新词时答错或点“不认识”的单词会出现在这里。'];
+    c.innerHTML = `<p class="big">${msg[0]}</p><p class="sub">${esc(msg[1])}</p><div class="row"><button class="btn" data-act="learn">学新词</button><button class="btn alt" data-act="home">返回</button></div>`;
+    return;
+  }
+  if (Q.i >= Q.queue.length) { c.innerHTML = summary(); return; }
+  const it = Q.queue[Q.i], x = W.get(it.k);
+  if (!x) { Q.i++; show(); return; }
+  /* A new word: read it aloud straight away (when 自动读出 is on). */
+  if (!Q.cur || Q.cur.idx !== Q.i) { Q.cur = {idx: Q.i, opts: options(it.k), ans: null}; if (S.set.auto) speak(x.w); }
+  const a = Q.cur.ans, total = Q.queue.length;
+  const optsHtml = Q.cur.opts.map((o, i) => {
+    let cls = '';
+    if (a) { if (o === x.zh) cls = ' ok'; else if (a.i === i) cls = ' bad'; }
+    return `<button class="opt${cls}" data-opt="${i}"${a ? ' disabled' : ''}><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`;
+  }).join('');
+  let foot;
+  if (!a) foot = `<button class="link" data-act="dunno">不认识</button><span class="hint">按 1 2 3 作答</span>`;
+  else if (a.ok) foot = `<span class="fb ok">答对了！</span><button class="btn" data-act="next">下一个</button>`;
+  else foot = `<span class="fb bad">${a.i < 0 ? '记住它' : '答错了'}：${esc(x.w)} = ${esc(x.zh)}${it.again || Q.mode === 'practice' ? '' : '（已加入生词本）'}</span><button class="btn" data-act="next">下一个</button>`;
+  c.innerHTML = `<div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再练一次' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
+    <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
+    <div class="word"><h2 lang="en">${esc(x.w)}</h2><button class="spk" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button></div>
+    <div class="opts">${optsHtml}</div><div class="foot">${foot}</div>`;
+  if (a) { const n = c.querySelector('[data-act=next]'); if (n) n.focus({preventScroll: true}); }
+}
+function answer(i) {
+  if (!Q || Q.empty || Q.i >= Q.queue.length || !Q.cur || Q.cur.ans) return;
+  const it = Q.queue[Q.i], x = W.get(it.k), now = Date.now();
+  const ok = i >= 0 && Q.cur.opts[i] === x.zh;
+  Q.cur.ans = {i, ok};
+  if (!it.again) {
+    ok ? Q.ok++ : Q.bad++;
+    if (Q.mode === 'learn') {
+      if (ok) setProg(x.k, {s: 'k', st: 0, due: 0, wr: 0});
+      else { setProg(x.k, {s: 'l', st: 0, due: now + INT[0], wr: 1}); Q.added++; }
+    } else if (Q.mode === 'review') {
+      const r = S.prog[x.k] || {st: 0, wr: 0};
+      if (ok) { const st = (r.st || 0) + 1; setProg(x.k, st >= INT.length ? {s: 'm', st, due: 0, wr: r.wr || 0} : {s: 'l', st, due: now + INT[st], wr: r.wr || 0}); }
+      else setProg(x.k, {s: 'l', st: 0, due: now + INT[0], wr: (r.wr || 0) + 1});
+    }
+    if (!ok) Q.queue.push({k: x.k, again: true});
+  }
+  renderStats(); show();
+  if (ok) { const at = Q.i; timer = setTimeout(() => { if (Q && Q.i === at && Q.cur && Q.cur.ans) next(); }, 1100); }
+}
+function next() { clearTimeout(timer); if (!Q) return; Q.i++; show(); }
+function summary() {
+  const n = Q.ok + Q.bad, pct = n ? Math.round(Q.ok / n * 100) : 0;
+  const d = dueNow().length;
+  let line = `答对 ${Q.ok} 个，答错 ${Q.bad} 个。`;
+  if (Q.mode === 'learn' && Q.added) line += `${Q.added} 个不熟的单词已加入生词本，5 分钟后第一次复习。`;
+  if (Q.mode === 'review') line += d ? `还有 ${d} 个要复习。` : nextDueText();
+  if (Q.mode === 'practice') line += '额外练习不改变复习计划。';
+  return `<div class="top"><span>${MODE_L[Q.mode]} · 完成</span><span>${n} / ${n}</span></div><div class="bar"><i style="width:100%"></i></div>
+    <p class="big">正确率 ${pct}%</p><p class="sub">${esc(line)}</p>
+    <div class="row">${d ? `<button class="btn" data-act="review">复习生词（${d}）</button>` : ''}<button class="btn${d ? ' alt' : ''}" data-act="learn">再学一组新词</button><button class="btn alt" data-act="book">看生词本</button></div>`;
+}
+function nextDueText() {
+  const l = learning();
+  return l.length ? `下一次复习：${fmtDue(l[0][1].due)}（${W.get(l[0][0]).w}）。` : '生词本里还没有单词。';
+}
+function welcome() {
+  const d = dueNow().length, nw = newIn(S.set.scope).length;
+  const head = d ? `有 ${d} 个生词该复习了` : nw ? '开始学新词吧' : '今天的任务完成了';
+  const sub = d ? '按时复习，记得最牢。先复习，再学新词。' : nw ? `每组 ${S.set.n} 个单词。每个单词有三个中文意思，选出正确的一个；不认识就点“不认识”，它会进入生词本。` : nextDueText();
+  return `<div class="top"><span>准备好了</span><span></span></div><div class="bar"><i style="width:0"></i></div>
+    <p class="big">${esc(head)}</p><p class="sub">${esc(sub)}</p>
+    <div class="row">${d ? `<button class="btn" data-act="review">开始复习（${d}）</button>` : ''}${nw ? `<button class="btn${d ? ' alt' : ''}" data-act="learn">学新词</button>` : ''}<button class="btn alt" data-act="bank">添加我的单词</button></div>`;
+}
+
+/* ---------- render ---------- */
+function renderStats() {
+  const all = recs();
+  const d = dueNow().length, l = all.filter(([, r]) => r.s === 'l').length, k = all.filter(([, r]) => r.s !== 'l').length;
+  $('s-due').textContent = d; $('s-learn').textContent = l; $('s-known').textContent = k; $('s-new').textContent = newIn('all').length;
+  $('a-due').textContent = d; $('a-new').textContent = newIn(S.set.scope).length;
+  $('a-next').textContent = d ? '个生词到了复习时间' : l ? '个到期 · 下一次复习：' + fmtDue(learning()[0][1].due) : '个生词要复习';
+  $('go-review').disabled = !d; $('go-review').className = d ? 'btn' : 'btn alt';
+  $('t-n').textContent = d; $('t-n').hidden = !d;
+}
+const groupOpts = b => BANK.map((L, i) => L.book === b ? `<option value="L${i}">${esc(L.name)}</option>` : '').join('');
+/* Study panel: groups of the chosen book only. Word bank tab: every book. */
+function scopeOpts(withMine, book) {
+  const mine = withMine ? `<option value="mine">我的单词</option>` : '';
+  if (book) return `<option value="book:${book}">全部 ${esc(BOOKS.find(b => b.id === book).name)}</option>` + groupOpts(book) + mine;
+  return `<option value="all">全部单词</option>` + BOOKS.map(b => `<optgroup label="${esc(b.name)}"><option value="book:${b.id}">全部 ${esc(b.name)}</option>${groupOpts(b.id)}</optgroup>`).join('') + mine;
+}
+function curBook() {
+  if (!BOOKS.some(b => b.id === S.set.book)) S.set.book = bookOf(S.set.scope || '') || 'P5';
+  return S.set.book;
+}
+function renderControls() {
+  const hasMine = S.mine.length > 0, book = curBook();
+  if (S.set.scope === 'mine' && !hasMine) S.set.scope = 'all';
+  if (S.set.scope !== 'mine' && bookOf(S.set.scope) !== book) S.set.scope = 'book:' + book;
+  $('books').innerHTML = BOOKS.map(b => `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(b.name)}<small>${[...W.values()].filter(x => x.books.includes(b.id)).length} 词</small></button>`).join('');
+  $('scope').innerHTML = scopeOpts(hasMine, book); $('scope').value = S.set.scope;
+  const bs = $('bscope').value || 'all';
+  $('bscope').innerHTML = scopeOpts(hasMine); $('bscope').value = [...$('bscope').options].some(o => o.value === bs) ? bs : 'all';
+  $('size').value = String(S.set.n); $('auto').checked = !!S.set.auto;
+  $('steps').innerHTML = INT_L.map((t, i) => `<li><i>${i + 1}</i><s style="width:${Math.max(8, Math.round(Math.log(INT[i] / MIN + 1) / Math.log(INT[7] / MIN + 1) * 100))}%"></s><span>${t}后</span></li>`).join('');
+}
+function renderBook() {
+  const l = learning();
+  $('book').innerHTML = l.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th>复习进度</th><th>下次复习</th><th></th></tr></thead><tbody>` +
+    l.map(([k, r]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="dots" title="已通过 ${r.st} / 8 次">${INT.map((_, i) => `<i class="${i < r.st ? 'on' : ''}"></i>`).join('')}</div></td><td class="due${r.due <= Date.now() ? ' now' : ''}">${fmtDue(r.due)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button><button class="btn alt sm" data-known="${esc(k)}">我会了</button></div></td></tr>`; }).join('') +
+    `</tbody></table></div>` : `<div class="empty">生词本是空的。学新词时答错或点“不认识”的单词会自动加入这里。</div>`;
+  const kn = recs().filter(([, r]) => r.s !== 'l');
+  $('known-sum').textContent = `已掌握的单词（${kn.length}）`;
+  $('known').innerHTML = kn.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th></th></tr></thead><tbody>` +
+    kn.sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).map(([k]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="acts"><button class="btn alt sm" data-relearn="${esc(k)}">加回生词本</button></div></td></tr>`; }).join('') +
+    `</tbody></table></div>` : `<p class="note">还没有。</p>`;
+}
+function renderBank() {
+  const sc = $('bscope').value || 'all', q = key($('q').value || '');
+  const list = [...W.values()].filter(x => inScope(x, sc) && (!q || x.k.includes(q) || x.zh.includes($('q').value.trim())));
+  $('bankinfo').textContent = `共 ${W.size} 个单词，其中我的单词 ${S.mine.length} 个。${BANK_NOTE}。`;
+  const st = k => { const r = S.prog[k]; return !r ? '<span class="chip">新词</span>' : r.s === 'l' ? '<span class="chip l">生词本</span>' : '<span class="chip k">已掌握</span>'; };
+  $('blist').innerHTML = list.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th>词表</th><th>状态</th><th></th></tr></thead><tbody>` +
+    list.map(x => `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td class="note">${esc(x.lists.map(listName).join('、'))}</td><td>${st(x.k)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button>${x.mine ? `<button class="btn alt sm" data-del="${esc(x.k)}">删除</button>` : ''}</div></td></tr>`).join('') +
+    `</tbody></table></div>` : `<div class="empty">没有找到单词。</div>`;
+}
+function renderAll() { renderControls(); renderStats(); renderBook(); renderBank(); show(); }
+
+let cur = 'study';
+function tab(t) {
+  cur = t;
+  if (t === 'admin' && !isAdmin()) t = 'study';
+  cur = t;
+  ['study', 'book', 'bank', 'acct', 'admin'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
+  if (t === 'book') renderBook();
+  if (t === 'bank') renderBank();
+  if (t === 'acct') renderAcct();
+  if (t === 'admin') loadAdmin();
+  if (t === 'study' && Q && Q.i >= Q.queue.length) { /* keep summary */ }
+}
+
+/* ---------- parsing bulk input ---------- */
+function parseLine(s) {
+  s = s.trim(); if (!s) return null;
+  let m = s.match(/^([A-Za-z][A-Za-z\s'’\-\.]*?)\s*[,，\t:：|=]\s*(.+)$/);
+  if (!m) m = s.match(/^([A-Za-z][A-Za-z'’\-\s]*?)\s+((?:[a-z]+\.\s*)?[^\x00-\x7F].*)$/);
+  return m ? [m[1].trim(), m[2].trim()] : null;
+}
+
+/* ---------- events ---------- */
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.say) { speak(t.dataset.say); return; }
+  if (t.dataset.opt) { answer(+t.dataset.opt); return; }
+  if (t.dataset.known) { const r = S.prog[t.dataset.known] || {}; setProg(t.dataset.known, {s: 'm', st: r.st || 0, due: 0, wr: r.wr || 0}); renderStats(); renderBook(); return; }
+  if (t.dataset.relearn) { const r = S.prog[t.dataset.relearn] || {}; setProg(t.dataset.relearn, {s: 'l', st: 0, due: Date.now(), wr: r.wr || 0}); renderStats(); renderBook(); return; }
+  if (t.dataset.del) { delMine(t.dataset.del); renderAll(); return; }
+  const a = t.dataset.act;
+  if (a === 'learn' || a === 'review') start(a);
+  else if (a === 'dunno') answer(-1);
+  else if (a === 'next') next();
+  else if (a === 'home') { Q = null; show(); }
+  else if (a === 'book' || a === 'bank') tab(a);
+});
+$('go-review').addEventListener('click', () => start('review'));
+$('go-learn').addEventListener('click', () => start('learn'));
+$('b-review').addEventListener('click', () => start('review'));
+$('b-practice').addEventListener('click', () => start('practice'));
+$('books').addEventListener('click', e => {
+  const b = e.target.closest('[data-book]'); if (!b || b.dataset.book === S.set.book) return;
+  S.set.book = b.dataset.book; S.set.scope = 'book:' + S.set.book; saveL(); renderControls(); renderStats();
+  if (!Q || Q.empty || Q.i >= Q.queue.length) { Q = null; show(); }
+});
+$('scope').addEventListener('change', e => { S.set.scope = e.target.value; saveL(); renderStats(); if (!Q || Q.empty || Q.i >= Q.queue.length) { Q = null; show(); } });
+$('size').addEventListener('change', e => { S.set.n = +e.target.value; saveL(); if (!Q) show(); });
+$('auto').addEventListener('change', e => { S.set.auto = e.target.checked; saveL(); });
+$('bscope').addEventListener('change', renderBank);
+$('q').addEventListener('input', renderBank);
+$('addf').addEventListener('submit', e => {
+  e.preventDefault();
+  const w = $('nw').value, z = $('nz').value;
+  if (!w.trim() || !z.trim()) { $('addmsg').textContent = '请填写英文和中文。'; return; }
+  if (W.has(key(w)) && !S.mine.some(x => key(x.w) === key(w))) { $('addmsg').textContent = `“${w.trim()}”已经在词库里了。`; return; }
+  if (addMine(w, z)) { $('addmsg').textContent = `已添加：${w.trim()}`; $('nw').value = ''; $('nz').value = ''; $('nw').focus(); buildWords(); renderAll(); }
+  else $('addmsg').textContent = `“${w.trim()}”已经添加过了。`;
+});
+$('bulkbtn').addEventListener('click', () => {
+  let ok = 0, dup = 0; const bad = [];
+  $('bulk').value.split(/\r?\n/).forEach(l => {
+    if (!l.trim()) return;
+    const p = parseLine(l); if (!p) { bad.push(l.trim()); return; }
+    if (W.has(key(p[0])) || !addMine(p[0], p[1])) dup++; else { ok++; buildWords(); }
+  });
+  buildWords(); renderAll();
+  $('bulk').value = bad.join('\n');
+  $('bulkmsg').textContent = `添加了 ${ok} 个` + (dup ? `，${dup} 个已存在` : '') + (bad.length ? `，${bad.length} 行看不懂（留在框里，请检查格式）` : '') + '。';
+});
+$('bkcopy').addEventListener('click', async () => {
+  const code = JSON.stringify({v: 1, prog: S.prog, mine: S.mine});
+  $('bk').value = code;
+  try { await navigator.clipboard.writeText(code); $('bkmsg').textContent = '备份码已复制。'; }
+  catch (e) { $('bk').select(); $('bkmsg').textContent = '备份码在框里，请手动复制。'; }
+});
+$('bkload').addEventListener('click', () => {
+  try {
+    const d = JSON.parse($('bk').value);
+    if (!d || typeof d.prog !== 'object' || !Array.isArray(d.mine)) throw 0;
+    d.mine.forEach(x => { if (x && x.w && x.zh) addMine(String(x.w), String(x.zh)); });
+    buildWords();
+    Object.entries(d.prog).forEach(([k, r]) => { if (r && ['l', 'k', 'm'].includes(r.s) && (!S.prog[k] || (S.prog[k].t || 0) < (r.t || 0))) { S.prog[k] = {s: r.s, st: +r.st || 0, due: +r.due || 0, wr: +r.wr || 0, t: +r.t || 0}; dbSet('p_' + enc(k), Object.assign({type: 'p', k}, S.prog[k])); } });
+    saveL(); renderAll(); $('bkmsg').textContent = '已恢复学习记录。';
+  } catch (e) { $('bkmsg').textContent = '备份码不正确，请重新粘贴。'; }
+});
+document.addEventListener('keydown', e => {
+  if (!USER || cur !== 'study' || !Q || (e.target.closest && e.target.closest('input,textarea,select')) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const asking = !Q.empty && Q.i < Q.queue.length && Q.cur && !Q.cur.ans;
+  if (asking && ['1', '2', '3'].includes(e.key)) { e.preventDefault(); answer(+e.key - 1); }
+  else if (!asking && Q.cur && Q.cur.ans && (e.key === 'Enter' || e.key === ' ') && Q.i < Q.queue.length) { e.preventDefault(); next(); }
+});
+
+$('authf').addEventListener('submit', submitAuth);
+$('agoogle').addEventListener('click', () => oauthSignIn('google'));
+$('agithub').addEventListener('click', () => oauthSignIn('github'));
+$('gconnect').addEventListener('click', () => oauthConnect('google'));
+$('ayahoo').addEventListener('click', () => oauthSignIn('yahoo'));
+$('yconnect').addEventListener('click', () => oauthConnect('yahoo'));
+$('hconnect').addEventListener('click', () => oauthConnect('github'));
+$('m-login').addEventListener('click', () => setMode('login'));
+$('m-signup').addEventListener('click', () => setMode('signup'));
+$('ashow').addEventListener('change', e => { $('ap').type = $('ap2').type = e.target.checked ? 'text' : 'password'; });
+$('logout').addEventListener('click', logout);
+
+buildWords();
+renderAll();
+setInterval(() => { if (!USER) return; renderStats(); if (cur === 'book') renderBook(); if (!Q) show(); }, 30000);
+if (FIREBASE) {
+  $('ap').placeholder = '至少 6 个字符';
+  $('bknote').textContent = '你的学习记录已经自动保存在网上，换电脑或手机时直接登录就可以。备份码只是额外的保险。';
+  setMode('login'); lock(true); initCloud();
+} else {
+  let s = null;
+  try { s = sessionStorage.getItem(SK) || localStorage.getItem(SK); } catch (e) {}
+  const u = s && loadAcc().users[s];
+  if (u) { let rem = false; try { rem = localStorage.getItem(SK) === s; } catch (e) {} enter(u.name, rem); }
+  else { setMode(Object.keys(loadAcc().users).length ? 'login' : 'signup'); lock(true); }
+}
+(async () => { try { if (window.claude && window.claude.use) TTS = await window.claude.use('tts'); } catch (e) { TTS = null; } })();
+}
+</script>
+</body>
+</html>
