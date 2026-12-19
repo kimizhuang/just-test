@@ -139,6 +139,33 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 #agithub{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
 .err{color:var(--bad);font-size:14px;min-height:20px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Word detail card shown when a student gets a word wrong (inspired by Baicizhan) */
+.dcard{display:grid;gap:14px}
+.dhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dword{font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+.dbadge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--badbg);color:var(--bad);white-space:nowrap}
+.dpron{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 12px;min-height:34px;font-size:14px}
+.pbtn:hover{border-color:var(--ink)}
+.pbtn svg{width:15px;height:15px}
+.dmean{font-size:20px;font-weight:700;color:var(--ink);background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 12px 12px 0}
+.dbox{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.dtabs{display:flex;gap:2px;background:var(--line);padding:4px;overflow-x:auto}
+.dtab{flex:1;min-width:max-content;border:0;background:transparent;color:var(--mut);font-size:14px;font-weight:600;padding:8px 10px;border-radius:10px;min-height:38px}
+.dtab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dbody{padding:14px 16px;min-height:68px;font-size:15px;line-height:1.6}
+.droot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:20px;font-weight:700;margin-bottom:6px}
+.droot span{background:var(--soft);padding:2px 10px;border-radius:8px;border:1px solid var(--line)}
+.dtags{display:flex;gap:8px;flex-wrap:wrap}
+.dtag{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:14px}
+.dex{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dex:first-child{border-top:0;padding-top:0}
+.dex p{margin:0}
+.dex .zh{color:var(--mut);font-size:14px;margin-top:3px}
+.dex .hl{background:var(--okbg);color:var(--ok);padding:0 4px;border-radius:5px;font-weight:700}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.dnext{min-width:140px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -8649,6 +8676,142 @@ function speak(w) {
   if (TTS) TTS.speak(w, {language: 'en', rate: .9}).catch(fb); else fb();
 }
 
+
+/* ---------- rich wrong-answer word detail card ---------- */
+const EXTRA = {
+  'research': {
+    us: "/rɪˈsɜːrtʃ/", uk: "/rɪˈsɜːtʃ/",
+    root: [['re', '再、重复'], ['search', '搜寻']], rootTip: '重复搜寻实验数据 = 研究',
+    syn: ['study', 'investigation', 'exploration', 'survey'],
+    phrases: [['carry out research', '进行研究'], ['medical research', '医学研究'], ['do research on', '对…做研究']],
+    ex: [{en: 'They are carrying out medical research in the lab.', zh: '他们正在实验室里进行医学研究。'}],
+    tip: '注意不要和 resource（资源）搞混：re-search 里面有 search（搜寻）。'
+  },
+  'change': {
+    us: "/tʃeɪndʒ/", uk: "/tʃeɪndʒ/",
+    root: [['change', '改变、交换']], rootTip: '既是名词（变化、零钱）也是动词（改变）。',
+    syn: ['alter', 'modify', 'shift', 'transform'],
+    phrases: [['change one’s mind', '改变主意'], ['climate change', '气候变化']],
+    ex: [{en: 'Everyone can make a positive change.', zh: '每个人都可以带来积极的改变。'}],
+    tip: '在商店里 change 还可以表示“找零的钱”。'
+  },
+  'development': {
+    us: "/dɪˈveləpmənt/", uk: "/dɪˈveləpmənt/",
+    root: [['develop', '发展'], ['-ment', '名词后缀']], rootTip: 'develop + -ment → 发展、发育',
+    syn: ['growth', 'progress', 'advancement', 'improvement'],
+    phrases: [['economic development', '经济发展'], ['new development', '新进展']],
+    ex: [{en: 'Reading is important for a child’s development.', zh: '阅读对孩子的成长发展很重要。'}],
+    tip: '记住后缀 -ment 常把动词变成名词（如 achieve → achievement）。'
+  },
+  'exhausted': {
+    us: "/ɪɡˈzɔːstɪd/", uk: "/ɪɡˈzɔːstɪd/",
+    root: [['ex-', '完全、出'], ['haust', '抽出'], ['-ed', '形容词后缀']], rootTip: '精力被完全抽干 = 精疲力尽的',
+    syn: ['tired', 'worn out', 'drained', 'fatigued'],
+    phrases: [['feel exhausted', '感到筋疲力尽'], ['completely exhausted', '彻底累垮']],
+    ex: [{en: 'The sprinter was exhausted after the long race.', zh: '长跑比赛后，这名短跑运动员精疲力尽。'}],
+    tip: '比 tired 程度更深，意思是“累坏了”。'
+  },
+  'disappointed': {
+    us: "/ˌdɪsəˈpɔɪntɪd/", uk: "/ˌdɪsəˈpɔɪntɪd/",
+    root: [['dis-', '否定'], ['appoint', '约定、任命'], ['-ed', '感到…的']], rootTip: '没达到约定或期望 = 失望的',
+    syn: ['let down', 'discouraged', 'upset', 'dismayed'],
+    phrases: [['be disappointed with', '对…感到失望'], ['deeply disappointed', '深感失望']],
+    ex: [{en: 'She was disappointed when the match was cancelled.', zh: '比赛取消时，她很失望。'}],
+    tip: '-ed 修饰人的感受（我感到失望），-ing 修饰事物（令人失望的结果）。'
+  }
+};
+const DCACHE = new Map();
+let DTAB = 'ex';
+function highlightWord(sent, w) {
+  const escW = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return esc(sent).replace(new RegExp(`\\b(${escW}\\w*)`, 'ig'), '<span class="hl">$1</span>');
+}
+async function fetchWordInfo(word) {
+  const k = key(word);
+  if (EXTRA[k]) return EXTRA[k];
+  if (DCACHE.has(k)) return DCACHE.get(k);
+  if (/\s/.test(k)) return null; // skip multi-word phrases for dictionaryapi
+  try {
+    const res = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k));
+    if (!res.ok) return null;
+    const data = await res.json();
+    const e = data && data[0];
+    if (!e) return null;
+    const pUs = (e.phonetics || []).find(p => p.text && (p.audio || '').includes('-us')) || (e.phonetics || []).find(p => p.text);
+    const pUk = (e.phonetics || []).find(p => p.text && (p.audio || '').includes('-uk')) || pUs;
+    const syn = [], ex = [], phrases = [];
+    (e.meanings || []).forEach(m => {
+      (m.synonyms || []).forEach(s => { if (syn.length < 6 && !syn.includes(s)) syn.push(s); });
+      (m.definitions || []).forEach(d => {
+        if (d.example && ex.length < 2) ex.push({en: d.example, zh: ''});
+        (d.synonyms || []).forEach(s => { if (syn.length < 6 && !syn.includes(s)) syn.push(s); });
+      });
+    });
+    const info = {us: (pUs && pUs.text) || e.phonetic || '', uk: (pUk && pUk.text) || e.phonetic || '', syn, ex, phrases, root: null, rootTip: '', tip: ''};
+    DCACHE.set(k, info);
+    return info;
+  } catch (e) { return null; }
+}
+function renderDetailBody(x, info, tab) {
+  if (!info) {
+    if (tab === 'ex') return `<div class="dex"><p>${highlightWord(`Try to remember the meaning of ${x.w} and use it in a sentence.`, x.w)}</p></div>`;
+    return `<p class="note" style="margin:0">暂无该词的在线扩展信息。可以先点上方喇叭多听读音并记住中文意思。</p>`;
+  }
+  if (tab === 'root') {
+    if (info.root && info.root.length) {
+      return `<div class="droot">${info.root.map(([p, m]) => `<span>${esc(p)}</span>`).join(' - ')}</div>`
+        + `<p class="note" style="margin:0 0 6px">${info.root.map(([p, m]) => `${esc(p)}：${esc(m)}`).join(' · ')}</p>`
+        + (info.rootTip ? `<p style="margin:0;font-weight:600">${esc(info.rootTip)}</p>` : '');
+    }
+    return `<p class="note" style="margin:0">这个单词暂时没有拆分词根词缀，可以结合例句和发音记忆。</p>`;
+  }
+  if (tab === 'syn') {
+    return (info.syn && info.syn.length)
+      ? `<div class="dtags">${info.syn.map(s => `<span class="dtag">${esc(s)}</span>`).join('')}</div>`
+      : `<p class="note" style="margin:0">暂无同义词数据。</p>`;
+  }
+  if (tab === 'phrases') {
+    return (info.phrases && info.phrases.length)
+      ? info.phrases.map(([p, z]) => `<div class="dex"><div><p><b>${esc(p)}</b></p><p class="zh">${esc(z)}</p></div><button class="spk sm" data-say="${esc(p)}" aria-label="朗读 ${esc(p)}">${SPK}</button></div>`).join('')
+      : `<p class="note" style="margin:0">暂无常用搭配数据。</p>`;
+  }
+  if (tab === 'tip') {
+    return info.tip ? `<p style="margin:0">${esc(info.tip)}</p>` : `<p class="note" style="margin:0">建议多读几遍例句，把单词放进语境里记忆更牢。</p>`;
+  }
+  // default: ex
+  return (info.ex && info.ex.length)
+    ? info.ex.map(s => `<div class="dex"><div><p>${highlightWord(s.en, x.w)}</p>${s.zh ? `<p class="zh">${esc(s.zh)}</p>` : ''}</div><button class="spk sm" data-say="${esc(s.en)}" aria-label="朗读例句">${SPK}</button></div>`).join('')
+    : `<p class="note" style="margin:0">暂无例句数据。</p>`;
+}
+function renderDetailCard(x, a, it) {
+  const info = EXTRA[x.k] || DCACHE.get(x.k) || null;
+  const total = Q.queue.length;
+  const tabs = [['ex','例句'],['root','词根词缀'],['syn','同义替换'],['phrases','词组搭配'],['tip','助记']];
+  const us = info && info.us ? info.us : '';
+  const uk = info && info.uk ? info.uk : '';
+  return `<div class="dcard">
+    <div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再练一次' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
+    <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
+    <div class="dhead">
+      <h2 class="dword" lang="en">${esc(x.w)}</h2>
+      <span class="dbadge">${a.i < 0 ? '不认识 · 已加入生词本' : '答错了 · 已加入生词本'}</span>
+    </div>
+    <div class="dpron">
+      <button class="pbtn" data-say="${esc(x.w)}" aria-label="美音朗读">${SPK} 美${us ? ' ' + esc(us) : ''}</button>
+      <button class="pbtn" data-say="${esc(x.w)}" aria-label="英音朗读">${SPK} 英${uk ? ' ' + esc(uk) : ''}</button>
+    </div>
+    <div class="dmean">${esc(x.zh)}</div>
+    <div class="dbox">
+      <div class="dtabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" class="dtab" data-dtab="${id}" aria-selected="${DTAB === id}">${label}</button>`).join('')}</div>
+      <div class="dbody" id="dbody">${renderDetailBody(x, info, DTAB)}</div>
+    </div>
+    <div class="dfoot">
+      <span class="hint">按 Enter 或空格继续</span>
+      <button class="btn dnext" data-act="next">继续</button>
+    </div>
+  </div>`;
+}
+
 /* ---------- quiz ---------- */
 let Q = null, timer = 0;
 /* Wrong answers: never a near-synonym (shares a meaningful Chinese character), preferably the same kind of word. */
@@ -8714,10 +8877,22 @@ function show() {
     if (a) { if (o === x.zh) cls = ' ok'; else if (a.i === i) cls = ' bad'; }
     return `<button class="opt${cls}" data-opt="${i}"${a ? ' disabled' : ''}><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`;
   }).join('');
+  if (a && !a.ok) {
+    c.innerHTML = renderDetailCard(x, a, it);
+    if (!EXTRA[x.k] && !DCACHE.has(x.k)) {
+      fetchWordInfo(x.w).then(info => {
+        if (info && Q && Q.cur && Q.cur.idx === Q.i && Q.cur.ans && !Q.cur.ans.ok) {
+          c.innerHTML = renderDetailCard(x, a, it);
+          const n = c.querySelector('[data-act=next]'); if (n) n.focus({preventScroll: true});
+        }
+      });
+    }
+    const n = c.querySelector('[data-act=next]'); if (n) n.focus({preventScroll: true});
+    return;
+  }
   let foot;
   if (!a) foot = `<button class="link" data-act="dunno">不认识</button><span class="hint">按 1 2 3 作答</span>`;
-  else if (a.ok) foot = `<span class="fb ok">答对了！</span><button class="btn" data-act="next">下一个</button>`;
-  else foot = `<span class="fb bad">${a.i < 0 ? '记住它' : '答错了'}：${esc(x.w)} = ${esc(x.zh)}${it.again || Q.mode === 'practice' ? '' : '（已加入生词本）'}</span><button class="btn" data-act="next">下一个</button>`;
+  else foot = `<span class="fb ok">答对了！</span><button class="btn" data-act="next">下一个</button>`;
   c.innerHTML = `<div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再练一次' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
     <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
     <div class="word"><h2 lang="en">${esc(x.w)}</h2><button class="spk" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button></div>
@@ -8728,7 +8903,7 @@ function answer(i) {
   if (!Q || Q.empty || Q.i >= Q.queue.length || !Q.cur || Q.cur.ans) return;
   const it = Q.queue[Q.i], x = W.get(it.k), now = Date.now();
   const ok = i >= 0 && Q.cur.opts[i] === x.zh;
-  Q.cur.ans = {i, ok};
+  Q.cur.ans = {i, ok}; DTAB = 'ex';
   if (!it.again) {
     ok ? Q.ok++ : Q.bad++;
     if (Q.mode === 'learn') {
@@ -8857,6 +9032,7 @@ function parseLine(s) {
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab); });
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.dtab) { DTAB = t.dataset.dtab; if (Q && Q.cur && Q.cur.ans && !Q.cur.ans.ok) { const it = Q.queue[Q.i], x = W.get(it.k); $('card').innerHTML = renderDetailCard(x, Q.cur.ans, it); } return; }
   if (t.dataset.say) { speak(t.dataset.say); return; }
   if (t.dataset.opt) { answer(+t.dataset.opt); return; }
   if (t.dataset.known) { const r = S.prog[t.dataset.known] || {}; setProg(t.dataset.known, {s: 'm', st: r.st || 0, due: 0, wr: r.wr || 0}); renderStats(); renderBook(); return; }
