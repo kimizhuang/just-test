@@ -8318,7 +8318,7 @@ async function myRank() {
   if (!FIREBASE) {
     const acc = JSON.parse(localStorage.getItem(AK) || '{"users":{}}'), me = (acc.users || {})[USER];
     if (!me) return 0;
-    return Object.entries(acc.users).filter(([k, u]) => k !== ADMIN && (u.created || 0) <= (me.created || 0)).length;
+    return Object.entries(acc.users).filter(([k, u]) => !ADMINS.has(k) && (u.created || 0) <= (me.created || 0)).length;
   }
   const reg = CLOUD.db.collection('order'), ref = REF, mine = reg.doc(ref.id);
   let snap = await mine.get();
@@ -8361,11 +8361,12 @@ async function logout() {
 
 /* ---------- teacher's page: only the account named ONEEDU sees it ----------
    Online, Firestore's rules decide who may read other students' records (see SETUP.md); this check only shows the tab. */
-const ADMIN = 'oneedu', ADMIN_EMAIL = 'a-oneedu@students.example.com';
+const ADMINS = new Set(['oneedu', 'jinning']);
+const ADMIN_EMAILS = new Set(['a-oneedu@students.example.com', 'a-jinning@students.example.com']);
 let ADM = null, admSel = null;
 function isAdmin() {
-  if (FIREBASE) return !!(CLOUD && CLOUD.auth.currentUser && CLOUD.auth.currentUser.email === ADMIN_EMAIL);
-  return USER === ADMIN;
+  if (FIREBASE) return !!(CLOUD && CLOUD.auth.currentUser && ADMIN_EMAILS.has(CLOUD.auth.currentUser.email));
+  return ADMINS.has(USER);
 }
 const tsMs = v => !v ? 0 : typeof v === 'number' ? v : v.toMillis ? v.toMillis() : 0;
 const fmtTime = t => t ? new Date(t).toLocaleString('zh-CN', {year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}) : '—';
@@ -8394,14 +8395,14 @@ async function loadAdmin() {
     const list = [];
     if (FIREBASE) {
       const snap = await CLOUD.db.collection('users').get();
-      snap.forEach(d => { const v = d.data(); if (ukey(v.name || '') !== ADMIN && d.id !== USER) list.push(studentRow(d.id, v, tsMs(v.created))); });
+      snap.forEach(d => { const v = d.data(); if (!ADMINS.has(ukey(v.name || '')) && d.id !== USER) list.push(studentRow(d.id, v, tsMs(v.created))); });
       /* Give students who signed up before numbers existed their place in the sign-up order. */
       const reg = CLOUD.db.collection('order'), have = new Set((await reg.get()).docs.map(d => d.id));
       for (const s of list) if (!have.has(s.id) && s.v.created) try { await reg.doc(s.id).set({created: s.v.created}); } catch (e) {}
     } else {
       const acc = JSON.parse(localStorage.getItem(AK) || '{"users":{}}');
       for (const [k, u] of Object.entries(acc.users || {})) {
-        if (k === ADMIN) continue;
+        if (ADMINS.has(k)) continue;
         let v = {}; try { v = JSON.parse(localStorage.getItem(LK + ':' + k) || '{}') || {}; } catch (e) {}
         list.push(studentRow(k, Object.assign({name: u.name}, v), u.created || 0));
       }
