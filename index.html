@@ -9093,35 +9093,184 @@ function autoTip(x, info) {
   // 6. Concrete spelling-chunk & meaning anchor (never blank)
   const syl = syllableHint(x.w);
   const posTip = /^n\./i.test(x.zh) ? '名词' : /^v\./i.test(x.zh) ? '动词' : /^adj\./i.test(x.zh) ? '形容词' : /^adv\./i.test(x.zh) ? '副词' : '';
-  const synHint = info && info.syn && info.syn.length ? `，近义词可联想 ${info.syn.slice(0, 2).join(' / ')}` : '';
-  return `拼读记忆：按音节拆成 ${syl}（共 ${k.replace(/[^a-z]/g,'').length} 个字母）${posTip ? '，作' + posTip : ''}记住「${m}」${synHint}。`;
+  return `拼读记忆：按音节拆成 ${syl}（共 ${k.replace(/[^a-z]/g,'').length} 个字母）${posTip ? '，作' + posTip : ''}记住「${m}」。`;
+}
+
+const PHRASES_MAP = {
+  'make': [['make a mistake', '犯错误'], ['make a decision', '做决定'], ['make progress', '取得进步']],
+  'take': [['take place', '发生；举行'], ['take part in', '参加'], ['take care of', '照顾']],
+  'do': [['do homework', '做作业'], ['do one’s best', '尽全力'], ['do exercise', '锻炼']],
+  'have': [['have fun', '玩得开心'], ['have a look', '看一看'], ['have dinner', '吃晚饭']],
+  'give': [['give up', '放弃'], ['give advice', '给建议'], ['give a hand', '帮忙']],
+  'keep': [['keep quiet', '保持安静'], ['keep healthy', '保持健康'], ['keep going', '继续努力']],
+  'get': [['get ready', '准备好'], ['get up', '起床'], ['get along with', '相处融洽']],
+  'pay': [['pay attention to', '注意'], ['pay for', '支付'], ['pay a visit', '拜访']],
+  'mistake': [['make a mistake', '犯错误'], ['by mistake', '错误地'], ['learn from mistakes', '从错误中学习']],
+  'decision': [['make a decision', '做决定'], ['final decision', '最终决定']],
+  'attention': [['pay attention to', '注意'], ['catch one’s attention', '吸引某人注意']],
+  'proud': [['be proud of', '为……感到骄傲'], ['a proud moment', '自豪的时刻']],
+  'afraid': [['be afraid of', '害怕……'], ['I’m afraid not', '恐怕不是']],
+  'good': [['be good at', '擅长'], ['be good for', '对……有好处'], ['good idea', '好主意']],
+  'famous': [['be famous for', '因……而著名'], ['be famous as', '作为……而著名']],
+  'different': [['be different from', '与……不同'], ['a different way', '不同的方式']],
+  'similar': [['be similar to', '与……相似']],
+  'interested': [['be interested in', '对……感兴趣']],
+  'excited': [['be excited about', '对……感到兴奋']],
+  'worried': [['be worried about', '担心……']],
+  'sorry': [['be sorry for', '为……感到抱歉'], ['feel sorry', '感到难过']],
+  'ready': [['be ready for', '为……做好准备'], ['get ready', '准备好']],
+  'full': [['be full of', '充满……'], ['full time', '全职']],
+  'careful': [['be careful with', '小心……'], ['be careful not to', '小心不要……']],
+  'responsible': [['be responsible for', '对……负责']],
+  'effort': [['make an effort', '做出努力'], ['with great effort', '费很大力气']],
+  'chance': [['have a chance', '有机会'], ['take a chance', '碰运气'], ['by chance', '偶然']],
+  'plan': [['make a plan', '制定计划'], ['according to plan', '按计划']],
+  'goal': [['achieve a goal', '实现目标'], ['set a goal', '设定目标']],
+  'problem': [['solve a problem', '解决问题'], ['no problem', '没问题']],
+  'advice': [['give advice', '提供建议'], ['take one’s advice', '听从某人的建议']],
+  'help': [['ask for help', '寻求帮助'], ['with the help of', '在……的帮助下']],
+  'friend': [['make friends with', '和……交朋友'], ['close friend', '亲密的朋友']],
+  'habit': [['good habit', '好习惯'], ['form a habit', '养成习惯']],
+  'time': [['on time', '准时'], ['in time', '及时'], ['spend time', '花时间']],
+  'way': [['in this way', '用这种方式'], ['on the way', '在路上'], ['by the way', '顺便说一下']]
+};
+
+function findWordFamily(k) {
+  if (!/^[a-z]{4,}$/.test(k)) return [];
+  const res = [];
+  for (const [ok, ox] of W) {
+    if (ok === k || ok.includes(' ') || res.length >= 4) continue;
+    if (ok.startsWith(k) && ok.length - k.length <= 6 && /^[a-z]+$/.test(ok)) {
+      res.push(ox);
+    } else if (ok.endsWith(k) && ok.length - k.length >= 2 && ok.length - k.length <= 4 && !_BAD_PRE.has(ok)) {
+      res.push(ox);
+    }
+  }
+  return res;
+}
+
+function autoRoot(x, info) {
+  if (info && info.root && info.root.length) return {root: info.root, rootTip: info.rootTip || ''};
+  const k = x.k;
+  const m = shortZh(x.zh);
+
+  // Prefix split
+  if (/^[a-z]{5,}$/.test(k) && !_BAD_PRE.has(k)) {
+    for (const [pre, pm] of _PREFIXES) {
+      if (k.startsWith(pre) && k.length - pre.length >= 3) {
+        const base = stemInBank(k.slice(pre.length));
+        if (base && base.k !== k) {
+          return {root: [[pre + '-', pm], [base.w, shortZh(base.zh)]], rootTip: `${pre}- + ${base.w} → ${m}`};
+        }
+      }
+    }
+  }
+  // Suffix split
+  if (/^[a-z]{5,}$/.test(k)) {
+    for (const [suf, sm] of _SUFFIXES) {
+      if (k.endsWith(suf) && k.length - suf.length >= 3) {
+        const base = stemInBank(k.slice(0, k.length - suf.length));
+        if (base && base.k !== k) {
+          return {root: [[base.w, shortZh(base.zh)], ['-' + suf, sm]], rootTip: `${base.w} + -${suf} → ${m}`};
+        }
+      }
+    }
+  }
+  // Compound split
+  if (/^[a-z]{6,}$/.test(k) && !_BAD_COMP.has(k)) {
+    for (let i = 3; i <= k.length - 3; i++) {
+      const l = k.slice(0, i), r = k.slice(i);
+      if (W.has(l) && W.has(r) && !_BAD_PART.has(l) && !_BAD_PART.has(r)) {
+        return {root: [[l, shortZh(W.get(l).zh)], [r, shortZh(W.get(r).zh)]], rootTip: `组合词：${l} + ${r} → ${m}`};
+      }
+    }
+  }
+  // Hyphenated split
+  if (k.includes('-')) {
+    const parts = k.split('-').filter(Boolean).map(p => [p, W.has(p) ? shortZh(W.get(p).zh) : '构成部分']);
+    return {root: parts, rootTip: `连字符组合词 → ${m}`};
+  }
+  // Multi-word phrase breakdown
+  if (/\s/.test(x.w.trim())) {
+    const tokens = x.w.toLowerCase().replace(/[^a-z\s'-]/g, '').split(/\s+/).filter(t => t.length >= 2);
+    const parts = [];
+    for (const t of tokens) {
+      if (parts.length >= 4) break;
+      if (W.has(t) && !parts.some(p => p[0] === t)) parts.push([t, shortZh(W.get(t).zh)]);
+    }
+    if (parts.length) return {root: parts, rootTip: `由以上关键词组成的短语/习语 → ${m}`};
+  }
+  // Base root word + related derived words in bank
+  const fam = findWordFamily(k);
+  const tip = fam.length
+    ? `同族词联想：${fam.map(o => `${o.w}（${shortZh(o.zh)}）`).join('、')}`
+    : `基础词根词，暂不可再拆分；可以试着记住它的发音和中文意思「${m}」。`;
+  return {root: [[x.w, m]], rootTip: tip};
+}
+
+function autoPhrases(x, info) {
+  if (info && info.phrases && info.phrases.length) return info.phrases;
+  const k = x.k;
+  const m = shortZh(x.zh);
+  const out = [];
+
+  // 1. Curated high-frequency collocations
+  if (PHRASES_MAP[k]) {
+    PHRASES_MAP[k].forEach(p => out.push(p));
+  }
+  // 2. Real multi-word phrases from the teacher's own word bank
+  if (/^[a-z]{2,}$/.test(k) && out.length < 4) {
+    const escK = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`\\b${escK}\\b`, 'i');
+    for (const [ok, ox] of W) {
+      if (out.length >= 4) break;
+      if (!ok.includes(' ') || ok === k) continue;
+      if (re.test(ox.w) && !out.some(p => p[0].toLowerCase() === ox.w.toLowerCase())) {
+        out.push([ox.w, ox.zh]);
+      }
+    }
+  }
+  if (out.length) return out;
+
+  // 3. Natural POS-based phrase templates so 词组搭配 is never blank
+  const w = x.w;
+  if (/\s/.test(w.trim())) {
+    return [[w, x.zh], [`Remember to ${w}`, `记住：${m}`]];
+  }
+  if (/^adj\./i.test(x.zh) || /的$/.test(m)) {
+    return [[`be ${w}`, `是/感到${m}`], [`very ${w}`, `非常${m}`]];
+  }
+  if (/^adv\./i.test(x.zh) || /地$/.test(m)) {
+    return [[`act ${w}`, `${m}行动`], [`speak ${w}`, `${m}说`]];
+  }
+  if (/^v\./i.test(x.zh)) {
+    return [[`try to ${w}`, `试着去${m}`], [`help to ${w}`, `帮助去${m}`]];
+  }
+  return [[`the ${w}`, `这个${m}`], [`about ${w}`, `关于${m}`]];
 }
 
 function renderDetailBody(x, info, tab) {
   if (tab === 'tip') {
     return `<p style="margin:0">${esc(autoTip(x, info))}</p>`;
   }
+  if (tab === 'root') {
+    const r = autoRoot(x, info);
+    return `<div class="droot">${r.root.map(([p]) => `<span>${esc(p)}</span>`).join(' + ')}</div>`
+      + `<p class="note" style="margin:0 0 6px">${r.root.map(([p, m]) => `${esc(p)}：${esc(m)}`).join(' · ')}</p>`
+      + (r.rootTip ? `<p style="margin:0;font-weight:600">${esc(r.rootTip)}</p>` : '');
+  }
+  if (tab === 'phrases') {
+    const ps = autoPhrases(x, info);
+    return ps.map(([p, z]) => `<div class="dex"><div><p><b>${esc(p)}</b></p><p class="zh">${esc(z)}</p></div><button class="spk sm" data-say="${esc(p)}" aria-label="朗读 ${esc(p)}">${SPK}</button></div>`).join('');
+  }
   if (!info) {
     if (tab === 'ex') return `<div class="dex"><p>${highlightWord(`Try to remember the meaning of ${x.w} and use it in a sentence.`, x.w)}</p></div>`;
     return `<p class="note" style="margin:0">暂无该词的在线扩展信息。可以先点上方喇叭多听读音并记住中文意思。</p>`;
-  }
-  if (tab === 'root') {
-    if (info.root && info.root.length) {
-      return `<div class="droot">${info.root.map(([p, m]) => `<span>${esc(p)}</span>`).join(' - ')}</div>`
-        + `<p class="note" style="margin:0 0 6px">${info.root.map(([p, m]) => `${esc(p)}：${esc(m)}`).join(' · ')}</p>`
-        + (info.rootTip ? `<p style="margin:0;font-weight:600">${esc(info.rootTip)}</p>` : '');
-    }
-    return `<p class="note" style="margin:0">这个单词暂时没有拆分词根词缀，可以结合例句和发音记忆。</p>`;
   }
   if (tab === 'syn') {
     return (info.syn && info.syn.length)
       ? `<div class="dtags">${info.syn.map(s => `<span class="dtag">${esc(s)}</span>`).join('')}</div>`
       : `<p class="note" style="margin:0">暂无同义词数据。</p>`;
-  }
-  if (tab === 'phrases') {
-    return (info.phrases && info.phrases.length)
-      ? info.phrases.map(([p, z]) => `<div class="dex"><div><p><b>${esc(p)}</b></p><p class="zh">${esc(z)}</p></div><button class="spk sm" data-say="${esc(p)}" aria-label="朗读 ${esc(p)}">${SPK}</button></div>`).join('')
-      : `<p class="note" style="margin:0">暂无常用搭配数据。</p>`;
   }
   // default: ex
   return (info.ex && info.ex.length)
