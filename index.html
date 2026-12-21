@@ -8777,13 +8777,45 @@ function pickBestVoice(lang) {
 }
 const ACACHE = new Map();
 let _curAudio = null;
+const PRELOAD = new Map();
+function youdaoUrl(w, isUk) {
+  return 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(String(w || '').trim()) + '&type=' + (isUk ? '1' : '2');
+}
+function preloadAudio(w, isUk) {
+  const clean = String(w || '').trim();
+  if (!clean) return;
+  const url = youdaoUrl(clean, !!isUk);
+  if (PRELOAD.has(url)) return;
+  try {
+    if (PRELOAD.size >= 40) PRELOAD.delete(PRELOAD.keys().next().value);
+    const a = new Audio();
+    a.preload = 'auto';
+    a.src = url;
+    a.load();
+    PRELOAD.set(url, a);
+  } catch (e) {}
+}
+function preloadQueue(fromIdx, count) {
+  if (!Q || !Q.queue) return;
+  const end = Math.min(Q.queue.length, fromIdx + count);
+  for (let idx = fromIdx; idx < end; idx++) {
+    const it = Q.queue[idx];
+    const x = it && W.get(it.k);
+    if (x) preloadAudio(x.w, false);
+  }
+}
 function playUrl(url, onFail) {
   let fell = false;
   const fail = () => { if (!fell) { fell = true; onFail(); } };
   try {
     if (_curAudio) { _curAudio.pause(); _curAudio = null; }
-    const a = new Audio(url);
-    a.preload = 'auto';
+    let a = PRELOAD.get(url);
+    if (!a) {
+      a = new Audio(url);
+      a.preload = 'auto';
+    } else {
+      try { a.currentTime = 0; } catch (e) {}
+    }
     a.onerror = fail;
     _curAudio = a;
     const p = a.play();
@@ -9709,7 +9741,7 @@ function show() {
   const it = Q.queue[Q.i], x = W.get(it.k);
   if (!x) { Q.i++; show(); return; }
   /* A new word: read it aloud straight away (when 自动读出 is on). */
-  if (!Q.cur || Q.cur.idx !== Q.i) { Q.cur = {idx: Q.i, opts: options(it.k), ans: null}; if (!/\s/.test(x.k) && !ACACHE.has(x.k)) fetchWordInfo(x.w); if (S.set.auto) speak(x.w); }
+  if (!Q.cur || Q.cur.idx !== Q.i) { Q.cur = {idx: Q.i, opts: options(it.k), ans: null}; preloadQueue(Q.i, 10); if (!/\s/.test(x.k) && !ACACHE.has(x.k)) fetchWordInfo(x.w); if (S.set.auto) speak(x.w); }
   const a = Q.cur.ans, total = Q.queue.length;
   const optsHtml = Q.cur.opts.map((o, i) => {
     let cls = '';
@@ -9717,6 +9749,7 @@ function show() {
     return `<button class="opt${cls}" data-opt="${i}"${a ? ' disabled' : ''}><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`;
   }).join('');
   if (a && !a.ok) {
+    preloadAudio(x.w, true);
     c.innerHTML = renderDetailCard(x, a, it);
     if (!EXTRA[x.k] && !DCACHE.has(x.k)) {
       fetchWordInfo(x.w).then(info => {
