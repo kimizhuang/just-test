@@ -22,9 +22,9 @@ h1 small{display:block;font-size:17px;font-weight:400;letter-spacing:0;margin-to
 .nw{display:block;white-space:nowrap;margin-top:.12em}
 .contact{margin:8px 0 0;font-size:14px;line-height:1.45}
 .tag{margin:4px 0 0;font-size:15px;opacity:.85}
-.stats{display:flex;gap:clamp(16px,3vw,36px);flex-wrap:wrap}
-.stat b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1;font-weight:700}
-.stat span{font-size:14px}
+.stats{display:flex;gap:clamp(12px,2.6vw,32px);flex-wrap:wrap}
+.stat b{display:block;font-size:clamp(22px,3.4vw,38px);line-height:1;font-weight:700}
+.stat span{font-size:clamp(12px,1.5vw,14px);white-space:nowrap}
 header nav.in{display:flex;justify-content:flex-start;align-items:end;gap:4px;margin-top:22px;overflow-x:auto}
 nav button{font:inherit;font-size:16px;border:0;background:transparent;color:inherit;padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
@@ -150,6 +150,19 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 .pbtn:hover{border-color:var(--ink)}
 .pbtn svg{width:15px;height:15px}
 .dmean{font-size:20px;font-weight:700;color:var(--ink);background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 12px 12px 0}
+.dmean-row{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap}
+.dmean-row .dmean{flex:1;min-width:180px;display:flex;align-items:center}
+.dvis{width:92px;min-height:84px;flex:none;border-radius:18px;border:1.5px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9),rgba(240,236,225,.75));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(23,22,15,.10)}
+.dvis.nat{background:radial-gradient(circle at 30% 25%,#f0fff4,#d3f5e0)}
+.dvis.food{background:radial-gradient(circle at 30% 25%,#fff9ec,#ffebc2)}
+.dvis.sky{background:radial-gradient(circle at 30% 25%,#eef8ff,#cfeaff)}
+.dvis.emo{background:radial-gradient(circle at 30% 25%,#fff1f3,#ffd9e0)}
+.dvis.act{background:radial-gradient(circle at 30% 25%,#f3f0ff,#dfd8ff)}
+.dvis.obj{background:radial-gradient(circle at 30% 25%,#f4f6fa,#dde3ee)}
+.dvis span{font-size:48px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));transform:translateY(-1px);user-select:none}
+:root[data-theme=dark] .dvis{background:radial-gradient(circle at 30% 25%,#2d2a20,#1c1a14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.35)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dvis{background:radial-gradient(circle at 30% 25%,#2d2a20,#1c1a14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.35)}}
+@media(max-width:480px){.dvis{width:76px;min-height:70px}.dvis span{font-size:40px}}
 .dbox{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
 .dtabs{display:flex;gap:2px;background:var(--line);padding:4px;overflow-x:auto}
 .dtab{flex:1;min-width:max-content;border:0;background:transparent;color:var(--mut);font-size:14px;font-weight:600;padding:8px 10px;border-radius:10px;min-height:38px}
@@ -182,6 +195,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
       <div class="stat"><b id="s-learn">0</b><span>生词本</span></div>
       <div class="stat"><b id="s-known">0</b><span>已掌握</span></div>
       <div class="stat"><b id="s-new">0</b><span>未学新词</span></div>
+      <div class="stat"><b id="s-daily">—</b><span>今日使用</span></div>
     </div>
   </div>
   <nav class="in" role="tablist">
@@ -333,7 +347,16 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
       <label class="chk"><input type="checkbox" id="arem"> 在这台设备上保持登录</label>
       <div class="err" id="aerr" role="alert"></div>
       <button class="btn" type="submit" id="ago">登录</button>
+      <button class="link" type="button" id="aforbtn" style="padding:4px 0;min-height:36px;font-size:14px;justify-self:center">Forget password?</button>
     </form>
+    <div id="aforgot" hidden style="display:grid;gap:14px">
+      <div style="background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:16px;font-size:16px;line-height:1.6">
+        <p style="margin:0 0 8px;font-weight:700;font-size:18px">Reset password</p>
+        <p style="margin:0">If you need to reset your password, send an email to <a href="mailto:kimizhuang2023@gmail.com?subject=Password%20Reset" style="color:var(--acc);font-weight:600;word-break:break-all">kimizhuang2023@gmail.com</a> that says your username.</p>
+      </div>
+      <a class="btn" href="mailto:kimizhuang2023@gmail.com?subject=Password%20Reset" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Send email</a>
+      <button class="btn alt" type="button" id="aforback">Back to login</button>
+    </div>
     <div id="gwrap" hidden>
       <div class="or">或者</div>
       <button class="btn alt" type="button" id="agoogle">
@@ -8290,10 +8313,20 @@ const canPbkdf2 = () => !!(window.crypto && crypto.subtle && crypto.subtle.impor
 const newSalt = () => { const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256); return hex(a); };
 
 let mode = 'login';
+function showForgot(on) {
+  $('aforgot').hidden = !on;
+  $('authf').hidden = on;
+  document.querySelector('.atabs').hidden = on;
+  $('anote').hidden = on;
+  $('gwrap').hidden = on || !CLOUD;
+  if (on) $('aforback').focus();
+}
 function setMode(m) {
   mode = m;
+  showForgot(false);
   $('m-login').setAttribute('aria-selected', m === 'login'); $('m-signup').setAttribute('aria-selected', m === 'signup');
   $('ap2w').hidden = m === 'login'; $('ago').textContent = m === 'login' ? '登录' : '注册并开始学习';
+  $('aforbtn').hidden = m !== 'login';
   $('ap').autocomplete = m === 'login' ? 'current-password' : 'new-password';
   $('aerr').textContent = '';
 }
@@ -8311,6 +8344,7 @@ function showApp(name) {
   lock(false);
   guestUI();
   showRank();
+  showDaily();
 }
 
 /* ---------- sign-up number: "你是本网站第 N 位用户", counted by sign-up time ----------
@@ -8343,6 +8377,42 @@ async function showRank() {
   try { n = await myRank(); } catch (e) {}
   if (n && USER === who) { el.innerHTML = `你是本网站第 <b>${n}</b> 位用户`; el.hidden = false; }
 }
+const todayKey = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+async function showDaily() {
+  const el = $('s-daily'), who = USER;
+  if (!el || !who) return;
+  const today = todayKey();
+  if (!FIREBASE) {
+    try {
+      const acc = loadAcc();
+      if (acc.users && acc.users[who]) { acc.users[who].lastDay = today; saveAcc(acc); }
+      const cnt = Object.values(acc.users || {}).filter(u => u && u.lastDay === today).length;
+      if (USER === who) el.textContent = String(cnt || 1);
+    } catch (e) { el.textContent = '1'; }
+    return;
+  }
+  try {
+    const reg = CLOUD.db.collection('order'), mine = reg.doc(REF.id);
+    if (!isGuest()) {
+      try { await mine.set({lastDay: today}, {merge: true}); } catch (e) {}
+    }
+    const q = reg.where('lastDay', '==', today);
+    const cnt = typeof q.count === 'function' ? (await q.count().get()).data().count : (await q.get()).size;
+    if (USER === who) el.textContent = String(cnt);
+  } catch (e) {
+    // Fallback for admin if order rules haven't been updated to allow lastDay writes
+    try {
+      if (isAdmin()) {
+        const start = new Date(); start.setHours(0, 0, 0, 0);
+        const snap = await CLOUD.db.collection('users').where('lastSeen', '>=', start).get();
+        if (USER === who) el.textContent = String(snap.size);
+      }
+    } catch (e2) {}
+  }
+}
 function enter(name, remember) {
   USER = ukey(name);
   try { sessionStorage.setItem(SK, USER); } catch (e) {}
@@ -8355,7 +8425,7 @@ async function logout() {
   try { sessionStorage.removeItem(SK); localStorage.removeItem(SK); } catch (e) {}
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
   if (unsub) { unsub(); unsub = null; }
-  REF = null; USER = null; S = fresh(); Q = null; ADM = null; $('t-admin').hidden = true; $('rank').hidden = true; $('adlist').innerHTML = ''; $('addetail').innerHTML = '';
+  REF = null; USER = null; S = fresh(); Q = null; ADM = null; $('t-admin').hidden = true; $('rank').hidden = true; $('s-daily').textContent = '—'; $('adlist').innerHTML = ''; $('addetail').innerHTML = '';
   buildWords(); tab('study'); renderAll(); syncNote('');
   $('au').value = ''; $('ap').value = ''; $('ap2').value = ''; $('arem').checked = false;
   setMode('login'); lock(true); $('guestbar').hidden = true;
@@ -9277,6 +9347,199 @@ function renderDetailBody(x, info, tab) {
     ? info.ex.map(s => `<div class="dex"><div><p>${highlightWord(s.en, x.w)}</p>${s.zh ? `<p class="zh">${esc(s.zh)}</p>` : ''}</div><button class="spk sm" data-say="${esc(s.en)}" aria-label="朗读例句">${SPK}</button></div>`).join('')
     : `<p class="note" style="margin:0">暂无例句数据。</p>`;
 }
+/* ---------- realistic emoji visual cues for concrete words ---------- */
+const EMOJI_MAP = {
+  // Animals & nature (nat)
+  'dog':['🐶','nat'],'puppy':['🐶','nat'],'cat':['🐱','nat'],'lion':['🦁','nat'],'lioness':['🦁','nat'],
+  'tiger':['🐯','nat'],'bear':['🐻','nat'],'monkey':['🐵','nat'],'elephant':['🐘','nat'],'whale':['🐋','nat'],
+  'dolphin':['🐬','nat'],'fish':['🐟','nat'],'bird':['🐦','nat'],'eagle':['🦅','nat'],'owl':['🦉','nat'],
+  'duck':['🦆','nat'],'swan':['🦢','nat'],'parrot':['🦜','nat'],'peacock':['🦚','nat'],'chicken':['🐔','nat'],
+  'rabbit':['🐰','nat'],'hamster':['🐹','nat'],'mouse':['🐭','nat'],'squirrel':['🐿️','nat'],'horse':['🐴','nat'],
+  'donkey':['🫏','nat'],'cow':['🐮','nat'],'pig':['🐷','nat'],'sheep':['🐑','nat'],'camel':['🐫','nat'],
+  'frog':['🐸','nat'],'snake':['🐍','nat'],'dragon':['🐉','nat'],'dinosaur':['🦕','nat'],'turtle':['🐢','nat'],
+  'bee':['🐝','nat'],'beehive':['🐝','nat'],'butterfly':['🦋','nat'],'snail':['🐌','nat'],'spider':['🕷️','nat'],
+  'insect':['🐛','nat'],'beetle':['🪲','nat'],'cockroach':['🪳','nat'],'grasshopper':['🦗','nat'],'kangaroo':['🦘','nat'],
+  'wallaby':['🦘','nat'],'wallabies':['🦘','nat'],'joey':['🦘','nat'],'joeys':['🦘','nat'],'wild boar':['🐗','nat'],
+  'cheetah':['🐆','nat'],'wolf':['🐺','nat'],'fox':['🦊','nat'],'deer':['🦌','nat'],'bat':['🦇','nat'],
+  'tree':['🌳','nat'],'forest':['🌲','nat'],'flower':['🌸','nat'],'sunflower':['🌻','nat'],'rose':['🌹','nat'],
+  'leaf':['🍃','nat'],'leaves':['🍃','nat'],'grass':['🌿','nat'],'plant':['🪴','nat'],'cactus':['🌵','nat'],
+  'seed':['🌱','nat'],'mushroom':['🍄','nat'],'shrub':['🌿','nat'],'bush':['🌿','nat'],'mountain':['⛰️','sky'],
+  'hill':['⛰️','sky'],'volcano':['🌋','sky'],'island':['🏝️','sky'],'beach':['🏖️','sky'],
+  'desert':['🏜️','sky'],'cave':['🕳️','sky'],'river':['🏞️','sky'],'lake':['🏞️','sky'],'sea':['🌊','sky'],
+  'ocean':['🌊','sky'],'waterfall':['💧','sky'],'cascade':['💦','sky'],'glacier':['🧊','sky'],
+  'glaciers':['🧊','sky'],'rock':['🪨','nat'],'stone':['🪨','nat'],'sand':['🏖️','sky'],'soil':['🪴','nat'],
+  // Weather & sky (sky)
+  'sun':['☀️','sky'],'sunny':['☀️','sky'],'moon':['🌙','sky'],'star':['⭐','sky'],'galaxy':['🌌','sky'],
+  'sky':['🌤️','sky'],'cloud':['☁️','sky'],'cloudy':['☁️','sky'],'rain':['🌧️','sky'],'rainy':['🌧️','sky'],
+  'downpour':['🌧️','sky'],'storm':['⛈️','sky'],'thunderstorm':['⛈️','sky'],'lightning':['⚡','sky'],
+  'wind':['💨','sky'],'windy':['💨','sky'],'fog':['🌫️','sky'],'foggy':['🌫️','sky'],'snow':['❄️','sky'],
+  'ice':['🧊','sky'],'freeze':['🥶','sky'],'frozen':['🧊','sky'],'fire':['🔥','sky'],'flame':['🔥','sky'],
+  'water':['💧','sky'],'flood':['🌊','sky'],'hurricane':['🌀','sky'],'drought':['🏜️','sky'],'rainbow':['🌈','sky'],
+  'spring':['🌸','nat'],'summer':['☀️','sky'],'autumn':['🍂','nat'],'fall':['🍂','nat'],'winter':['❄️','sky'],
+  'sunrise':['🌅','sky'],'dawn':['🌅','sky'],'dusk':['🌆','sky'],'night':['🌃','sky'],'midnight':['🌙','sky'],
+  // Food & drinks (food)
+  'apple':['🍎','food'],'banana':['🍌','food'],'orange':['🍊','food'],'lemon':['🍋','food'],'grape':['🍇','food'],
+  'strawberry':['🍓','food'],'melon':['🍈','food'],'mango':['🥭','food'],'pear':['🍐','food'],'peach':['🍑','food'],
+  'fruit':['🍇','food'],'vegetable':['🥦','food'],'carrot':['🥕','food'],'potato':['🥔','food'],'tomato':['🍅','food'],
+  'onion':['🧅','food'],'garlic':['🧄','food'],'chilli':['🌶️','food'],'pepper':['🌶️','food'],'bean':['🫘','food'],
+  'bread':['🍞','food'],'toast':['🍞','food'],'sandwich':['🥪','food'],'pizza':['🍕','food'],'pasta':['🍝','food'],
+  'rice':['🍚','food'],'noodle':['🍜','food'],'soup':['🍲','food'],'salad':['🥗','food'],'stew':['🍲','food'],
+  'egg':['🥚','food'],'omelette':['🍳','food'],'cheese':['🧀','food'],'butter':['🧈','food'],'milk':['🥛','food'],
+  'yogurt':['🥛','food'],'meat':['🥩','food'],'beef':['🥩','food'],'steak':['🥩','food'],'sausage':['🌭','food'],
+  'curry':['🍛','food'],'cake':['🎂','food'],'biscuit':['🍪','food'],'cookie':['🍪','food'],'chocolate':['🍫','food'],
+  'candy':['🍬','food'],'sweet':['🍬','food'],'dessert':['🍰','food'],'ice cream':['🍦','food'],'honey':['🍯','food'],
+  'sugar':['🍬','food'],'salt':['🧂','food'],'pie':['🥧','food'],'peanut butter':['🥜','food'],'nut':['🥜','food'],
+  'coffee':['☕','food'],'tea':['🍵','food'],'juice':['🧃','food'],'cola':['🥤','food'],'lemonade':['🍋','food'],
+  'drink':['🥤','food'],'beer':['🍺','food'],'wine':['🍷','food'],'water':['💧','sky'],'breakfast':['🍳','food'],
+  'lunch':['🍱','food'],'dinner':['🍽️','food'],'supper':['🍽️','food'],'picnic':['🧺','food'],'snack':['🍿','food'],
+  'barbecue':['🍖','food'],'fast food':['🍔','food'],'french fries':['🍟','food'],'chips':['🍟','food'],
+  // Transport & places (sky / obj)
+  'car':['🚗','obj'],'taxi':['🚕','obj'],'bus':['🚌','obj'],'lorry':['🚚','obj'],'truck':['🚚','obj'],
+  'van':['🚐','obj'],'train':['🚆','obj'],'tram':['🚊','obj'],'ambulance':['🚑','obj'],'police car':['🚓','obj'],
+  'bike':['🚲','obj'],'bicycle':['🚲','obj'],'motorbike':['🏍️','obj'],'motorcycle':['🏍️','obj'],'scooter':['🛴','obj'],
+  'plane':['✈️','sky'],'aeroplane':['✈️','sky'],'aircraft':['✈️','sky'],'flight':['✈️','sky'],'helicopter':['🚁','sky'],
+  'boat':['⛵','sky'],'ship':['🚢','sky'],'vessel':['🚢','sky'],'sail':['⛵','sky'],'sailing':['⛵','sky'],
+  'rocket':['🚀','sky'],'astronaut':['🧑‍🚀','sky'],'airport':['🛫','sky'],'station':['🚉','obj'],'bridge':['🌉','sky'],
+  'road':['🛣️','obj'],'street':['🛣️','obj'],'motorway':['🛣️','obj'],'traffic light':['🚦','obj'],'castle':['🏰','obj'],
+  'palace':['🏰','obj'],'house':['🏠','obj'],'home':['🏠','obj'],'apartment':['🏢','obj'],'flat':['🏢','obj'],
+  'hotel':['🏨','obj'],'hospital':['🏥','obj'],'school':['🏫','obj'],'university':['🎓','obj'],'college':['🎓','obj'],
+  'library':['📚','obj'],'museum':['🏛️','obj'],'theatre':['🎭','act'],'theater':['🎭','act'],'cinema':['🎬','act'],
+  'stadium':['🏟️','act'],'restaurant':['🍽️','food'],'cafe':['☕','food'],'café':['☕','food'],'supermarket':['🛒','obj'],
+  'shop':['🛍️','obj'],'store':['🛍️','obj'],'market':['🏪','obj'],'bank':['🏦','obj'],'post office':['📮','obj'],
+  'church':['⛪','obj'],'factory':['🏭','obj'],'farm':['🚜','nat'],'zoo':['🦁','nat'],'garden':['🏡','nat'],
+  'park':['🌳','nat'],'playground':['🛝','act'],'gym':['🏋️','act'],'lighthouse':['🗼','sky'],'tower':['🗼','obj'],
+  'tent':['⛺','nat'],'campsite':['⛺','nat'],'camp':['⛺','nat'],'city':['🏙️','obj'],'town':['🏘️','obj'],
+  'village':['🏡','nat'],'shophouse':['🏘️','obj'],'corridor':['🚪','obj'],'stair':['🪜','obj'],'stairs':['🪜','obj'],
+  'elevator':['🛗','obj'],'lift':['🛗','obj'],'garage':['🚗','obj'],'kitchen':['🍳','food'],'bedroom':['🛏️','obj'],
+  'bathroom':['🛁','obj'],'bath':['🛁','obj'],'bathtub':['🛁','obj'],'shower':['🚿','obj'],
+  'toilet':['🚽','obj'],'living room':['🛋️','obj'],'roof':['🏠','obj'],'window':['🪟','obj'],'door':['🚪','obj'],
+  // Sports, hobbies, music & art (act)
+  'football':['⚽','act'],'soccer':['⚽','act'],'basketball':['🏀','act'],'volleyball':['🏐','act'],'tennis':['🎾','act'],
+  'table tennis':['🏓','act'],'badminton':['🏸','act'],'baseball':['⚾','act'],'cricket':['🏏','act'],'rugby':['🏉','act'],
+  'hockey':['🏑','act'],'golf':['⛳','act'],'swim':['🏊','act'],'swimming':['🏊','act'],'dive':['🤿','act'],
+  'diving':['🤿','act'],'surf':['🏄','act'],'surfing':['🏄','act'],'ski':['⛷️','act'],'skiing':['⛷️','act'],
+  'snowboard':['🏂','act'],'skate':['⛸️','act'],'skating':['⛸️','act'],'skateboard':['🛹','act'],'cycle':['🚴','act'],
+  'cycling':['🚴','act'],'run':['🏃','act'],'runner':['🏃','act'],'running':['🏃','act'],'sprinter':['🏃','act'],
+  'jog':['🏃','act'],'climb':['🧗','act'],'climbing':['🧗','act'],'hiking':['🥾','act'],'walk':['🚶','act'],
+  'dance':['💃','act'],'dancer':['💃','act'],'dancing':['💃','act'],'sing':['🎤','act'],'singer':['🎤','act'],
+  'singing':['🎤','act'],'song':['🎵','act'],'music':['🎵','act'],'piano':['🎹','act'],'guitar':['🎸','act'],
+  'violin':['🎻','act'],'drum':['🥁','act'],'concert':['🎶','act'],'opera':['🎭','act'],'festival':['🎉','act'],
+  'party':['🥳','act'],'celebrate':['🎉','act'],'celebration':['🎉','act'],'trophy':['🏆','act'],'prize':['🏆','act'],
+  'award':['🏅','act'],'medal':['🥇','act'],'race':['🏁','act'],'match':['🏆','act'],'game':['🎮','act'],
+  'video game':['🎮','act'],'chess':['♟️','act'],'puzzle':['🧩','act'],'draw':['🎨','act'],'paint':['🎨','act'],
+  'painting':['🖼️','act'],'art':['🎨','act'],'artist':['👩‍🎨','act'],'camera':['📷','act'],'photo':['📸','act'],
+  'photograph':['📸','act'],'movie':['🎬','act'],'film':['🎬','act'],'comedy':['😂','act'],'circus':['🎪','act'],
+  // Objects, tech, school & clothes (obj)
+  'book':['📖','obj'],'textbook':['📘','obj'],'notebook':['📓','obj'],'diary':['📔','obj'],'dictionary':['📕','obj'],
+  'thesaurus':['📚','obj'],'magazine':['📰','obj'],'newspaper':['📰','obj'],'letter':['✉️','obj'],'envelope':['✉️','obj'],
+  'postcard':['💌','obj'],'map':['🗺️','obj'],'compass':['🧭','obj'],'globe':['🌍','sky'],'calendar':['📅','obj'],
+  'clock':['⏰','obj'],'alarm clock':['⏰','obj'],'watch':['⌚','obj'],'bell':['🔔','obj'],'pen':['🖊️','obj'],
+  'pencil':['✏️','obj'],'ruler':['📏','obj'],'scissors':['✂️','obj'],'paper':['📄','obj'],'file':['📁','obj'],
+  'folder':['📁','obj'],'document':['📄','obj'],'certificate':['📜','obj'],'ticket':['🎫','obj'],'passport':['🛂','obj'],
+  'money':['💰','obj'],'cash':['💵','obj'],'coin':['🪙','obj'],'dollar':['💵','obj'],'euro':['💶','obj'],
+  'pound':['💷','obj'],'credit card':['💳','obj'],'wallet':['👛','obj'],'purse':['👛','obj'],'receipt':['🧾','obj'],
+  'bill':['🧾','obj'],'gift':['🎁','act'],'present':['🎁','act'],'balloon':['🎈','act'],'toy':['🧸','act'],
+  'doll':['🪆','act'],'stuffed toy':['🧸','act'],'computer':['💻','obj'],'laptop':['💻','obj'],'tablet':['📱','obj'],
+  'phone':['📱','obj'],'smartphone':['📱','obj'],'cell phone':['📱','obj'],'telephone':['☎️','obj'],'tv':['📺','obj'],
+  'television':['📺','obj'],'radio':['📻','obj'],'keyboard':['⌨️','obj'],'screen':['🖥️','obj'],'battery':['🔋','obj'],
+  'bulb':['💡','obj'],'lamp':['💡','obj'],'light':['💡','obj'],'candle':['🕯️','obj'],'magnet':['🧲','obj'],
+  'telescope':['🔭','sky'],'microscope':['🔬','obj'],'key':['🔑','obj'],'lock':['🔒','obj'],'hammer':['🔨','obj'],
+  'knife':['🔪','obj'],'fork':['🍴','obj'],'spoon':['🥄','obj'],'plate':['🍽️','obj'],'bowl':['🥣','obj'],
+  'cup':['☕','obj'],'mug':['☕','obj'],'bottle':['🍼','obj'],'glass':['🥛','obj'],'pot':['🍲','obj'],
+  'pan':['🍳','obj'],'oven':['🔥','obj'],'fridge':['🧊','obj'],'refrigerator':['🧊','obj'],'table':['🪑','obj'],
+  'desk':['🖥️','obj'],'chair':['🪑','obj'],'armchair':['🛋️','obj'],'sofa':['🛋️','obj'],'bed':['🛏️','obj'],
+  'pillow':['🛏️','obj'],'blanket':['🛏️','obj'],'mirror':['🪞','obj'],'umbrella':['☂️','sky'],'toothbrush':['🪥','obj'],
+  'soap':['🧼','obj'],'towel':['🧻','obj'],'bag':['👜','obj'],'backpack':['🎒','obj'],'handbag':['👜','obj'],
+  'suitcase':['🧳','obj'],'luggage':['🧳','obj'],'briefcase':['💼','obj'],'bin':['🗑️','obj'],'dustbin':['🗑️','obj'],
+  'litter':['🗑️','obj'],'rubbish':['🗑️','obj'],'trash':['🗑️','obj'],'garbage':['🗑️','obj'],'helmet':['⛑️','obj'],
+  'shirt':['👕','obj'],'t-shirt':['👕','obj'],'blouse':['👚','obj'],'dress':['👗','obj'],'skirt':['👗','obj'],
+  'trousers':['👖','obj'],'jeans':['👖','obj'],'shorts':['🩳','obj'],'coat':['🧥','obj'],'jacket':['🧥','obj'],
+  'sweater':['🧶','obj'],'scarf':['🧣','obj'],'glove':['🧤','obj'],'hat':['🎩','obj'],'cap':['🧢','obj'],
+  'shoe':['👟','obj'],'boot':['🥾','obj'],'sock':['🧦','obj'],'tie':['👔','obj'],'belt':['🥋','obj'],
+  'glasses':['👓','obj'],'sunglasses':['🕶️','obj'],'ring':['💍','obj'],'necklace':['📿','obj'],'crown':['👑','obj'],
+  'swimsuit':['🩱','obj'],'bathing suit':['🩱','obj'],'raincoat':['🧥','obj'],'uniform':['🧑‍🎓','obj'],
+  // Emotions, feelings & states (emo)
+  'happy':['😊','emo'],'glad':['😊','emo'],'cheerful':['😄','emo'],'jovial':['😄','emo'],'delighted':['😄','emo'],
+  'joyful':['😄','emo'],'joyfully':['😄','emo'],'overjoyed':['🤩','emo'],'ecstatic':['🤩','emo'],'jubilant':['🥳','emo'],
+  'elated':['🥳','emo'],'smile':['😊','emo'],'laugh':['😂','emo'],'giggle':['🤭','emo'],'giggled':['🤭','emo'],
+  'chuckle':['😄','emo'],'chuckled':['😄','emo'],'beam':['😁','emo'],'beaming':['😁','emo'],'sad':['😢','emo'],
+  'unhappy':['🙁','emo'],'upset':['😔','emo'],'miserable':['😭','emo'],'cry':['😭','emo'],'sob':['😭','emo'],
+  'grief':['😢','emo'],'angry':['😠','emo'],'furious':['😡','emo'],'rage':['😡','emo'],'annoyed':['😒','emo'],
+  'frustrated':['😤','emo'],'scared':['😨','emo'],'afraid':['😨','emo'],'frightened':['😱','emo'],'terrified':['😱','emo'],
+  'horror':['😱','emo'],'nervous':['😰','emo'],'anxious':['😰','emo'],'worried':['😟','emo'],'worry':['😟','emo'],
+  'surprised':['😮','emo'],'amazed':['😲','emo'],'astonished':['😲','emo'],'astounded':['😲','emo'],'shocked':['😳','emo'],
+  'dumbfounded':['😲','emo'],'confused':['😕','emo'],'bewildered':['😕','emo'],'shy':['😊','emo'],'embarrassed':['😳','emo'],
+  'ashamed':['😳','emo'],'guilty':['😔','emo'],'remorse':['😔','emo'],'regret':['😔','emo'],'proud':['😌','emo'],
+  'calm':['😌','emo'],'peaceful':['😌','emo'],'relaxed':['😌','emo'],'relax':['😌','emo'],'contented':['😊','emo'],
+  'tired':['😫','emo'],'exhausted':['😮‍💨','emo'],'fatigue':['😮‍💨','emo'],'sleepy':['😴','emo'],'drowsy':['😴','emo'],
+  'sleep':['😴','emo'],'bored':['😑','emo'],'boring':['😑','emo'],'lonely':['🥺','emo'],'love':['❤️','emo'],
+  'affectionate':['🥰','emo'],'fondly':['🥰','emo'],'kind':['🤗','emo'],'generous':['🤝','emo'],'grateful':['🙏','emo'],
+  'jealous':['😒','emo'],'envy':['😒','emo'],'suspicious':['🤨','emo'],'curious':['🤔','emo'],'think':['🤔','emo'],
+  'brave':['🦁','emo'],'courage':['💪','emo'],'courageous':['💪','emo'],'strong':['💪','emo'],'weak':['🥀','emo'],
+  'sick':['🤒','emo'],'ill':['🤒','emo'],'headache':['🤕','emo'],'toothache':['🦷','emo'],'stomach ache':['🤢','emo'],
+  'cough':['😷','emo'],'medicine':['💊','obj'],'pill':['💊','obj'],'surgery':['🏥','obj'],'injured':['🩹','emo'],
+  'bruise':['🩹','emo'],'pain':['😣','emo'],'hungry':['🤤','food'],'famished':['🤤','food'],'thirsty':['🥤','food'],
+  'silent':['🤫','emo'],'quiet':['🤫','emo'],'whisper':['🤫','emo'],'shout':['📢','act'],'yell':['📢','act'],
+  'scream':['😱','emo'],'applause':['👏','act'],'clap':['👏','act'],'handshake':['🤝','act'],'hug':['🤗','emo'],
+  'kiss':['😘','emo'],'wave':['👋','act'],'nod':['🙂','emo'],'frown':['☹️','emo'],'glare':['😠','emo'],
+  // People, body & family
+  'baby':['👶','emo'],'child':['🧒','emo'],'kid':['🧒','emo'],'boy':['👦','emo'],'girl':['👧','emo'],
+  'teenager':['🧑','emo'],'man':['👨','emo'],'woman':['👩','emo'],'adult':['🧑','emo'],'elderly':['🧓','emo'],
+  'grandfather':['👴','emo'],'grandpa':['👴','emo'],'grandmother':['👵','emo'],'grandma':['👵','emo'],
+  'doctor':['👨‍⚕️','obj'],'nurse':['👩‍⚕️','obj'],'dentist':['🦷','obj'],'surgeon':['👨‍⚕️','obj'],
+  'teacher':['👩‍🏫','obj'],'student':['🧑‍🎓','obj'],'pupil':['🧑‍🎓','obj'],'police':['👮','obj'],
+  'police officer':['👮','obj'],'pilot':['🧑‍✈️','sky'],'chef':['👨‍🍳','food'],'cook':['👨‍🍳','food'],
+  'soldier':['🪖','obj'],'king':['👑','obj'],'queen':['👑','obj'],'prince':['🤴','obj'],'princess':['👸','obj'],
+  'wizard':['🧙','act'],'clown':['🤡','act'],'ghost':['👻','act'],'pirate':['🏴‍☠️','act'],'postman':['📮','obj'],
+  'vet':['🩺','nat'],'zookeeper':['🦁','nat'],'scientist':['🔬','obj'],'engineer':['⚙️','obj'],'mechanic':['🔧','obj'],
+  'journalist':['📰','obj'],'reporter':['🎙️','obj'],'author':['✍️','obj'],'writer':['✍️','obj'],
+  'heart':['❤️','emo'],'brain':['🧠','obj'],'eye':['👁️','emo'],'ear':['👂','emo'],'nose':['👃','emo'],
+  'mouth':['👄','emo'],'tooth':['🦷','obj'],'tongue':['👅','emo'],'hand':['✋','emo'],'finger':['☝️','emo'],
+  'arm':['💪','emo'],'leg':['🦵','emo'],'foot':['🦶','emo'],'toe':['🦶','emo'],'bone':['🦴','obj'],
+  'blood':['🩸','emo'],'hair':['💇','emo'],'beard':['🧔','emo'],'eyebrow':['🤨','emo'],'jaw':['😬','emo'],
+  // Colors & numbers/concepts
+  'red':['🔴','emo'],'orange':['🟠','food'],'yellow':['🟡','sky'],'green':['🟢','nat'],'blue':['🔵','sky'],
+  'purple':['🟣','act'],'pink':['🩷','emo'],'brown':['🟤','obj'],'black':['⚫','obj'],'white':['⚪','obj'],
+  'gold':['🥇','obj'],'golden':['✨','sky'],'silver':['🥈','obj'],'diamond':['💎','obj'],'warning':['⚠️','emo'],
+  'danger':['⚠️','emo'],'dangerous':['⚠️','emo'],'exit':['🚪','obj'],'stop':['🛑','obj'],'idea':['💡','obj'],
+  'magic':['✨','act'],'sparkling':['✨','sky'],'peace':['🕊️','sky'],'victory':['✌️','act'],'winner':['🏆','act'],
+  'success':['🎉','act'],'celebrate':['🎉','act'],'birthday':['🎂','food'],'wedding':['💍','emo'],'world':['🌍','sky'],
+  'earth':['🌍','sky'],'space':['🌌','sky'],'internet':['🌐','obj'],'wifi':['📶','obj'],'email':['📧','obj'],
+  'mail':['✉️','obj'],'message':['💬','obj'],'chat':['💬','obj'],'question':['❓','obj'],'correct':['✅','nat'],
+  'right':['✅','nat'],'wrong':['❌','emo'],'secret':['🤫','emo'],'mystery':['🕵️','act'],'adventure':['🧭','act'],
+  'journey':['🧳','obj'],'trip':['🧳','obj'],'travel':['✈️','sky'],'vacation':['🏖️','sky'],'holiday':['🏖️','sky'],
+  'recycle':['♻️','nat'],'recycling':['♻️','nat'],'environment':['🌍','nat'],'energy':['⚡','sky'],'electricity':['⚡','sky'],
+  'electric':['⚡','sky'],'nuclear':['☢️','obj'],'bomb':['💣','emo'],'gun':['🔫','obj'],'weapon':['⚔️','obj'],
+  'poison':['☠️','emo'],'toxic':['☠️','emo'],'virus':['🦠','emo'],'bacteria':['🦠','emo'],'pandemic':['😷','emo'],
+  'sleep':['😴','emo'],'dream':['💭','emo'],'nightmare':['😱','emo'],'read':['📖','obj'],'write':['✍️','obj'],
+  'drink':['🥤','food'],'eat':['🍽️','food'],'cook':['🍳','food'],'bake':['🧁','food'],'wash':['🧼','obj'],
+  'clean':['🧹','obj'],'sweep':['🧹','obj'],'cut':['✂️','obj'],'fly':['🕊️','sky'],'jump':['🦘','act'],
+  'crawl':['🐛','nat'],'shake hands':['🤝','act'],'pitch a tent':['⛺','nat'],'take off':['✈️','sky'],
+  'at dawn':['🌅','sky'],'fire alarm':['🚨','emo'],'traffic':['🚗','obj'],'congestion':['🚗','obj']
+};
+
+function getEmoji(x) {
+  if (!x) return null;
+  const k = x.k;
+  if (EMOJI_MAP[k]) return EMOJI_MAP[k];
+  // Simple inflection checks for single words
+  if (/^[a-z]+$/.test(k)) {
+    const cands = [];
+    if (k.endsWith('ies') && k.length > 4) cands.push(k.slice(0, -3) + 'y');
+    if (k.endsWith('es') && k.length > 3) cands.push(k.slice(0, -2));
+    if (k.endsWith('s') && k.length > 3) cands.push(k.slice(0, -1));
+    if (k.endsWith('ing') && k.length > 5) { cands.push(k.slice(0, -3)); cands.push(k.slice(0, -3) + 'e'); }
+    if (k.endsWith('ed') && k.length > 4) { cands.push(k.slice(0, -2)); cands.push(k.slice(0, -1)); }
+    for (const c of cands) if (EMOJI_MAP[c]) return EMOJI_MAP[c];
+  }
+  // Phrase match against mapped concrete keywords (length >= 3)
+  if (/\s/.test(k)) {
+    const parts = k.split(/\s+/).filter(t => t.length >= 3);
+    for (const p of parts) if (EMOJI_MAP[p]) return EMOJI_MAP[p];
+  }
+  return null;
+}
+
 function renderDetailCard(x, a, it) {
   const info = EXTRA[x.k] || DCACHE.get(x.k) || null;
   const total = Q.queue.length;
@@ -9294,7 +9557,7 @@ function renderDetailCard(x, a, it) {
       <button class="pbtn" data-say="${esc(x.w)}" aria-label="美音朗读">${SPK} 美${us ? ' ' + esc(us) : ''}</button>
       <button class="pbtn" data-say="${esc(x.w)}" aria-label="英音朗读">${SPK} 英${uk ? ' ' + esc(uk) : ''}</button>
     </div>
-    <div class="dmean">${esc(x.zh)}</div>
+    <div class="dmean-row">${(() => { const v = getEmoji(x); return v ? `<div class="dvis ${v[1]}" aria-hidden="true"><span>${v[0]}</span></div>` : ''; })()}<div class="dmean">${esc(x.zh)}</div></div>
     <div class="dbox">
       <div class="dtabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" class="dtab" data-dtab="${id}" aria-selected="${DTAB === id}">${label}</button>`).join('')}</div>
       <div class="dbody" id="dbody">${renderDetailBody(x, info, DTAB)}</div>
@@ -9608,6 +9871,8 @@ $('yconnect').addEventListener('click', () => oauthConnect('yahoo'));
 $('hconnect').addEventListener('click', () => oauthConnect('github'));
 $('m-login').addEventListener('click', () => setMode('login'));
 $('m-signup').addEventListener('click', () => setMode('signup'));
+$('aforbtn').addEventListener('click', () => showForgot(true));
+$('aforback').addEventListener('click', () => { showForgot(false); setMode('login'); });
 $('ashow').addEventListener('change', e => { $('ap').type = $('ap2').type = e.target.checked ? 'text' : 'password'; });
 $('logout').addEventListener('click', () => {
   if (isGuest() && !confirm('你现在是游客，退出后学习记录会丢失。\n建议先到“账号”里注册。确定要退出吗？')) return;
