@@ -8775,8 +8775,27 @@ function pickBestVoice(lang) {
   }
   return best;
 }
+const ACACHE = new Map();
+let _curAudio = null;
+function playUrl(url, onFail) {
+  try {
+    if (_curAudio) { _curAudio.pause(); _curAudio = null; }
+    const a = new Audio(url);
+    _curAudio = a;
+    a.play().catch(onFail);
+  } catch (e) { onFail(); }
+}
+function _saveAudio(k, phonetics) {
+  if (!Array.isArray(phonetics)) return;
+  const list = phonetics.map(p => p && p.audio).filter(Boolean);
+  const us = list.find(u => /-us\.mp3/i.test(u)) || list[0] || '';
+  const uk = list.find(u => /-uk\.mp3/i.test(u)) || list[0] || '';
+  if (us || uk) ACACHE.set(k, {us, uk});
+}
 function speak(w, accent) {
   const lang = accent || 'en-US';
+  const isUk = /^en-gb/i.test(lang);
+  const k = key(w);
   const fb = () => {
     try {
       const s = window.speechSynthesis; if (!s) return;
@@ -8788,6 +8807,26 @@ function speak(w, accent) {
       s.speak(u);
     } catch (e) {}
   };
+  // 1. Play cached real human pronunciation (.mp3) immediately
+  const cached = ACACHE.get(k);
+  const url = cached ? (isUk ? (cached.uk || cached.us) : (cached.us || cached.uk)) : '';
+  if (url) { playUrl(url, fb); return; }
+  // 2. For single words, fetch real human audio from dictionaryapi.dev first
+  if (!/\s/.test(k) && !ACACHE.has(k)) {
+    ACACHE.set(k, {us: '', uk: ''});
+    fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k))
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        const e = data && data[0];
+        if (!e) { fb(); return; }
+        _saveAudio(k, e.phonetics);
+        const got = ACACHE.get(k);
+        const u2 = got ? (isUk ? (got.uk || got.us) : (got.us || got.uk)) : '';
+        if (u2) playUrl(u2, fb); else fb();
+      })
+      .catch(fb);
+    return;
+  }
   if (TTS) TTS.speak(w, {language: 'en', rate: 0.92}).catch(fb); else fb();
 }
 
@@ -8862,6 +8901,7 @@ async function fetchWordInfo(word) {
         (d.synonyms || []).forEach(s => { if (syn.length < 6 && !syn.includes(s)) syn.push(s); });
       });
     });
+    _saveAudio(k, e.phonetics);
     const info = {us: (pUs && pUs.text) || e.phonetic || '', uk: (pUk && pUk.text) || e.phonetic || '', syn, ex, phrases, root: null, rootTip: '', tip: ''};
     DCACHE.set(k, info);
     return info;
@@ -9669,7 +9709,7 @@ function show() {
   const it = Q.queue[Q.i], x = W.get(it.k);
   if (!x) { Q.i++; show(); return; }
   /* A new word: read it aloud straight away (when 自动读出 is on). */
-  if (!Q.cur || Q.cur.idx !== Q.i) { Q.cur = {idx: Q.i, opts: options(it.k), ans: null}; if (S.set.auto) speak(x.w); }
+  if (!Q.cur || Q.cur.idx !== Q.i) { Q.cur = {idx: Q.i, opts: options(it.k), ans: null}; if (!/\s/.test(x.k) && !ACACHE.has(x.k)) fetchWordInfo(x.w); if (S.set.auto) speak(x.w); }
   const a = Q.cur.ans, total = Q.queue.length;
   const optsHtml = Q.cur.opts.map((o, i) => {
     let cls = '';
