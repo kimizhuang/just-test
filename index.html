@@ -244,12 +244,13 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
           <label class="f">英文<input type="text" id="nw" autocomplete="off" placeholder="brave"></label>
           <label class="f">中文意思<input type="text" id="nz" autocomplete="off" placeholder="adj. 勇敢的"></label>
         </div>
+        <label class="f" style="margin-top:12px">助记（可选）<input type="text" id="nt" autocomplete="off" placeholder="留空则自动生成助记，例如：谐音、词根或易混对比"></label>
         <div class="row" style="margin-top:12px"><button class="btn" type="submit">添加</button></div>
         <div class="msg" id="addmsg"></div>
       </form>
       <details open>
         <summary>一次添加很多个</summary>
-        <p class="note">每行一个单词，英文和中文之间用空格、逗号或 Tab 隔开。可以直接从 Excel 或 Word 复制粘贴。</p>
+        <p class="note">每行一个单词，英文和中文之间用空格、逗号、| 或 Tab 隔开；也可以再加一列写自己的助记（留空则自动生成）。可以直接从 Excel 或 Word 复制粘贴。</p>
         <textarea id="bulk" placeholder="brave adj. 勇敢的&#10;take off, 起飞&#10;journey	n. 旅行"></textarea>
         <div class="row" style="margin-top:10px"><button class="btn" id="bulkbtn" type="button">全部添加</button></div>
         <div class="msg" id="bulkmsg"></div>
@@ -8191,8 +8192,9 @@ function buildWords() {
   }));
   S.mine.forEach(x => {
     const k = key(x.w);
-    if (!W.has(k)) W.set(k, {k, w: x.w, zh: x.zh, lists: ['mine'], books: [], mine: true});
-    else { const o = W.get(k); o.lists.push('mine'); o.mine = true; }
+    const tip = x.tip ? String(x.tip).trim() : '';
+    if (!W.has(k)) W.set(k, {k, w: x.w, zh: x.zh, tip, lists: ['mine'], books: [], mine: true});
+    else { const o = W.get(k); o.lists.push('mine'); o.mine = true; if (tip) o.tip = tip; }
   });
 }
 const inScope = (x, sc) => sc === 'all' || (sc.startsWith('book:') ? x.books.includes(sc.slice(5)) : x.lists.includes(sc));
@@ -8234,12 +8236,13 @@ function dbDel(id) {
 
 function setProg(k, rec) { rec.t = Date.now(); S.prog[k] = rec; saveL(); dbSet('p_' + enc(k), Object.assign({type: 'p', k}, rec)); }
 function delProg(k) { delete S.prog[k]; saveL(); dbDel('p_' + enc(k)); }
-function addMine(w, zh) {
-  w = w.trim().replace(/\s+/g, ' '); zh = zh.trim();
+function addMine(w, zh, tip) {
+  w = w.trim().replace(/\s+/g, ' '); zh = zh.trim(); tip = String(tip || '').trim();
   const k = key(w);
   if (!w || !zh) return false;
   if (S.mine.some(x => key(x.w) === k)) return false;
   const x = {w, zh, t: Date.now()};
+  if (tip) x.tip = tip;
   S.mine.push(x); saveL(); dbSet('m_' + enc(k), Object.assign({type: 'm', k}, x));
   return true;
 }
@@ -8318,7 +8321,7 @@ async function myRank() {
   if (!FIREBASE) {
     const acc = JSON.parse(localStorage.getItem(AK) || '{"users":{}}'), me = (acc.users || {})[USER];
     if (!me) return 0;
-    return Object.entries(acc.users).filter(([k, u]) => !ADMINS.has(k) && (u.created || 0) <= (me.created || 0)).length;
+    return Object.entries(acc.users).filter(([k, u]) => k !== ADMIN && (u.created || 0) <= (me.created || 0)).length;
   }
   const reg = CLOUD.db.collection('order'), ref = REF, mine = reg.doc(ref.id);
   let snap = await mine.get();
@@ -8361,12 +8364,11 @@ async function logout() {
 
 /* ---------- teacher's page: only the account named ONEEDU sees it ----------
    Online, Firestore's rules decide who may read other students' records (see SETUP.md); this check only shows the tab. */
-const ADMINS = new Set(['oneedu', 'jinning']);
-const ADMIN_EMAILS = new Set(['a-oneedu@students.example.com', 'a-jinning@students.example.com']);
+const ADMIN = 'oneedu', ADMIN_EMAIL = 'a-oneedu@students.example.com';
 let ADM = null, admSel = null;
 function isAdmin() {
-  if (FIREBASE) return !!(CLOUD && CLOUD.auth.currentUser && ADMIN_EMAILS.has(CLOUD.auth.currentUser.email));
-  return ADMINS.has(USER);
+  if (FIREBASE) return !!(CLOUD && CLOUD.auth.currentUser && CLOUD.auth.currentUser.email === ADMIN_EMAIL);
+  return USER === ADMIN;
 }
 const tsMs = v => !v ? 0 : typeof v === 'number' ? v : v.toMillis ? v.toMillis() : 0;
 const fmtTime = t => t ? new Date(t).toLocaleString('zh-CN', {year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}) : '—';
@@ -8395,14 +8397,14 @@ async function loadAdmin() {
     const list = [];
     if (FIREBASE) {
       const snap = await CLOUD.db.collection('users').get();
-      snap.forEach(d => { const v = d.data(); if (!ADMINS.has(ukey(v.name || '')) && d.id !== USER) list.push(studentRow(d.id, v, tsMs(v.created))); });
+      snap.forEach(d => { const v = d.data(); if (ukey(v.name || '') !== ADMIN && d.id !== USER) list.push(studentRow(d.id, v, tsMs(v.created))); });
       /* Give students who signed up before numbers existed their place in the sign-up order. */
       const reg = CLOUD.db.collection('order'), have = new Set((await reg.get()).docs.map(d => d.id));
       for (const s of list) if (!have.has(s.id) && s.v.created) try { await reg.doc(s.id).set({created: s.v.created}); } catch (e) {}
     } else {
       const acc = JSON.parse(localStorage.getItem(AK) || '{"users":{}}');
       for (const [k, u] of Object.entries(acc.users || {})) {
-        if (ADMINS.has(k)) continue;
+        if (k === ADMIN) continue;
         let v = {}; try { v = JSON.parse(localStorage.getItem(LK + ':' + k) || '{}') || {}; } catch (e) {}
         list.push(studentRow(k, Object.assign({name: u.name}, v), u.created || 0));
       }
@@ -8753,7 +8755,352 @@ async function fetchWordInfo(word) {
     return info;
   } catch (e) { return null; }
 }
+/* ---------- built-in 助记 (mnemonics) for every word ---------- */
+const TIPS = {
+  'accept': '易混对比：accept（接受）是动词，except（除了）表排除。记住 ac- 开头表“去接受”。',
+  'except': '易混对比：except（除了）表排除，accept（接受）表接收。记住 ex- 有“向外排除”之意。',
+  'affect': '易混对比：affect 通常是动词（影响）；effect 通常是名词（效果、影响）。A 动作，E 结果。',
+  'effect': '易混对比：effect 通常是名词（效果、影响）；affect 通常是动词（影响）。E 记成 End（结果）。',
+  'advice': '易混对比：advice（c 结尾）是不可数名词（建议）；advise（s 结尾）是动词（劝告）。',
+  'advise': '易混对比：advise（s 结尾）是动词（建议、劝告）；advice（c 结尾）是名词。',
+  'practice': '易混对比：英式拼写中 practice 是名词，practise 是动词（美式都写 practice）。',
+  'practise': '易混对比：英式拼写中 practise 是动词（练习），practice 是名词。',
+  'quiet': '易混对比：quiet（安静的）e 在 t 前面；quite（相当）e 在 t 后面。别把字母顺序写反。',
+  'quite': '易混对比：quite（相当、非常）e 在末尾；quiet（安静的）e 在 t 前面。',
+  'desert': '易混对比：desert（沙漠，一个 s）只有一个甜点少；dessert（甜点，两个 s）因为大家总想多吃一份甜点。',
+  'dessert': '易混对比：dessert（甜点）有两个 s，记成“甜点特别甜（super sweet）”。desert（沙漠）只有一个 s。',
+  'lose': '易混对比：lose（失去、输掉）只有一个 o；loose（松的）有两个 o，字母“松”得像多了一个圈。',
+  'loose': '易混对比：loose（松的）有两个 o，记成两只松松的圈；lose（丢失）只有一个 o。',
+  'principal': '易混对比：principal（主要的；校长）结尾是 pal（伙伴），校长是学生的伙伴；principle 是“原则”。',
+  'principle': '易混对比：principle（原则）结尾是 le，和 rule（规则）一样都以 le 结尾。',
+  'weather': '易混对比：weather（天气）中间有 eat；whether（是否）表示选择。',
+  'whether': '易混对比：whether（是否）常与 or 连用；weather（天气）指晴雨冷暖。',
+  'diary': '易混对比：diary（日记）写的是 day；dairy（乳制品）读音相近，别写反 i 和 a。',
+  'angle': '易混对比：angle（角度）是 g-l-e；angel（天使）是 g-e-l，别把 e 和 l 写反。',
+  'breath': '易混对比：breath 是名词（呼吸）；breathe 多了一个 e，是动词（呼吸）。',
+  'breathe': '易混对比：breathe 多了一个 e，是动词（呼吸）；breath 是名词。',
+  'stationery': '易混对比：stationery（文具）里有个 er（想到 paper 纸张）；stationary（静止的）里有个 ar。',
+  'borrow': '易混对比：borrow 是“借入”（borrow from）；lend 是“借出”（lend to）。',
+  'lend': '易混对比：lend 是“借出”（lend sth. to sb.）；borrow 是“借入”（borrow sth. from sb.）。',
+  'steal': '易混对比：steal（偷）后面接物品；rob（抢劫）后面接人或地点。',
+  'alone': '易混对比：alone（独自）只指客观上一个人；lonely（孤独）指内心感到寂寞。',
+  'lonely': '易混对比：lonely（孤独的）强调情感上的寂寞；alone（独自）强调身边没人。',
+  'hard': '易混对比：hard 既是形容词（硬的、难的）也是副词（努力地）；hardly 意思是“几乎不”。',
+  'near': '易混对比：near（在附近）表距离；nearly（几乎、差不多）表程度。',
+  'high': '易混对比：high（高的）指高度；highly（高度地）常修饰抽象形容词，如 highly recommended。',
+  'short': '易混对比：short（短的、矮的）；shortly（不久、很快）常用于不久之后。',
+  'flour': '谐音易混：flour（面粉）和 flower（花）读音完全相同，面粉里没有花（no flower）。',
+  'flower': '谐音易混：flower（花）和 flour（面粉）同音，记住花朵里带 w（water 浇水）。',
+  'pair': '谐音易混：pair（一对、一双）和 pear（梨）同音，记成一对鞋子 a pair of shoes。',
+  'pear': '谐音易混：pear（梨）和 pair（一对）同音，里面有 ear（耳朵）。',
+  'peace': '谐音易混：peace（和平）和 piece（一块）同音，记住 piece 里有 pie（一块派）。',
+  'piece': '谐音易混：piece（一片、一块）里藏着 pie（派），“一块派”。',
+  'plain': '谐音易混：plain（朴素的；平原）和 plane（飞机）同音。',
+  'plane': '谐音易混：plane（飞机）和 plain（平原）同音，飞机飞过平原。',
+  'sail': '谐音易混：sail（航行）和 sale（打折、销售）同音。',
+  'sale': '谐音易混：sale（出售、特卖）和 sail（航行）同音。',
+  'scene': '谐音易混：scene（场景、景色）和 seen（看见的过去分词）同音。',
+  'stair': '谐音易混：stair（楼梯）和 stare（盯着看）同音。',
+  'stare': '谐音易混：stare（凝视）和 stair（楼梯）同音，stare at 盯着看。',
+  'tail': '谐音易混：tail（尾巴）和 tale（故事）同音。',
+  'tale': '谐音易混：tale（故事）和 tail（尾巴）同音。',
+  'wait': '谐音易混：wait（等待）和 weight（重量）同音。',
+  'weight': '谐音易混：weight（重量）和 wait（等待）同音，注意有 gh 不发音。',
+  'weak': '谐音易混：weak（虚弱的）和 week（星期）同音。',
+  'week': '谐音易混：week（星期）有两个 e，像一周连着两天周末；weak（虚弱）有 ea。',
+  'wear': '谐音易混：wear（穿戴）和 where（哪里）同音。',
+  'whole': '谐音易混：whole（整个的）和 hole（洞）同音，前面多了一个不发音的 w。',
+  'know': '谐音易混：know（知道）开头 k 不发音，和 no（不）同音。',
+  'meat': '谐音易混：meat（肉）和 meet（遇见）同音，记成 eat（吃）肉。',
+  'meet': '谐音易混：meet（遇见）有两个 e，像两个人面对面见面；meat（肉）里是 eat。',
+  'right': '谐音易混：right（正确的；右边）和 write（写）同音，注意 gh 不发音。',
+  'write': '谐音易混：write（写）开头 w 不发音，和 right（右边、正确）同音。',
+  'road': '谐音易混：road（道路）和 rode（骑的过去式）同音。',
+  'soar': '谐音易混：soar（高飞、猛涨）和 sore（酸痛的）同音，高飞像鸟在天空翱翔。',
+  'steal': '谐音易混：steal（偷）和 steel（钢）同音。',
+  'steel': '谐音易混：steel（钢）有两个 e，硬邦邦的钢铁；steal（偷）里有 ea。',
+  'sweet': '谐音易混：sweet（甜的；糖果）有两个 e，像两颗甜甜的糖。',
+  'through': '谐音易混：through（穿过）和 threw（扔的过去式）同音，记成 th-rough。',
+  'waste': '谐音易混：waste（浪费）和 waist（腰）同音。',
+  'way': '谐音易混：way（路、方式）和 weigh（称重）同音。',
+  'wood': '谐音易混：wood（木头）和 would（将会）同音。',
+  'board': '谐音易混：board（木板；上车船）和 bored（感到无聊的）同音。',
+  'bored': '记忆窍门：-ed 结尾表示“感到……的”（人感到无聊）；boring 表示“令人无聊的”。',
+  'boring': '记忆窍门：-ing 结尾表示“令人……的”（事物令人无聊）；bored 表示“人感到无聊”。',
+  'excited': '记忆窍门：-ed 修饰人的感受（我感到兴奋）；exciting 修饰事物（令人兴奋的比赛）。',
+  'exciting': '记忆窍门：-ing 修饰事物（令人兴奋的）；excited 修饰人的感受。',
+  'interested': '记忆窍门：be interested in 表示“人对……感兴趣”；interesting 表示“事物有趣”。',
+  'interesting': '记忆窍门：-ing 修饰事物（有趣的书）；interested 修饰人的感受。',
+  'surprised': '记忆窍门：be surprised at 表示“人感到惊讶”；surprising 表示“令人惊讶的事”。',
+  'surprising': '记忆窍门：-ing 修饰事物（令人惊讶的）；surprised 修饰人的感受。',
+  'amazed': '记忆窍门：amazed 修饰人的感受（感到惊奇）；amazing 修饰事物（惊人的）。',
+  'amazing': '记忆窍门：amazing 修饰事物（令人惊叹的）；amazed 修饰人。',
+  'frightened': '记忆窍门：frightened 修饰人的感受（感到害怕）；frightening 修饰事物（吓人的）。',
+  'frightening': '记忆窍门：frightening 修饰事物；frightened 修饰人。',
+  'tired': '记忆窍门：tired 表示“人感到累”；tiring 表示“事情让人累”。',
+  'tiring': '记忆窍门：tiring 表示“令人疲倦的”；tired 表示“感到累的”。',
+  'break': '不规则动词：break → broke → broken（打破）。和 brake（刹车）同音。',
+  'buy': '不规则动词：buy → bought → bought（买）。注意和 bring → brought 区分（buy 没 r，bring 有 r）。',
+  'bring': '不规则动词：bring → brought → brought（带来）。记住 bring 里有 r，brought 里也有 r。',
+  'catch': '不规则动词：catch → caught → caught（抓住）。记忆口诀：a-u-g-h-t（caught, taught）。',
+  'teach': '不规则动词：teach → taught → taught（教）。和 catch → caught 一样都是 -aught。',
+  'choose': '不规则动词：choose → chose → chosen（选择）。过去式少一个 o。',
+  'drink': '不规则动词：drink → drank → drunk（喝）。i → a → u 规律变化。',
+  'begin': '不规则动词：begin → began → begun（开始）。i → a → u 规律变化。',
+  'swim': '不规则动词：swim → swam → swum（游泳）。i → a → u 规律变化。',
+  'sing': '不规则动词：sing → sang → sung（唱歌）。i → a → u 规律变化。',
+  'ring': '不规则动词：ring → rang → rung（响铃）。i → a → u 规律变化。',
+  'go': '不规则动词：go → went → gone（去）。',
+  'see': '不规则动词：see → saw → seen（看见）。',
+  'eat': '不规则动词：eat → ate → eaten（吃）。',
+  'write': '不规则动词：write → wrote → written（写）。过去分词双写 t。',
+  'take': '不规则动词：take → took → taken（拿、带）。',
+  'give': '不规则动词：give → gave → given（给）。',
+  'make': '不规则动词：make → made → made（做、制造）。',
+  'find': '不规则动词：find → found → found（找到）。',
+  'think': '不规则动词：think → thought → thought（思考）。',
+  'leave': '不规则动词：leave → left → left（离开）。',
+  'feel': '不规则动词：feel → felt → felt（感觉）。',
+  'keep': '不规则动词：keep → kept → kept（保持）。',
+  'sleep': '不规则动词：sleep → slept → slept（睡觉）。',
+  'sweep': '不规则动词：sweep → swept → swept（打扫）。',
+  'spend': '不规则动词：spend → spent → spent（花费）。',
+  'send': '不规则动词：send → sent → sent（发送）。',
+  'lend': '不规则动词：lend → lent → lent（借出）。',
+  'build': '不规则动词：build → built → built（建造）。',
+  'hear': '不规则动词：hear → heard → heard（听见）。hear 里藏着 ear（耳朵）。',
+  'know': '不规则动词：know → knew → known（知道）。开头 k 不发音。',
+  'grow': '不规则动词：grow → grew → grown（成长）。',
+  'throw': '不规则动词：throw → threw → thrown（扔）。',
+  'fly': '不规则动词：fly → flew → flown（飞）。',
+  'draw': '不规则动词：draw → drew → drawn（画）。',
+  'speak': '不规则动词：speak → spoke → spoken（说）。',
+  'steal': '不规则动词：steal → stole → stolen（偷）。',
+  'forget': '不规则动词：forget → forgot → forgotten（忘记）。',
+  'hide': '不规则动词：hide → hid → hidden（隐藏）。',
+  'ride': '不规则动词：ride → rode → ridden（骑）。',
+  'wear': '不规则动词：wear → wore → worn（穿）。',
+  'win': '不规则动词：win → won → won（赢）。',
+  'run': '不规则动词：run → ran → run（跑）。',
+  'come': '不规则动词：come → came → come（来）。',
+  'become': '不规则动词：become → became → become（变成）。',
+  'fall': '不规则动词：fall → fell → fallen（落下、摔倒）。',
+  'hold': '不规则动词：hold → held → held（握住、举办）。',
+  'stand': '不规则动词：stand → stood → stood（站）。',
+  'understand': '组合记忆：under（在…下面）+ stand（站）→ 站在下面支撑着 = 理解。',
+  'tell': '不规则动词：tell → told → told（告诉）。',
+  'sell': '不规则动词：sell → sold → sold（卖）。',
+  'pay': '不规则动词：pay → paid → paid（付款）。',
+  'say': '不规则动词：say → said → said（说）。注意 said 读 /sed/。',
+  'sit': '不规则动词：sit → sat → sat（坐）。',
+  'put': '不规则动词：put → put → put（放），三态同形。',
+  'cut': '不规则动词：cut → cut → cut（切），三态同形。',
+  'hit': '不规则动词：hit → hit → hit（打），三态同形。',
+  'hurt': '不规则动词：hurt → hurt → hurt（伤害），三态同形。',
+  'shut': '不规则动词：shut → shut → shut（关），三态同形。',
+  'cost': '不规则动词：cost → cost → cost（花费），三态同形。',
+  'read': '不规则动词：read → read → read，拼写不变，过去式/过去分词读作 /red/（像 red 红色）。',
+  'wednesday': '拼写记忆：拆成 Wed-nes-day，注意中间的 d 不发音。',
+  'february': '拼写记忆：拆成 Feb-ru-ary，记住中间有两个 r。',
+  'thursday': '拼写记忆：拆成 Thurs-day，容易和 Tuesday（星期二）混：Th 开头是星期四。',
+  'tuesday': '拼写记忆：拆成 Tues-day，Tu 开头是星期二；Th 开头是 Thursday（星期四）。',
+  'necessary': '拼写口诀：一件衬衫两个袖子（1 个 c，2 个 s）→ ne-c-e-ss-ary。',
+  'tomorrow': '拼写口诀：1 个 m，2 个 r → to-m-o-rr-ow（明天多睡一会儿 r）。',
+  'because': '拼写口诀：Big Elephants Can Always Understand Small Elephants（首字母连起来就是 because）。',
+  'friend': '拼写口诀：朋友（friend）的末尾是 end（结尾），好朋友陪你到最后。',
+  'island': '拼写记忆：is（是）+ land（陆地），注意中间的 s 不发音。',
+  'knife': '拼写记忆：开头 k 不发音，复数是 knives（变 fe 为 ves）。',
+  'listen': '拼写记忆：中间的 t 不发音，常用搭配 listen to。',
+  'climb': '拼写记忆：末尾的 b 不发音。',
+  'comb': '拼写记忆：末尾的 b 不发音。',
+  'cough': '拼写记忆：gh 发 /f/ 的音，和 laugh 类似。',
+  'laugh': '拼写记忆：au 发 /ɑː/ 或 /æ/，gh 发 /f/。',
+  'enough': '拼写记忆：gh 发 /f/，常用“adj./adv. + enough”或“enough + 名词”。',
+  'receipt': '拼写记忆：收据里的 p 不发音，注意 i 在 e 后（receive 同理）。',
+  'receive': '拼写口诀：i before e except after c → c 后面是 ei，所以写 rec-ei-ve。',
+  'believe': '拼写口诀：believe 里藏着 lie（谎言），记住“别轻信谎言”。',
+  'separate': '拼写记忆：中间是 a 不是 e（sep-a-rate，里面有个 rat 老鼠）。',
+  'embarrassed': '拼写口诀：2 个 r，2 个 s（害羞得脸红 r-r，慌张 s-s）。',
+  'accommodation': '拼写口诀：2 个 c，2 个 m（有床 c-c 有被 m-m 的住宿）。',
+  'beautiful': '拼写口诀：拆成 bea-u-ti-ful，末尾是单 l（-ful 后缀）。',
+  'delicious': '拼写记忆：de-li-cious，结尾 -cious 读 /ʃəs/。',
+  'environment': '拼写记忆：envi-ron-ment，注意中间有个 n 不容易读出来。',
+  'government': '拼写记忆：govern（管理）+ -ment（名词后缀），注意中间的 n。',
+  'language': '拼写记忆：lan-gu-age，u 和 a 别漏掉。',
+  'library': '拼写记忆：li-bra-ry，注意有两个 r。',
+  'schedule': '拼写记忆：sche-dule（美音 /ˈskedʒuːl/，英音 /ˈʃedjuːl/）。',
+  'restaurant': '拼写记忆：rest（休息）+ aur + ant（餐厅就像休息补充能量的地方）。',
+  'chocolate': '拼写记忆：cho-co-late，中间的 o 很容易漏拼。',
+  'different': '拼写记忆：dif-fer-ent，有两个 f。',
+  'difficult': '拼写记忆：dif-fi-cult，有两个 f，中间是 cu。',
+  'special': '拼写记忆：spe-cial，结尾 -cial 读 /ʃəl/。',
+  'science': '拼写记忆：sci-ence，c 不单独发音。',
+  'scissors': '拼写记忆：剪刀有两片，所以总是复数 scissors，注意 sc 开头。',
+  'umbrella': '拼写记忆：um-brel-la，两个 l。',
+  'vegetable': '拼写记忆：ve-ge-table，里面藏着 table（桌子），餐桌上的蔬菜。',
+  'yesterday': '拼写记忆：yes-ter-day，记成 yes + ter + day。',
+  'jubilant': '谐音/联想记忆：jubilant 像“jubilee（庆典）”，庆典上大家喜洋洋地欢呼。',
+  'exhausted': '词根拆解：ex-（完全）+ haust（抽出）+ -ed → 精力被完全抽干 = 精疲力尽的。',
+  'disappointed': '词根拆解：dis-（不）+ appoint（约定）+ -ed → 没达到约定或期望 = 失望的。',
+  'sprinter': '词根联想：sprint（冲刺短跑）+ -er（人）→ 短跑运动员。',
+  'pandemic': '词根记忆：pan-（全部、广泛）+ dem（人民）+ -ic → 波及全体人民的 = 大流行病。',
+  'fragile': '联想记忆：frag（碎、破，像 fragment 碎片）+ -ile → 易碎的、脆弱的。',
+  'buoyant': '联想记忆：buoy 是水面上的“浮标”，浮标轻快漂浮 → 情绪高涨的、轻快的。',
+  'generous': '联想记忆：gener（产生）+ -ous → 乐于付出产生分享 = 慷慨的。',
+  'meticulously': '联想记忆：一丝不苟地。把每一个小细节都仔细检查。',
+  'unanimous': '词根记忆：uni-（一）+ anim（心、魂）+ -ous → 一条心 = 一致同意的。',
+  'ominous': '词根联想：omen（预兆）→ ominous（不祥的、有坏预兆的）。',
+  'reluctantly': '词根联想：re-（反向）+ luct（挣扎）+ -ant + -ly → 心里挣扎往后退 = 不情愿地。',
+  'fortnight': '组合记忆：源自 fourteen nights（十四个夜晚）= 两星期。',
+  'valedictorian': '词源记忆：拉丁语 vale（再见）+ dic（说）→ 毕业典礼上致告别辞的优秀毕业生代表。',
+  'simultaneously': '联想记忆：simil（相同）→ 同一时间 = 同时地。',
+  'perseverance': '词根记忆：per-（一直）+ sever（坚持、严格）+ -ance → 一直坚持不懈 = 毅力。',
+  'thesaurus': '词源联想：古希腊语“宝库”，装着同义词和反义词的宝库 = 同义词词典。',
+  'illegible': '词根拆解：il-（不）+ leg（读）+ -ible（能…的）→ 不能读清的 = 字迹模糊难辨的。',
+  'invincible': '词根拆解：in-（不）+ vinc（征服、胜）+ -ible → 不能被战胜的 = 不可战胜的。',
+  'indispensable': '词根拆解：in-（不）+ dispens（省去）+ -able → 不能省去的 = 不可或缺的。',
+  'infallible': '词根拆解：in-（不）+ fall（犯错）+ -ible → 不会犯错的 = 永无过失的。',
+  'auspicious': '联想记忆：吉利的、吉祥的，常与 auspicious day/start 搭配。',
+  'consequently': '词根联想：con-（共同）+ sequ（跟随）+ -ent + -ly → 紧跟着结果发生的 = 因此。',
+  'consecutively': '词根联想：con-（共同）+ secut（跟随）→ 一个接一个不中断 = 连续地。',
+  'biodiversity': '组合记忆：bio-（生物）+ diversity（多样性）→ 生物多样性。',
+  'camouflage': '联想记忆：动物或军人用保护色“伪装”起来隐藏自己。',
+  'nocturnal': '词根联想：noct（夜晚）→ 夜间活动的。',
+  'transparent': '词根拆解：trans-（穿过）+ par（看见）+ -ent → 能透过看见的 = 透明的。'
+};
+
+const _BAD_PART = new Set(['a','i','in','on','at','to','be','do','go','is','it','me','my','no','of','or','so','up','us','we','an','as','by','he','hi','if','am','all','any','are','but','can','for','get','had','has','her','him','his','how','its','let','may','new','not','now','old','one','our','out','own','put','say','see','she','the','too','two','use','was','way','who','why','you','per','pro','pre','sub','dis','mis','non','uni','ant','age','ate','ear','end','ere','err','ion','ire','ist','ive','ize','ise','man','men','oar','ore','owe','owl','pan','par','pat','pea','pen','pet','pie','pin','pit','pot','ran','rat','red','rod','rot','row','rub','run','sat','saw','set','sew','shy','sin','sip','sir','sit','six','ski','sky','sly','sob','sod','son','sow','soy','spa','spy','sum','sun','tab','tag','tan','tap','tar','tax','tea','ten','thy','tie','tin','tip','toe','ton','top','tow','toy','try','tub','tug','urn','van','vat','vet','via','vie','vow','wad','wag','war','wax','web','wed','wee','wet','wig','win','wit','woe','wok','won','woo','wow','yak','yam','yap','yaw','yea','yen','yes','yet','yew','yin','yip','zap','zen','zip','zit','zoo']);
+const _BAD_COMP = new Set(['bargain','alternative','beginner','carpet','season','reason','lesson','person','margin','button','cotton','island','bullet','market','target','pocket','ticket','rocket','planet','parent','moment','talent','silent','manage','damage','orange','garden','border','order','never','ever','over','under','other','rather','father','mother','brother','sister','winter','summer','water','paper','tiger','river','never','seven','eleven','hundred','thousand','million','morning','evening','nothing','something','anything','everything','already','always','almost','against','among','along','about','above','across','after','again','alone','around','arrive','attend','august','banana','better','bottle','bridge','butter','camera','candle','castle','center','centre','chance','change','cheese','choice','circle','clever','coffee','corner','couple','course','cousin','create','credit','decide','degree','design','dinner','doctor','dollar','double','during','either','engine','enough','escape','except','excuse','expect','expert','family','famous','father','figure','finish','flower','follow','forest','forget','former','friend','future','gather','gentle','glance','ground','handle','happen','health','heaven','honest','horror','hungry','hurdle','ignore','impact','income','indeed','injure','insect','inside','intend','invite','jacket','junior','kitchen','knight','ladder','leader','letter','likely','listen','little','lonely','lovely','manner','matter','member','memory','mental','middle','minute','mirror','modern','monkey','museum','nature','nearly','needle','normal','notice','number','object','office','option','orange','palace','parcel','pardon','pencil','pepper','period','permit','phrase','picnic','pillow','planet','please','plenty','police','polite','potato','prefer','pretty','prince','prison','profit','proper','public','purple','puzzle','rabbit','rather','really','recent','record','reduce','refuse','regard','region','reject','relief','remain','remind','remote','remove','repair','repeat','report','rescue','result','return','review','reward','rhythm','rubbish','saddle','safety','salary','sample','scarce','school','screen','search','second','secret','secure','select','senior','series','shadow','should','shower','signal','silver','simple','single','smooth','soccer','social','speech','spider','spirit','square','stable','stairs','steady','stream','street','stress','strict','strike','string','stroke','strong','studio','stupid','submit','sudden','suffer','supper','supply','surely','switch','symbol','system','temple','tender','tennis','theory','thirty','though','thread','threat','throat','ticket','tomato','tongue','toward','travel','treaty','tunnel','turkey','twelve','twenty','unique','united','unless','unlike','urgent','valley','various','vessel','victim','violin','vision','volume','window','winner','wonder','worker','yellow']);
+const _PREFIXES = [
+  ['un', '不、相反'], ['re', '再、重新'], ['dis', '否定、相反'], ['mis', '错误'],
+  ['im', '不（多在 b/m/p 前）'], ['in', '不、向内'], ['ir', '不（在 r 前）'], ['il', '不（在 l 前）'],
+  ['over', '过度、超过'], ['under', '在…下、不足'], ['out', '超过、向外'], ['pre', '提前、之前'],
+  ['sub', '在下面、次级'], ['inter', '相互、之间'], ['super', '超级'], ['multi', '多'],
+  ['non', '非、无'], ['anti', '反、抗'], ['co', '共同'], ['fore', '预先、在前']
+];
+const _SUFFIXES = [
+  ['ingly', '副词，表“令人…地”'], ['edly', '副词，表“…地”'], ['fully', '副词，表“充满…地”'], ['lessly', '副词，表“毫无…地”'],
+  ['ation', '名词，表行为/结果'], ['ition', '名词，表行为/结果'], ['ment', '名词，表动作/结果'],
+  ['ness', '名词，表状态/性质'], ['ship', '名词，表关系/身份'], ['hood', '名词，表时期/状态'],
+  ['less', '形容词，表“没有…的”'], ['able', '形容词，表“能…的”'], ['ible', '形容词，表“能…的”'],
+  ['ful', '形容词，表“充满…的”'], ['ous', '形容词，表“具有…的”'], ['ive', '形容词，表“有…倾向的”'],
+  ['ize', '动词，表“使…化”'], ['ise', '动词，表“使…化”'], ['ist', '名词，表“…专家/人”'],
+  ['ity', '名词，表性质/状态'], ['ly', '副词，表“…地”'], ['er', '名词，表做…的人/物'],
+  ['or', '名词，表做…的人/物'], ['ing', '动词/形容词/名词后缀'], ['ed', '过去式或“感到…的”'],
+  ['es', '复数或三单形式'], ['s', '复数或三单形式'], ['al', '形容词或名词后缀'], ['y', '多…的']
+];
+const _BAD_PRE = new Set(['retreat','reason','season','region','record','result','report','regard','reject','relief','reduce','refuse','remain','insert','indeed','inside','income','inform','injure','invite','invent','invest','intend','inspire','install','involve','impress','improve','display','discuss','disease','dismiss','distant','distress','disaster','distance','inquire','inquest','unit','unite','uncle','under','until']);
+
+function shortZh(z) {
+  return String(z || '').replace(/^[a-z]+\.\s*/i, '').split(/[；;，,/]/)[0].trim();
+}
+function stemInBank(stem) {
+  if (!stem || stem.length < 3) return null;
+  if (W.has(stem)) return W.get(stem);
+  if (W.has(stem + 'e')) return W.get(stem + 'e');
+  if (stem.endsWith('i') && W.has(stem.slice(0, -1) + 'y')) return W.get(stem.slice(0, -1) + 'y');
+  if (stem.length >= 4 && stem[stem.length - 1] === stem[stem.length - 2] && W.has(stem.slice(0, -1))) return W.get(stem.slice(0, -1));
+  return null;
+}
+function syllableHint(w) {
+  const clean = w.toLowerCase().replace(/[^a-z]/g, '');
+  if (clean.length <= 4) return clean;
+  const parts = clean.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy]+(?=$|[^aeiouy][aeiouy])|[^aeiouy](?![aeiouy]))?/g);
+  if (!parts || parts.length <= 1 || parts.join('') !== clean) return clean;
+  return parts.join(' · ');
+}
+function findNearMatch(k) {
+  if (!/^[a-z]{4,10}$/.test(k)) return null;
+  for (const [ok, ox] of W) {
+    if (ok === k || !/^[a-z]{4,10}$/.test(ok)) continue;
+    if (Math.abs(ok.length - k.length) > 1) continue;
+    // Levenshtein distance == 1 check
+    if (ok.length === k.length) {
+      let diff = 0;
+      for (let i = 0; i < k.length; i++) if (k[i] !== ok[i] && ++diff > 1) break;
+      if (diff === 1 && shortZh(ox.zh) !== shortZh(W.get(k)?.zh || '')) return ox;
+    }
+  }
+  return null;
+}
+function autoTip(x, info) {
+  const k = x.k;
+  if (x && x.tip) return x.tip;
+  if (info && info.tip) return info.tip;
+  if (TIPS[k]) return TIPS[k];
+  const m = shortZh(x.zh);
+
+  // 1. Multi-word phrase / idiom
+  if (/\s/.test(x.w.trim())) {
+    const tokens = x.w.toLowerCase().replace(/[^a-z\s'-]/g, '').split(/\s+/).filter(t => t.length >= 3 && !_BAD_PART.has(t));
+    const known = [];
+    for (const t of tokens) {
+      if (known.length >= 3) break;
+      if (W.has(t) && !known.some(p => p[0] === t)) known.push([t, shortZh(W.get(t).zh)]);
+    }
+    if (/^as .+ as /i.test(x.w.trim())) {
+      return `比喻习语（as…as…结构）：“像……一样……”。关键词：${known.map(([w, z]) => `${w}（${z}）`).join('，')} → 整体记作「${m}」。`;
+    }
+    if (known.length) {
+      return `词组拆解：${known.map(([w, z]) => `${w}（${z}）`).join(' + ')} → 结合语境整体记作「${m}」。`;
+    }
+    return `固定短语：大声连读“${x.w}”三遍，把整个词组当成一个整体记住「${m}」。`;
+  }
+
+  // 2. Prefix / suffix breakdown verified against words in bank
+  if (/^[a-z]{5,}$/.test(k)) {
+    if (!_BAD_PRE.has(k)) for (const [pre, pm] of _PREFIXES) {
+      if (k.startsWith(pre) && k.length - pre.length >= 3) {
+        const base = stemInBank(k.slice(pre.length));
+        if (base && base.k !== k) {
+          return `前缀记忆：${pre}-（${pm}）+ ${base.w}（${shortZh(base.zh)}）→ 「${m}」。`;
+        }
+      }
+    }
+    for (const [suf, sm] of _SUFFIXES) {
+      if (k.endsWith(suf) && k.length - suf.length >= 3) {
+        const base = stemInBank(k.slice(0, k.length - suf.length));
+        if (base && base.k !== k) {
+          return `后缀记忆：${base.w}（${shortZh(base.zh)}）+ -${suf}（${sm}）→ 「${m}」。`;
+        }
+      }
+    }
+  }
+
+  // 3. Compound word split (both halves exist in word bank)
+  if (/^[a-z]{6,}$/.test(k) && !_BAD_COMP.has(k)) {
+    for (let i = 3; i <= k.length - 3; i++) {
+      const l = k.slice(0, i), r = k.slice(i);
+      if (W.has(l) && W.has(r) && !_BAD_PART.has(l) && !_BAD_PART.has(r)) {
+        return `组合词记忆：${l}（${shortZh(W.get(l).zh)}）+ ${r}（${shortZh(W.get(r).zh)}）→ 合起来就是「${m}」。`;
+      }
+    }
+  }
+
+  // 4. Hyphenated word split
+  if (k.includes('-')) {
+    const parts = k.split('-').filter(Boolean);
+    const desc = parts.map(p => W.has(p) ? `${p}（${shortZh(W.get(p).zh)}）` : p);
+    return `连字符词：${desc.join(' + ')} → 「${m}」。`;
+  }
+
+  // 5. Confusable neighbor (1-letter difference in word bank)
+  const near = findNearMatch(k);
+  if (near) {
+    return `易混对比：${x.w}（${m}）↔ ${near.w}（${shortZh(near.zh)}），读音拆成 ${syllableHint(x.w)}，注意区分拼写！`;
+  }
+
+  // 6. Concrete spelling-chunk & meaning anchor (never blank)
+  const syl = syllableHint(x.w);
+  const posTip = /^n\./i.test(x.zh) ? '名词' : /^v\./i.test(x.zh) ? '动词' : /^adj\./i.test(x.zh) ? '形容词' : /^adv\./i.test(x.zh) ? '副词' : '';
+  const synHint = info && info.syn && info.syn.length ? `，近义词可联想 ${info.syn.slice(0, 2).join(' / ')}` : '';
+  return `拼读记忆：按音节拆成 ${syl}（共 ${k.replace(/[^a-z]/g,'').length} 个字母）${posTip ? '，作' + posTip : ''}记住「${m}」${synHint}。`;
+}
+
 function renderDetailBody(x, info, tab) {
+  if (tab === 'tip') {
+    return `<p style="margin:0">${esc(autoTip(x, info))}</p>`;
+  }
   if (!info) {
     if (tab === 'ex') return `<div class="dex"><p>${highlightWord(`Try to remember the meaning of ${x.w} and use it in a sentence.`, x.w)}</p></div>`;
     return `<p class="note" style="margin:0">暂无该词的在线扩展信息。可以先点上方喇叭多听读音并记住中文意思。</p>`;
@@ -8775,9 +9122,6 @@ function renderDetailBody(x, info, tab) {
     return (info.phrases && info.phrases.length)
       ? info.phrases.map(([p, z]) => `<div class="dex"><div><p><b>${esc(p)}</b></p><p class="zh">${esc(z)}</p></div><button class="spk sm" data-say="${esc(p)}" aria-label="朗读 ${esc(p)}">${SPK}</button></div>`).join('')
       : `<p class="note" style="margin:0">暂无常用搭配数据。</p>`;
-  }
-  if (tab === 'tip') {
-    return info.tip ? `<p style="margin:0">${esc(info.tip)}</p>` : `<p class="note" style="margin:0">建议多读几遍例句，把单词放进语境里记忆更牢。</p>`;
   }
   // default: ex
   return (info.ex && info.ex.length)
@@ -9026,7 +9370,10 @@ function parseLine(s) {
   s = s.trim(); if (!s) return null;
   let m = s.match(/^([A-Za-z][A-Za-z\s'’\-\.]*?)\s*[,，\t:：|=]\s*(.+)$/);
   if (!m) m = s.match(/^([A-Za-z][A-Za-z'’\-\s]*?)\s+((?:[a-z]+\.\s*)?[^\x00-\x7F].*)$/);
-  return m ? [m[1].trim(), m[2].trim()] : null;
+  if (!m) return null;
+  const w = m[1].trim(), rest = m[2].trim();
+  const tp = rest.match(/^(.+?)\s*[\t|]\s*(.+)$/);
+  return tp ? [w, tp[1].trim(), tp[2].trim()] : [w, rest, ''];
 }
 
 /* ---------- events ---------- */
@@ -9063,10 +9410,10 @@ $('bscope').addEventListener('change', renderBank);
 $('q').addEventListener('input', renderBank);
 $('addf').addEventListener('submit', e => {
   e.preventDefault();
-  const w = $('nw').value, z = $('nz').value;
+  const w = $('nw').value, z = $('nz').value, tip = $('nt').value;
   if (!w.trim() || !z.trim()) { $('addmsg').textContent = '请填写英文和中文。'; return; }
   if (W.has(key(w)) && !S.mine.some(x => key(x.w) === key(w))) { $('addmsg').textContent = `“${w.trim()}”已经在词库里了。`; return; }
-  if (addMine(w, z)) { $('addmsg').textContent = `已添加：${w.trim()}`; $('nw').value = ''; $('nz').value = ''; $('nw').focus(); buildWords(); renderAll(); }
+  if (addMine(w, z, tip)) { $('addmsg').textContent = `已添加：${w.trim()}`; $('nw').value = ''; $('nz').value = ''; $('nt').value = ''; $('nw').focus(); buildWords(); renderAll(); }
   else $('addmsg').textContent = `“${w.trim()}”已经添加过了。`;
 });
 $('bulkbtn').addEventListener('click', () => {
@@ -9074,7 +9421,7 @@ $('bulkbtn').addEventListener('click', () => {
   $('bulk').value.split(/\r?\n/).forEach(l => {
     if (!l.trim()) return;
     const p = parseLine(l); if (!p) { bad.push(l.trim()); return; }
-    if (W.has(key(p[0])) || !addMine(p[0], p[1])) dup++; else { ok++; buildWords(); }
+    if (W.has(key(p[0])) || !addMine(p[0], p[1], p[2])) dup++; else { ok++; buildWords(); }
   });
   buildWords(); renderAll();
   $('bulk').value = bad.join('\n');
@@ -9090,7 +9437,7 @@ $('bkload').addEventListener('click', () => {
   try {
     const d = JSON.parse($('bk').value);
     if (!d || typeof d.prog !== 'object' || !Array.isArray(d.mine)) throw 0;
-    d.mine.forEach(x => { if (x && x.w && x.zh) addMine(String(x.w), String(x.zh)); });
+    d.mine.forEach(x => { if (x && x.w && x.zh) addMine(String(x.w), String(x.zh), x.tip || ''); });
     buildWords();
     Object.entries(d.prog).forEach(([k, r]) => { if (r && ['l', 'k', 'm'].includes(r.s) && (!S.prog[k] || (S.prog[k].t || 0) < (r.t || 0))) { S.prog[k] = {s: r.s, st: +r.st || 0, due: +r.due || 0, wr: +r.wr || 0, t: +r.t || 0}; dbSet('p_' + enc(k), Object.assign({type: 'p', k}, S.prog[k])); } });
     saveL(); renderAll(); $('bkmsg').textContent = '已恢复学习记录。';
