@@ -8138,7 +8138,7 @@ youth|青年
 zero|零
 zone|地带，地区
 `;
-const BOOKS = [{id: 'P3', name: 'P3 词汇'}, {id: 'P4', name: 'P4 词汇'}, {id: 'P5', name: 'P5 词汇'}, {id: 'P6', name: 'P6 词汇'}, {id: 'KET', name: 'KET 词汇'}, {id: 'PET', name: 'PET 词汇'}];
+const BOOKS = [{id: 'P3', name: 'P3 词汇'}, {id: 'P4', name: 'P4 词汇'}, {id: 'P5', name: 'P5 词汇'}, {id: 'P6', name: 'P6 词汇'}, {id: 'KET', name: 'KET 词汇'}, {id: 'PET', name: 'PET 词汇'}, {id: 'S1', name: 'S1 词汇'}];
 const BANK = [];
 for (let i = 0; i < ALL.length; i += 50) BANK.push({book: 'P5', name: `第 ${i + 1}–${Math.min(i + 50, ALL.length)} 个`, words: ALL.slice(i, i + 50)});
 (() => {
@@ -8742,11 +8742,53 @@ async function submitAuth(e) {
   finally { $('ago').disabled = false; }
 }
 
-/* ---------- speech ---------- */
+/* ---------- speech (best natural English voice selection) ---------- */
 let TTS = null;
-function speak(w) {
-  const fb = () => { try { const s = window.speechSynthesis; if (!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .9; s.speak(u); } catch (e) {} };
-  if (TTS) TTS.speak(w, {language: 'en', rate: .9}).catch(fb); else fb();
+const BAD_VOICE = /compact|fred|zarvox|trinoids|bells|bubbles|boing|albert|news|whisper|organ|cellos|deranged|hysterical|bahh|jester|superstar|wobble|eloquence|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+const GOOD_VOICE = /natural|neural|enhanced|premium|samantha|ava|allison|daniel|serena|karen|moira|tessa|oliver|google us english|google uk english|aria|jenny|libby|sonia|ryan|guy/i;
+let _voices = [];
+function _loadVoices() {
+  try { if (window.speechSynthesis) _voices = speechSynthesis.getVoices() || []; } catch (e) {}
+}
+if (window.speechSynthesis) {
+  _loadVoices();
+  if ('onvoiceschanged' in speechSynthesis) speechSynthesis.onvoiceschanged = _loadVoices;
+}
+function pickBestVoice(lang) {
+  if (!_voices.length) _loadVoices();
+  const target = (lang || 'en-US').toLowerCase();
+  const en = _voices.filter(v => /^en[-_]/i.test(v.lang) && !BAD_VOICE.test(v.name));
+  if (!en.length) return null;
+  let best = null, bestScore = -1;
+  for (const v of en) {
+    let sc = 0;
+    const vl = v.lang.toLowerCase().replace('_', '-');
+    if (vl === target) sc += 50;
+    else if (vl.startsWith('en-us') && target.startsWith('en-us')) sc += 40;
+    else if (vl.startsWith('en-gb') && target.startsWith('en-gb')) sc += 40;
+    else if (vl.startsWith('en-')) sc += 10;
+    if (/natural|neural|enhanced|premium/i.test(v.name)) sc += 80;
+    else if (/google|microsoft/i.test(v.name)) sc += 45;
+    if (GOOD_VOICE.test(v.name)) sc += 30;
+    if (v.localService) sc += 5;
+    if (sc > bestScore) { bestScore = sc; best = v; }
+  }
+  return best;
+}
+function speak(w, accent) {
+  const lang = accent || 'en-US';
+  const fb = () => {
+    try {
+      const s = window.speechSynthesis; if (!s) return;
+      s.cancel();
+      const u = new SpeechSynthesisUtterance(w);
+      const v = pickBestVoice(lang);
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = lang; }
+      u.rate = 0.92; u.pitch = 1.0;
+      s.speak(u);
+    } catch (e) {}
+  };
+  if (TTS) TTS.speak(w, {language: 'en', rate: 0.92}).catch(fb); else fb();
 }
 
 
@@ -9554,8 +9596,8 @@ function renderDetailCard(x, a, it) {
       <span class="dbadge">${a.i < 0 ? '不认识 · 已加入生词本' : '答错了 · 已加入生词本'}</span>
     </div>
     <div class="dpron">
-      <button class="pbtn" data-say="${esc(x.w)}" aria-label="美音朗读">${SPK} 美${us ? ' ' + esc(us) : ''}</button>
-      <button class="pbtn" data-say="${esc(x.w)}" aria-label="英音朗读">${SPK} 英${uk ? ' ' + esc(uk) : ''}</button>
+      <button class="pbtn" data-say="${esc(x.w)}" data-accent="en-US" aria-label="美音朗读">${SPK} 美${us ? ' ' + esc(us) : ''}</button>
+      <button class="pbtn" data-say="${esc(x.w)}" data-accent="en-GB" aria-label="英音朗读">${SPK} 英${uk ? ' ' + esc(uk) : ''}</button>
     </div>
     <div class="dmean-row">${(() => { const v = getEmoji(x); return v ? `<div class="dvis ${v[1]}" aria-hidden="true"><span>${v[0]}</span></div>` : ''; })()}<div class="dmean">${esc(x.zh)}</div></div>
     <div class="dbox">
@@ -9701,8 +9743,9 @@ function nextDueText() {
 }
 function welcome() {
   const d = dueNow().length, nw = newIn(S.set.scope).length, rv = learnedIn(S.set.scope).length;
-  const head = d ? `有 ${d} 个生词该复习了` : nw ? '开始学新词吧' : '本范围新词已学完，可以重复巩固';
-  const sub = d ? '按时复习，记得最牢。先复习，再学新词。' : nw ? `每组 ${S.set.n} 个单词。每个单词有三个中文意思，选出正确的一个；不认识就点“不认识”，它会进入生词本。` : nextDueText();
+  const s1Empty = S.set.book === 'S1' && !nw && !rv;
+  const head = s1Empty ? 'S1 词汇待上传' : d ? `有 ${d} 个生词该复习了` : nw ? '开始学新词吧' : '本范围新词已学完，可以重复巩固';
+  const sub = s1Empty ? '老师正在整理 S1 词汇表，敬请期待。你可以先选择其他词库继续学习。' : d ? '按时复习，记得最牢。先复习，再学新词。' : nw ? `每组 ${S.set.n} 个单词。每个单词有三个中文意思，选出正确的一个；不认识就点“不认识”，它会进入生词本。` : nextDueText();
   return `<div class="top"><span>准备好了</span><span></span></div><div class="bar"><i style="width:0"></i></div>
     <p class="big">${esc(head)}</p><p class="sub">${esc(sub)}</p>
     <div class="row">${d ? `<button class="btn" data-act="review">开始复习（${d}）</button>` : ''}${nw ? `<button class="btn${d ? ' alt' : ''}" data-act="learn">学新词</button>` : ''}${rv ? `<button class="btn${d || nw ? ' alt' : ''}" data-act="revisit">重温已学（${rv}）</button>` : ''}<button class="btn alt" data-act="bank">添加我的单词</button></div>`;
@@ -9737,7 +9780,7 @@ function renderControls() {
   if (book === 'MINE') S.set.scope = 'mine';
   else if (S.set.scope !== 'mine' && bookOf(S.set.scope) !== book) S.set.scope = 'book:' + book;
   const mineBtn = `<button type="button" class="bk${book === 'MINE' ? ' on' : ''}" data-book="MINE" aria-pressed="${book === 'MINE'}">我的单词<small>${S.mine.length} 词</small></button>`;
-  $('books').innerHTML = BOOKS.map(b => `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(b.name)}<small>${[...W.values()].filter(x => x.books.includes(b.id)).length} 词</small></button>`).join('') + mineBtn;
+  $('books').innerHTML = BOOKS.map(b => { const cnt = [...W.values()].filter(x => x.books.includes(b.id)).length; const sub = cnt === 0 && b.id === 'S1' ? '待上传' : `${cnt} 词`; return `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(b.name)}<small>${sub}</small></button>`; }).join('') + mineBtn;
   $('scope').innerHTML = scopeOpts(hasMine, book); $('scope').value = S.set.scope;
   const bs = $('bscope').value || 'all';
   $('bscope').innerHTML = scopeOpts(hasMine); $('bscope').value = [...$('bscope').options].some(o => o.value === bs) ? bs : 'all';
@@ -9795,7 +9838,7 @@ document.querySelector('nav').addEventListener('click', e => { const b = e.targe
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.dtab) { DTAB = t.dataset.dtab; if (Q && Q.cur && Q.cur.ans && !Q.cur.ans.ok) { const it = Q.queue[Q.i], x = W.get(it.k); $('card').innerHTML = renderDetailCard(x, Q.cur.ans, it); } return; }
-  if (t.dataset.say) { speak(t.dataset.say); return; }
+  if (t.dataset.say) { speak(t.dataset.say, t.dataset.accent); return; }
   if (t.dataset.opt) { answer(+t.dataset.opt); return; }
   if (t.dataset.known) { const r = S.prog[t.dataset.known] || {}; setProg(t.dataset.known, {s: 'm', st: r.st || 0, due: 0, wr: r.wr || 0}); renderStats(); renderBook(); return; }
   if (t.dataset.relearn) { const r = S.prog[t.dataset.relearn] || {}; setProg(t.dataset.relearn, {s: 'l', st: 0, due: Date.now(), wr: r.wr || 0}); renderStats(); renderBook(); return; }
