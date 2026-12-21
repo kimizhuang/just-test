@@ -8221,7 +8221,7 @@ function buildWords() {
   });
 }
 const inScope = (x, sc) => sc === 'all' || (sc.startsWith('book:') ? x.books.includes(sc.slice(5)) : x.lists.includes(sc));
-const bookOf = sc => sc.startsWith('book:') ? sc.slice(5) : sc.startsWith('L') ? (BANK[+sc.slice(1)] || {}).book : '';
+const bookOf = sc => sc === 'mine' ? 'MINE' : sc.startsWith('book:') ? sc.slice(5) : sc.startsWith('L') ? (BANK[+sc.slice(1)] || {}).book : '';
 const recs = () => Object.entries(S.prog).filter(([k]) => W.has(k));
 const dueNow = () => recs().filter(([, r]) => r.s === 'l' && r.due <= Date.now()).sort((a, b) => a[1].due - b[1].due).map(([k]) => k);
 const learning = () => recs().filter(([, r]) => r.s === 'l').sort((a, b) => a[1].due - b[1].due);
@@ -8457,7 +8457,7 @@ function studentRow(id, v, created) {
     last: Math.max(tsMs(v.lastSeen), tsMs(v.updated), lastWord),
     seen: vals.length, learning: vals.filter(r => r.s === 'l').length, known: vals.filter(r => r.s !== 'l').length,
     due: vals.filter(r => r.s === 'l' && r.due <= Date.now()).length, mine: (v.mine || []).length,
-    book: ((BOOKS.find(b => b.id === (v.set || {}).book) || {}).name) || '—'
+    book: (v.set || {}).book === 'MINE' ? '我的单词' : (((BOOKS.find(b => b.id === (v.set || {}).book) || {}).name) || '—')
   };
 }
 async function loadAdmin() {
@@ -9723,19 +9723,21 @@ function renderStats() {
 const groupOpts = b => BANK.map((L, i) => L.book === b ? `<option value="L${i}">${esc(L.name)}</option>` : '').join('');
 /* Study panel: groups of the chosen book only. Word bank tab: every book. */
 function scopeOpts(withMine, book) {
+  if (book === 'MINE') return `<option value="mine">全部 我的单词</option>`;
   const mine = withMine ? `<option value="mine">我的单词</option>` : '';
   if (book) return `<option value="book:${book}">全部 ${esc(BOOKS.find(b => b.id === book).name)}</option>` + groupOpts(book) + mine;
   return `<option value="all">全部单词</option>` + BOOKS.map(b => `<optgroup label="${esc(b.name)}"><option value="book:${b.id}">全部 ${esc(b.name)}</option>${groupOpts(b.id)}</optgroup>`).join('') + mine;
 }
 function curBook() {
-  if (!BOOKS.some(b => b.id === S.set.book)) S.set.book = bookOf(S.set.scope || '') || 'P5';
+  if (S.set.book !== 'MINE' && !BOOKS.some(b => b.id === S.set.book)) S.set.book = bookOf(S.set.scope || '') || 'P5';
   return S.set.book;
 }
 function renderControls() {
   const hasMine = S.mine.length > 0, book = curBook();
-  if (S.set.scope === 'mine' && !hasMine) S.set.scope = 'all';
-  if (S.set.scope !== 'mine' && bookOf(S.set.scope) !== book) S.set.scope = 'book:' + book;
-  $('books').innerHTML = BOOKS.map(b => `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(b.name)}<small>${[...W.values()].filter(x => x.books.includes(b.id)).length} 词</small></button>`).join('');
+  if (book === 'MINE') S.set.scope = 'mine';
+  else if (S.set.scope !== 'mine' && bookOf(S.set.scope) !== book) S.set.scope = 'book:' + book;
+  const mineBtn = `<button type="button" class="bk${book === 'MINE' ? ' on' : ''}" data-book="MINE" aria-pressed="${book === 'MINE'}">我的单词<small>${S.mine.length} 词</small></button>`;
+  $('books').innerHTML = BOOKS.map(b => `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(b.name)}<small>${[...W.values()].filter(x => x.books.includes(b.id)).length} 词</small></button>`).join('') + mineBtn;
   $('scope').innerHTML = scopeOpts(hasMine, book); $('scope').value = S.set.scope;
   const bs = $('bscope').value || 'all';
   $('bscope').innerHTML = scopeOpts(hasMine); $('bscope').value = [...$('bscope').options].some(o => o.value === bs) ? bs : 'all';
@@ -9812,7 +9814,7 @@ $('b-review').addEventListener('click', () => start('review'));
 $('b-practice').addEventListener('click', () => start('practice'));
 $('books').addEventListener('click', e => {
   const b = e.target.closest('[data-book]'); if (!b || b.dataset.book === S.set.book) return;
-  S.set.book = b.dataset.book; S.set.scope = 'book:' + S.set.book; saveL(); renderControls(); renderStats();
+  S.set.book = b.dataset.book; S.set.scope = S.set.book === 'MINE' ? 'mine' : 'book:' + S.set.book; saveL(); renderControls(); renderStats();
   if (!Q || Q.empty || Q.i >= Q.queue.length) { Q = null; show(); }
 });
 $('scope').addEventListener('change', e => { S.set.scope = e.target.value; saveL(); renderStats(); if (!Q || Q.empty || Q.i >= Q.queue.length) { Q = null; show(); } });
