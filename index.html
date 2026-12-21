@@ -8778,56 +8778,56 @@ function pickBestVoice(lang) {
 const ACACHE = new Map();
 let _curAudio = null;
 function playUrl(url, onFail) {
+  let fell = false;
+  const fail = () => { if (!fell) { fell = true; onFail(); } };
   try {
     if (_curAudio) { _curAudio.pause(); _curAudio = null; }
     const a = new Audio(url);
+    a.preload = 'auto';
+    a.onerror = fail;
     _curAudio = a;
-    a.play().catch(onFail);
-  } catch (e) { onFail(); }
+    const p = a.play();
+    if (p && p.catch) p.catch(fail);
+  } catch (e) { fail(); }
 }
 function _saveAudio(k, phonetics) {
   if (!Array.isArray(phonetics)) return;
   const list = phonetics.map(p => p && p.audio).filter(Boolean);
   const us = list.find(u => /-us\.mp3/i.test(u)) || list[0] || '';
   const uk = list.find(u => /-uk\.mp3/i.test(u)) || list[0] || '';
-  if (us || uk) ACACHE.set(k, {us, uk});
+  ACACHE.set(k, {us, uk});
+}
+function _speakTTS(w, lang) {
+  try {
+    const s = window.speechSynthesis; if (!s) return;
+    s.cancel();
+    s.resume && s.resume();
+    const u = new SpeechSynthesisUtterance(w);
+    const v = pickBestVoice(lang);
+    u.lang = lang;
+    if (v && v.localService) { u.voice = v; u.lang = v.lang; }
+    u.rate = 0.92; u.pitch = 1.0;
+    s.speak(u);
+  } catch (e) {}
 }
 function speak(w, accent) {
   const lang = accent || 'en-US';
   const isUk = /^en-gb/i.test(lang);
   const k = key(w);
-  const fb = () => {
-    try {
-      const s = window.speechSynthesis; if (!s) return;
-      s.cancel();
-      const u = new SpeechSynthesisUtterance(w);
-      const v = pickBestVoice(lang);
-      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = lang; }
-      u.rate = 0.92; u.pitch = 1.0;
-      s.speak(u);
-    } catch (e) {}
+  const clean = String(w || '').trim();
+  if (!clean) return;
+  const ttsFb = () => _speakTTS(clean, lang);
+  // Backup: cached dictionaryapi.dev MP3 if available, else browser speechSynthesis
+  const dictFb = () => {
+    const cached = ACACHE.get(k);
+    const url = cached ? (isUk ? (cached.uk || cached.us) : (cached.us || cached.uk)) : '';
+    if (url) playUrl(url, ttsFb);
+    else if (TTS) TTS.speak(clean, {language: 'en', rate: 0.92}).catch(ttsFb);
+    else ttsFb();
   };
-  // 1. Play cached real human pronunciation (.mp3) immediately
-  const cached = ACACHE.get(k);
-  const url = cached ? (isUk ? (cached.uk || cached.us) : (cached.us || cached.uk)) : '';
-  if (url) { playUrl(url, fb); return; }
-  // 2. For single words, fetch real human audio from dictionaryapi.dev first
-  if (!/\s/.test(k) && !ACACHE.has(k)) {
-    ACACHE.set(k, {us: '', uk: ''});
-    fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k))
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        const e = data && data[0];
-        if (!e) { fb(); return; }
-        _saveAudio(k, e.phonetics);
-        const got = ACACHE.get(k);
-        const u2 = got ? (isUk ? (got.uk || got.us) : (got.us || got.uk)) : '';
-        if (u2) playUrl(u2, fb); else fb();
-      })
-      .catch(fb);
-    return;
-  }
-  if (TTS) TTS.speak(w, {language: 'en', rate: 0.92}).catch(fb); else fb();
+  // Primary: direct Youdao real human MP3 (type=2 US 美音, type=1 UK 英音) — synchronous on tap for iOS Safari
+  const youdaoUrl = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(clean) + '&type=' + (isUk ? '1' : '2');
+  playUrl(youdaoUrl, dictFb);
 }
 
 
