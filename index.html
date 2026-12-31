@@ -179,6 +179,28 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 .dex .hl{background:var(--okbg);color:var(--ok);padding:0 4px;border-radius:5px;font-weight:700}
 .dfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
 .dnext{min-width:140px}
+
+/* AI learning advisor */
+.ai-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,28px);align-items:start}
+@media(max-width:880px){.ai-grid{grid-template-columns:minmax(0,1fr)}}
+.ai-stack{display:grid;gap:18px}
+.ai-lv{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.ai-lv .lv{font-size:clamp(48px,7vw,68px);line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--acc)}
+.ai-lv .meta b{display:block;font-size:20px}
+.ai-lv .meta span{font-size:14px;color:var(--mut)}
+.ai-meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0}
+.ai-meter i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .3s}
+.ai-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ai-kpi{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.ai-kpi b{display:block;font-size:22px;line-height:1.15}
+.ai-kpi span{font-size:13px;color:var(--mut)}
+.ai-rec{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft);margin-bottom:12px}
+.ai-rec h4{margin:0 0 4px;font-size:16px}
+.ai-rec p{margin:0;font-size:14px;color:var(--mut)}
+.ai-rec .val{font-size:20px;font-weight:700;color:var(--ink)}
+.ai-comment{white-space:pre-line;font-size:15px;line-height:1.8;margin:0}
+.ai-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ai-setting{display:grid;gap:12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -188,10 +210,10 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
     <div>
       <h1>背单词<span class="nw">新加坡名一教育</span></h1>
       <p class="contact">WeChat 282460345 or xie1987920106. 169A Thomson Road, Goldhill Shopping Center, S307621.</p>
-      <p class="tag">Vocabulary trainer · 选出正确的中文意思</p>
+      <p class="tag">Vocabulary trainer · 选择对应的中文释义</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="s-due">0</b><span>现在要复习</span></div>
+      <div class="stat"><b id="s-due">0</b><span>待复习</span></div>
       <div class="stat"><b id="s-learn">0</b><span>生词本</span></div>
       <div class="stat"><b id="s-known">0</b><span>已掌握</span></div>
       <div class="stat"><b id="s-new">0</b><span>未学新词</span></div>
@@ -201,13 +223,14 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
   <nav class="in" role="tablist">
     <button id="t-study" role="tab" aria-selected="true" data-tab="study">学习</button>
     <button id="t-book" role="tab" aria-selected="false" data-tab="book">生词本<span class="n" id="t-n" hidden>0</span></button>
+    <button id="t-ai" role="tab" aria-selected="false" data-tab="ai">AI 水平推荐</button>
     <button id="t-bank" role="tab" aria-selected="false" data-tab="bank">词库 · 添加单词</button>
     <button id="t-acct" role="tab" aria-selected="false" data-tab="acct" hidden>账号</button>
     <button id="t-admin" role="tab" aria-selected="false" data-tab="admin" hidden>老师后台</button>
-    <div class="who"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span><span>你好，</span><b id="who"></b><button id="logout" type="button">退出登录</button></div>
+    <div class="who"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span><span>当前用户：</span><b id="who"></b><button id="logout" type="button">退出登录</button></div>
   </nav>
 </header>
-<div class="guestbar" id="guestbar" hidden><span>你现在是<b>游客</b>：学习记录只保存在这个浏览器里，退出后会丢失。注册账号后就能一直保存。</span><button class="btn" type="button" id="gotosignup" style="min-height:36px;padding:6px 14px">注册账号</button></div>
+<div class="guestbar" id="guestbar" hidden><span>当前为<b>游客</b>模式：学习记录仅保存在本浏览器中，退出后将无法保留。注册账号后可长期保存学习进度。</span><button class="btn" type="button" id="gotosignup" style="min-height:36px;padding:6px 14px">注册账号</button></div>
 
 <main class="band">
 <div class="in">
@@ -218,20 +241,20 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
     <aside>
       <div class="panel">
         <h3>今天的任务</h3>
-        <div class="task"><div><b id="a-due">0</b><span id="a-next">个生词到了复习时间</span></div><button class="btn" id="go-review">开始复习</button></div>
-        <div class="task"><div><b id="a-new">0</b><span>个新词还没学</span></div><button class="btn alt" id="go-learn">学新词</button></div>
-        <div class="task"><div><b id="a-revisit">0</b><span>个已学/已掌握可重温</span></div><button class="btn alt" id="go-revisit">重温词汇</button></div>
+        <div class="task"><div><b id="a-due">0</b><span id="a-next">个生词已到复习时间</span></div><button class="btn" id="go-review">开始复习</button></div>
+        <div class="task"><div><b id="a-new">0</b><span>个新词尚未学习</span></div><button class="btn alt" id="go-learn">学习新词</button></div>
+        <div class="task"><div><b id="a-revisit">0</b><span>个已学或已掌握词汇可重温</span></div><button class="btn alt" id="go-revisit">重温词汇</button></div>
         <h3 style="margin-top:16px">选择词库</h3>
         <div class="books" id="books" role="group" aria-label="选择词库"></div>
         <div class="fl" style="margin-top:12px">
           <label class="f">学习范围<select id="scope"></select></label>
           <label class="f">每组单词数<select id="size"><option>5</option><option>10</option><option>15</option><option>20</option><option>100</option></select></label>
         </div>
-        <label class="chk"><input type="checkbox" id="auto"> 单词出现时自动读出</label>
+        <label class="chk"><input type="checkbox" id="auto"> 显示单词时自动朗读</label>
       </div>
       <div class="panel">
         <h3>艾宾浩斯复习时间表</h3>
-        <p class="note" style="margin:0 0 12px">答错或点“不认识”的单词进入生词本。每次复习答对就进入下一阶段，答错则从第 1 阶段重新开始。8 次全部答对就算掌握。</p>
+        <p class="note" style="margin:0 0 12px">答错或选择“不认识”的单词将加入生词本。复习答对后进入下一阶段，答错则从第 1 阶段重新开始；累计通过 8 次复习即视为掌握。</p>
         <ol class="steps" id="steps"></ol>
       </div>
     </aside>
@@ -240,38 +263,70 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 
 <section id="p-book" role="tabpanel" hidden>
   <div class="head">
-    <div><h2 class="sec">生词本</h2><p class="sub" style="margin:0">不熟悉的单词会按遗忘曲线安排复习。绿点代表已经通过的复习次数。</p></div>
-    <div class="row" style="margin:0"><button class="btn" id="b-review">复习到期单词</button><button class="btn alt" id="b-practice">全部练一遍</button></div>
+    <div><h2 class="sec">生词本</h2><p class="sub" style="margin:0">不熟悉的单词将依据遗忘曲线安排复习。绿点表示已通过的复习次数。</p></div>
+    <div class="row" style="margin:0"><button class="btn" id="b-review">复习到期单词</button><button class="btn alt" id="b-practice">全部练习</button></div>
   </div>
-  <p class="note" style="margin-top:0">“全部练一遍”是额外练习，不会改变复习计划。</p>
+  <p class="note" style="margin-top:0">“全部练习”为补充练习，不影响既定复习计划。</p>
   <div id="book"></div>
   <details id="known-wrap"><summary id="known-sum">已掌握的单词</summary><div id="known"></div></details>
+</section>
+
+<section id="p-ai" role="tabpanel" hidden>
+  <div class="head">
+    <div><h2 class="sec">AI 学习顾问</h2><p class="sub" style="margin:0">依据学习记录评估当前词汇水平，并推荐词库、每组词量与复习节奏。</p></div>
+    <button class="btn alt" id="airefresh" type="button">重新评估</button>
+  </div>
+  <div class="ai-grid">
+    <div class="ai-stack">
+      <div class="panel" id="ailevel"></div>
+      <div class="panel">
+        <h3>AI 服务设置（选填）</h3>
+        <p class="note" style="margin:0 0 12px">默认使用内置评估引擎，无需配置。如需大模型点评，请填写 OpenAI 兼容接口；密钥仅保存在本设备浏览器中，不会写入源码或云端学习记录。</p>
+        <div class="ai-setting">
+          <label class="f">接口地址<input type="text" id="aibase" autocomplete="off" placeholder="https://api.openai.com/v1"></label>
+          <label class="f">模型名称<input type="text" id="aimodel" autocomplete="off" placeholder="gpt-4o-mini"></label>
+          <label class="f">API 密钥<input type="password" id="aikey" autocomplete="off" placeholder="sk-..."></label>
+          <div class="row" style="margin-top:0"><button class="btn" id="aisave" type="button">保存设置</button><button class="btn alt" id="aigen" type="button">生成 AI 点评</button></div>
+          <div class="msg" id="aistatus" role="status"></div>
+          <p class="note" style="margin:0">部分服务商不允许浏览器直接调用，如出现跨域（CORS）提示，请改用支持跨域的接口或由服务端代理转发。</p>
+        </div>
+      </div>
+    </div>
+    <div class="ai-stack">
+      <div class="panel" id="airecs"></div>
+      <div class="panel">
+        <h3>个性化学习评语</h3>
+        <p class="ai-comment" id="aicomment"></p>
+        <div class="ai-tags" id="aitags"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="p-bank" role="tabpanel" hidden>
   <div class="bank2">
     <div>
-      <h2 class="sec">添加我的单词</h2>
-      <p class="sub">输入英文单词和中文意思。词性可写在中文前面，例如 adj. 勇敢的。</p>
+      <h2 class="sec">添加自定义单词</h2>
+      <p class="sub">请输入英文单词及中文释义。词性可标注在中文释义前，例如：adj. 勇敢的。</p>
       <form id="addf">
         <div class="fl">
           <label class="f">英文<input type="text" id="nw" autocomplete="off" placeholder="brave"></label>
           <label class="f">中文意思<input type="text" id="nz" autocomplete="off" placeholder="adj. 勇敢的"></label>
         </div>
-        <label class="f" style="margin-top:12px">助记（可选）<input type="text" id="nt" autocomplete="off" placeholder="留空则自动生成助记，例如：谐音、词根或易混对比"></label>
+        <label class="f" style="margin-top:12px">助记提示（选填）<input type="text" id="nt" autocomplete="off" placeholder="留空将自动生成助记提示，如谐音、词根或易混词对比"></label>
         <div class="row" style="margin-top:12px"><button class="btn" type="submit">添加</button></div>
         <div class="msg" id="addmsg"></div>
       </form>
       <details open>
-        <summary>一次添加很多个</summary>
-        <p class="note">每行一个单词，英文和中文之间用空格、逗号、| 或 Tab 隔开；也可以再加一列写自己的助记（留空则自动生成）。可以直接从 Excel 或 Word 复制粘贴。</p>
+        <summary>批量导入单词</summary>
+        <p class="note">每行一个词条，英文与中文之间可用空格、逗号、| 或 Tab 分隔；可增加一列填写自定义助记（留空则自动生成）。支持直接从 Excel 或 Word 复制粘贴。</p>
         <textarea id="bulk" placeholder="brave adj. 勇敢的&#10;take off, 起飞&#10;journey	n. 旅行"></textarea>
-        <div class="row" style="margin-top:10px"><button class="btn" id="bulkbtn" type="button">全部添加</button></div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="bulkbtn" type="button">批量添加</button></div>
         <div class="msg" id="bulkmsg"></div>
       </details>
       <details>
-        <summary>备份或换设备</summary>
-        <p class="note" id="bknote">学习记录保存在这台设备的浏览器里，属于当前登录的账号。换电脑前，复制备份码，到新设备登录后粘贴并点“恢复”。</p>
+        <summary>数据备份与迁移</summary>
+        <p class="note" id="bknote">学习记录保存在本设备的浏览器中，并归属于当前登录账号。更换设备前，请先复制备份码，再于新设备登录后粘贴并点击“恢复”。</p>
         <textarea id="bk" placeholder="备份码"></textarea>
         <div class="row" style="margin-top:10px"><button class="btn alt" id="bkcopy" type="button">复制备份码</button><button class="btn alt" id="bkload" type="button">恢复</button></div>
         <div class="msg" id="bkmsg"></div>
@@ -295,31 +350,31 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
   <div class="panel" style="max-width:520px;display:grid;gap:12px">
     <div id="guestbox" style="display:grid;gap:10px" hidden>
       <h3 style="margin:0">注册账号</h3>
-      <p class="sub" style="margin:0">注册后，你现在的学习记录会保留，以后用用户名和密码登录就行。</p>
+      <p class="sub" style="margin:0">注册后，当前学习记录将自动保留，后续可使用用户名和密码登录。</p>
       <label class="f">用户名<input type="text" id="gsu" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：Amy 或 王小明"></label>
       <label class="f">密码<input type="password" id="gsp" autocomplete="new-password" placeholder="至少 6 个字符"></label>
-      <label class="f">再输入一次密码<input type="password" id="gsp2" autocomplete="new-password"></label>
+      <label class="f">确认密码<input type="password" id="gsp2" autocomplete="new-password"></label>
       <div class="err" id="gsmsg" role="alert"></div>
       <button class="btn" type="button" id="gsgo">注册账号</button>
       <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:4px 0">
     </div>
-    <h3 style="margin:0">连接其他账号（可选）</h3>
+    <h3 style="margin:0">关联第三方账号（选填）</h3>
     <p class="sub" style="margin:0" id="gstate"></p>
-    <button class="btn alt" type="button" id="gconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> 连接 Google 账号</button>
+    <button class="btn alt" type="button" id="gconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> 关联 Google 账号</button>
     <div class="msg" id="gmsg"></div>
     <p class="sub" style="margin:0" id="hstate"></p>
-    <button class="btn alt" type="button" id="hconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> 连接 GitHub 账号</button>
+    <button class="btn alt" type="button" id="hconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> 关联 GitHub 账号</button>
     <div class="msg" id="hmsg"></div>
     <p class="sub" style="margin:0" id="ystate"></p>
-    <button class="btn alt" type="button" id="yconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6001D2"/><path fill="#fff" d="M6.5 7h2.6l2.9 4.9L14.9 7h2.6l-4.2 6.3V18h-2.5v-4.7z"/></svg> 连接 Yahoo 账号</button>
+    <button class="btn alt" type="button" id="yconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6001D2"/><path fill="#fff" d="M6.5 7h2.6l2.9 4.9L14.9 7h2.6l-4.2 6.3V18h-2.5v-4.7z"/></svg> 关联 Yahoo 账号</button>
     <div class="msg" id="ymsg"></div>
-    <p class="note" style="margin:0">连接后，下次可以直接点“使用 Google / GitHub / Yahoo 账号登录”进入同一个账号，学习记录不会变。不连接也完全没关系，继续用用户名和密码就可以。</p>
+    <p class="note" style="margin:0">关联后，可通过“使用 Google / GitHub / Yahoo 账号登录”直接进入同一账号，学习记录保持不变。未关联账号亦不影响使用，仍可通过用户名和密码登录。</p>
   </div>
 </section>
 
 <section id="p-admin" role="tabpanel" hidden>
   <div class="head" style="margin-bottom:12px">
-    <div><h2 class="sec">老师后台</h2><p class="sub" style="margin:0" id="adinfo">只有管理员账号能看到这一页。</p></div>
+    <div><h2 class="sec">老师后台</h2><p class="sub" style="margin:0" id="adinfo">仅管理员账号可访问本页面。</p></div>
     <button class="btn alt" id="adrefresh" type="button">刷新</button>
   </div>
   <div class="adstats" id="adstats"></div>
@@ -334,7 +389,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 <div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-h">
   <div class="acard">
     <h2 id="auth-h">背单词<span class="nw">新加坡名一教育</span></h2>
-    <p class="sub" style="margin:0">登录后，你的学习记录、生词本和你添加的单词只属于你。</p>
+    <p class="sub" style="margin:0">登录后，学习记录、生词本及自定义单词将归属你的个人账号。</p>
     <div class="atabs" role="tablist">
       <button id="m-login" type="button" role="tab" aria-selected="true">登录</button>
       <button id="m-signup" type="button" role="tab" aria-selected="false">注册新账号</button>
@@ -342,7 +397,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
     <form id="authf" novalidate>
       <label class="f">用户名<input type="text" id="au" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：Amy 或 王小明"></label>
       <label class="f">密码<input type="password" id="ap" autocomplete="current-password" placeholder="至少 4 个字符"></label>
-      <label class="f" id="ap2w" hidden>再输入一次密码<input type="password" id="ap2" autocomplete="new-password"></label>
+      <label class="f" id="ap2w" hidden>确认密码<input type="password" id="ap2" autocomplete="new-password"></label>
       <label class="chk"><input type="checkbox" id="ashow"> 显示密码</label>
       <label class="chk"><input type="checkbox" id="arem"> 在这台设备上保持登录</label>
       <div class="err" id="aerr" role="alert"></div>
@@ -358,7 +413,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
       <button class="btn alt" type="button" id="aforback">Back to login</button>
     </div>
     <div id="gwrap" hidden>
-      <div class="or">或者</div>
+      <div class="or">或</div>
       <button class="btn alt" type="button" id="agoogle">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
         使用 Google 账号登录
@@ -371,7 +426,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
       </button>
       <button class="btn alt" type="button" id="aguest">以游客身份使用</button>
     </div>
-    <p class="note" id="anote">账号只保存在这台设备的这个浏览器里。在公用电脑上学完请点“退出登录”。忘记密码无法找回，可以注册一个新账号。</p>
+    <p class="note" id="anote">账号信息仅保存在本设备的浏览器中。在公用设备上使用完毕后，请点击“退出登录”。密码遗忘无法找回，可重新注册新账号。</p>
   </div>
 </div>
 
@@ -8173,7 +8228,7 @@ for (const [book, raw] of [['P6', RAW_P6], ['P4', RAW_P4], ['P3', RAW_P3]]) {
     for (let j = 0; j < parts; j++) BANK.push({book: 'PET', name: parts > 1 ? `${label} 开头（${j + 1}/${parts}）` : `${label} 开头`, words: words.slice(j * size, (j + 1) * size)});
   }
 })();
-const BANK_NOTE = '老师词库：P3、P4、P5、P6 英语词汇表，KET（A2）和 PET（B1）词汇表，重复出现的单词只算一次';
+const BANK_NOTE = '教师词库：P3、P4、P5、P6 英语词汇表，KET（A2）及 PET（B1）词汇表；重复词条仅计一次';
 
 const MIN = 60e3, HR = 36e5, DAY = 864e5;
 const INT = [5*MIN, 30*MIN, 12*HR, DAY, 2*DAY, 4*DAY, 7*DAY, 15*DAY];
@@ -8182,27 +8237,30 @@ const LK = 'vocab-trainer-v1';
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
 /* Each account's data lives under its own key: vocab-trainer-v1:<username> */
-const fresh = () => ({prog: {}, mine: [], set: {n: 10, auto: true, scope: 'all'}});
+const freshStat = () => ({ans: 0, ok: 0, days: {}, t: 0});
+const cleanStat = s => s && typeof s === 'object' ? {ans: +s.ans || 0, ok: +s.ok || 0, days: s.days && typeof s.days === 'object' ? s.days : {}, t: +s.t || 0} : freshStat();
+const fresh = () => ({prog: {}, mine: [], stat: freshStat(), set: {n: 10, auto: true, scope: 'all'}});
 let S = fresh(), USER = null;
 function loadUser(u) {
   S = fresh();
-  try { const r = JSON.parse(localStorage.getItem(LK + ':' + u) || 'null'); if (r) { S.prog = r.prog || {}; S.mine = r.mine || []; Object.assign(S.set, r.set || {}); } } catch (e) {}
+  try { const r = JSON.parse(localStorage.getItem(LK + ':' + u) || 'null'); if (r) { S.prog = r.prog || {}; S.mine = r.mine || []; S.stat = cleanStat(r.stat); Object.assign(S.set, r.set || {}); } } catch (e) {}
 }
 let setTimer = 0, lastSet = '';
 const saveL = () => {
   if (!USER) return;
-  if (FIREBASE) {
-    const js = JSON.stringify(S.set); if (js === lastSet) return;
-    clearTimeout(setTimer); setTimer = setTimeout(() => { lastSet = js; cloudWrite({set: S.set}); }, 800); return;
-  }
+  /* Always keep a local fallback copy so a failed cloud write never loses progress. */
   try { localStorage.setItem(LK + ':' + USER, JSON.stringify(S)); } catch (e) {}
+  if (FIREBASE) {
+    const js = JSON.stringify({set: S.set, stat: S.stat}); if (js === lastSet) return;
+    clearTimeout(setTimer); setTimer = setTimeout(() => { lastSet = js; cloudWrite({set: S.set, stat: S.stat}); }, 800); return;
+  }
 };
 
 const $ = id => document.getElementById(id);
 const key = w => String(w).trim().toLowerCase().replace(/\s+/g, ' ');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const listName = id => id === 'mine' ? '我的单词' : id.startsWith('book:') ? '全部 ' + ((BOOKS.find(b => b.id === id.slice(5)) || {}).name || '') : (L => L ? `${L.book} ${L.name}` : '')(BANK[+id.slice(1)]);
+const listName = id => id === 'mine' ? '自定义单词' : id.startsWith('book:') ? '全部 ' + ((BOOKS.find(b => b.id === id.slice(5)) || {}).name || '') : (L => L ? `${L.book} ${L.name}` : '')(BANK[+id.slice(1)]);
 
 /* ---------- words ---------- */
 let W = new Map();
@@ -8229,31 +8287,36 @@ const newIn = sc => [...W.values()].filter(x => inScope(x, sc) && !S.prog[x.k]);
 
 function fmtDue(t) {
   const d = t - Date.now();
-  if (d <= 0) return '现在';
+  if (d <= 0) return '已到期';
   if (d < HR) return Math.ceil(d / MIN) + ' 分钟后';
   if (d < DAY) return Math.round(d / HR) + ' 小时后';
   return Math.round(d / DAY) + ' 天后';
 }
 
 /* ---------- online saving: one Firestore document per student, users/<uid> ---------- */
-const enc = k => k;
+/* Firestore field names cannot contain ".", "/", "[", "]", "*" or backticks, but some
+   words in the bank do (e.g. "a.m.", "p.m."). Encode those keys so writing progress
+   never turns prog into nested maps; plain keys stay unchanged for compatibility. */
+const enc = k => /[./\[\]*`]|^__|__$/.test(k) ? '~e~' + Array.from(new TextEncoder().encode(k), b => b.toString(16).padStart(2, '0')).join('') : k;
+const dec = k => k.startsWith('~e~') ? new TextDecoder().decode(Uint8Array.from((k.slice(3).match(/../g) || []), h => parseInt(h, 16))) : k;
+const normProg = p => { const o = {}; Object.entries(p || {}).forEach(([k, r]) => { o[dec(k)] = r; }); return o; };
 let CLOUD = null, REF = null, unsub = null, pending = 0;
 function syncNote(t) { const n = $('sync'); if (n) n.textContent = t; }
 function cloudWrite(obj) {
   if (!REF) return;
-  pending++; syncNote('保存中…');
+  pending++; syncNote('正在保存…');
   REF.set(Object.assign(obj, {updated: firebase.firestore.FieldValue.serverTimestamp()}), {merge: true})
     .then(() => { if (!--pending) syncNote('已保存'); })
-    .catch(() => { pending = Math.max(0, pending - 1); syncNote('保存失败，请检查网络'); });
+    .catch(() => { pending = Math.max(0, pending - 1); syncNote('保存失败，请检查网络连接'); });
 }
 function dbSet(id, data) {
   if (!REF) return;
-  if (id.startsWith('p_')) { const {type, k, ...rec} = data; cloudWrite({prog: {[k]: rec}}); }
+  if (id.startsWith('p_')) { const {type, k, ...rec} = data; cloudWrite({prog: {[enc(k)]: rec}, stat: S.stat}); }
   else if (id.startsWith('m_')) cloudWrite({mine: S.mine});
 }
 function dbDel(id) {
   if (!REF) return;
-  if (id.startsWith('p_')) REF.update(new firebase.firestore.FieldPath('prog', id.slice(2)), firebase.firestore.FieldValue.delete()).catch(() => syncNote('保存失败，请检查网络'));
+  if (id.startsWith('p_')) REF.update(new firebase.firestore.FieldPath('prog', id.slice(2)), firebase.firestore.FieldValue.delete()).catch(() => syncNote('保存失败，请检查网络连接'));
   else if (id.startsWith('m_')) cloudWrite({mine: S.mine});
 }
 
@@ -8325,7 +8388,7 @@ function setMode(m) {
   mode = m;
   showForgot(false);
   $('m-login').setAttribute('aria-selected', m === 'login'); $('m-signup').setAttribute('aria-selected', m === 'signup');
-  $('ap2w').hidden = m === 'login'; $('ago').textContent = m === 'login' ? '登录' : '注册并开始学习';
+  $('ap2w').hidden = m === 'login'; $('ago').textContent = m === 'login' ? '登录' : '注册并登录';
   $('aforbtn').hidden = m !== 'login';
   $('ap').autocomplete = m === 'login' ? 'current-password' : 'new-password';
   $('aerr').textContent = '';
@@ -8375,7 +8438,7 @@ async function showRank() {
   if (isGuest()) return;
   let n = 0;
   try { n = await myRank(); } catch (e) {}
-  if (n && USER === who) { el.innerHTML = `你是本网站第 <b>${n}</b> 位用户`; el.hidden = false; }
+  if (n && USER === who) { el.innerHTML = `你是本站第 <b>${n}</b> 位注册用户`; el.hidden = false; }
 }
 const todayKey = () => {
   const d = new Date();
@@ -8417,15 +8480,15 @@ function enter(name, remember) {
   USER = ukey(name);
   try { sessionStorage.setItem(SK, USER); } catch (e) {}
   try { if (remember) localStorage.setItem(SK, USER); else localStorage.removeItem(SK); } catch (e) {}
-  loadUser(USER); showApp(name);
+  AI_LLM_TEXT = ''; loadUser(USER); showApp(name);
 }
 async function logout() {
-  clearTimeout(setTimer); if (FIREBASE && REF) cloudWrite({set: S.set}); else saveL();
+  clearTimeout(setTimer); if (FIREBASE && REF) cloudWrite({set: S.set, stat: S.stat}); else saveL();
   clearTimeout(timer);
   try { sessionStorage.removeItem(SK); localStorage.removeItem(SK); } catch (e) {}
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
   if (unsub) { unsub(); unsub = null; }
-  REF = null; USER = null; S = fresh(); Q = null; ADM = null; $('t-admin').hidden = true; $('rank').hidden = true; $('s-daily').textContent = '—'; $('adlist').innerHTML = ''; $('addetail').innerHTML = '';
+  REF = null; USER = null; S = fresh(); Q = null; ADM = null; AI_LLM_TEXT = ''; AI_CACHE = null; $('t-admin').hidden = true; $('rank').hidden = true; $('s-daily').textContent = '—'; $('adlist').innerHTML = ''; $('addetail').innerHTML = '';
   buildWords(); tab('study'); renderAll(); syncNote('');
   $('au').value = ''; $('ap').value = ''; $('ap2').value = ''; $('arem').checked = false;
   setMode('login'); lock(true); $('guestbar').hidden = true;
@@ -8443,26 +8506,26 @@ function isAdmin() {
 const tsMs = v => !v ? 0 : typeof v === 'number' ? v : v.toMillis ? v.toMillis() : 0;
 const fmtTime = t => t ? new Date(t).toLocaleString('zh-CN', {year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}) : '—';
 function agoText(t) {
-  if (!t) return '从未';
+  if (!t) return '从未使用';
   const d = Date.now() - t;
   if (d < HR) return Math.max(1, Math.round(d / MIN)) + ' 分钟前';
   if (d < DAY) return Math.round(d / HR) + ' 小时前';
   return Math.round(d / DAY) + ' 天前';
 }
 function studentRow(id, v, created) {
-  const prog = v.prog || {}, vals = Object.values(prog);
+  const prog = normProg(v.prog), vals = Object.values(prog);
   const lastWord = vals.reduce((m, r) => Math.max(m, r.t || 0), 0);
   return {
     id, v, name: v.name || id, created,
     last: Math.max(tsMs(v.lastSeen), tsMs(v.updated), lastWord),
     seen: vals.length, learning: vals.filter(r => r.s === 'l').length, known: vals.filter(r => r.s !== 'l').length,
     due: vals.filter(r => r.s === 'l' && r.due <= Date.now()).length, mine: (v.mine || []).length,
-    book: (v.set || {}).book === 'MINE' ? '我的单词' : (((BOOKS.find(b => b.id === (v.set || {}).book) || {}).name) || '—')
+    book: (v.set || {}).book === 'MINE' ? '自定义单词' : (((BOOKS.find(b => b.id === (v.set || {}).book) || {}).name) || '—')
   };
 }
 async function loadAdmin() {
   if (!isAdmin()) return;
-  $('adinfo').textContent = '正在读取学生记录…'; $('adrefresh').disabled = true;
+  $('adinfo').textContent = '正在加载学生记录…'; $('adrefresh').disabled = true;
   try {
     const list = [];
     if (FIREBASE) {
@@ -8481,13 +8544,13 @@ async function loadAdmin() {
     }
     [...list].sort((a, b) => (a.created || 0) - (b.created || 0)).forEach((s, i) => { s.no = s.created ? i + 1 : 0; });
     ADM = list.sort((a, b) => b.last - a.last);
-    $('adinfo').textContent = (FIREBASE ? '所有在网上注册的学生。' : '这台设备上注册的学生（本地模式只能看到这台设备的账号）。') + '更新时间：' + fmtTime(Date.now());
+    $('adinfo').textContent = (FIREBASE ? '所有在线注册的学生。' : '本设备注册的学生（本地模式下仅显示本设备账号）。') + '更新时间：' + fmtTime(Date.now());
     renderAdmin();
   } catch (e) {
     ADM = null;
     $('adinfo').textContent = e && e.code === 'permission-denied'
-      ? '没有权限读取学生记录：请在 Firebase 的 Firestore → 规则里加入管理员规则（见 SETUP.md）。'
-      : '读取失败，请检查网络后点“刷新”。';
+      ? '无权读取学生记录：请在 Firebase Firestore 规则中配置管理员权限（参见 SETUP.md）。'
+      : '读取失败，请检查网络后点击“刷新”。';
     $('adstats').innerHTML = ''; $('adlist').innerHTML = '';
   } finally { $('adrefresh').disabled = false; }
 }
@@ -8495,23 +8558,23 @@ function renderAdmin() {
   if (!ADM) return;
   const now = Date.now(), act = d => ADM.filter(s => s.last && now - s.last < d).length;
   const st = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
-  $('adstats').innerHTML = st(ADM.length, '注册学生') + st(act(DAY), '24 小时内使用') + st(act(7 * DAY), '7 天内使用') + st(act(30 * DAY), '30 天内使用') +
-    st(ADM.reduce((n, s) => n + s.seen, 0), '一共学过的单词');
+  $('adstats').innerHTML = st(ADM.length, '注册学生') + st(act(DAY), '24 小时内活跃') + st(act(7 * DAY), '7 天内活跃') + st(act(30 * DAY), '30 天内活跃') +
+    st(ADM.reduce((n, s) => n + s.seen, 0), '累计学习单词数');
   const q = ($('adq').value || '').trim().toLowerCase();
   const list = ADM.filter(s => !q || s.name.toLowerCase().includes(q));
-  $('adlist').innerHTML = list.length ? `<div class="scroll"><table class="stack"><thead><tr><th>编号</th><th>学生</th><th>最近使用</th><th>学过</th><th>生词本</th><th>该复习</th><th>已掌握</th><th>自己添加</th><th>正在学</th><th>注册时间</th><th></th></tr></thead><tbody>` +
+  $('adlist').innerHTML = list.length ? `<div class="scroll"><table class="stack"><thead><tr><th>编号</th><th>学生</th><th>最近使用</th><th>已学词数</th><th>生词本</th><th>待复习</th><th>已掌握</th><th>自定义词数</th><th>当前词库</th><th>注册时间</th><th></th></tr></thead><tbody>` +
     list.map(s => `<tr${s.id === admSel ? ' class="sel"' : ''}><td>${s.no ? '第 ' + s.no + ' 位' : '—'}</td><td class="w">${esc(s.name)}</td><td title="${esc(fmtTime(s.last))}">${agoText(s.last)}</td><td>${s.seen}</td><td>${s.learning}</td><td>${s.due}</td><td>${s.known}</td><td>${s.mine}</td><td>${esc(s.book)}</td><td class="note">${fmtTime(s.created)}</td><td><button class="btn alt sm" data-stu="${esc(s.id)}">查看</button></td></tr>`).join('') +
-    `</tbody></table></div>` : `<div class="empty">${ADM.length ? '没有找到这个学生。' : '还没有学生注册。'}</div>`;
+    `</tbody></table></div>` : `<div class="empty">${ADM.length ? '未找到该学生。' : '暂无学生注册。'}</div>`;
 }
 function renderStudent(id) {
   const s = (ADM || []).find(x => x.id === id); if (!s) return;
   admSel = id; renderAdmin();
   const mineZh = {}; (s.v.mine || []).forEach(m => { mineZh[key(m.w)] = m.zh; });
   const word = k => { const x = W.get(k); return {w: x ? x.w : k, zh: x ? x.zh : (mineZh[k] || '')}; };
-  const prog = Object.entries(s.v.prog || {});
+  const prog = Object.entries(normProg(s.v.prog));
   const learning = prog.filter(([, r]) => r.s === 'l').sort((a, b) => a[1].due - b[1].due);
   const known = prog.filter(([, r]) => r.s !== 'l').sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
-  const tbl = (head, rows) => rows.length ? `<div class="scroll"><table class="stack"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="note">没有。</p>`;
+  const tbl = (head, rows) => rows.length ? `<div class="scroll"><table class="stack"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="note">暂无记录。</p>`;
   $('addetail').innerHTML = `<div class="panel" style="margin-top:20px">
     <div class="head"><h3 style="margin:0">${esc(s.name)} 的记录</h3><button class="btn alt sm" data-act="adclose" type="button">关闭</button></div>
     <p class="note">注册：${fmtTime(s.created)} · 最近使用：${fmtTime(s.last)} · 正在学：${esc(s.book)}</p>
@@ -8519,7 +8582,7 @@ function renderStudent(id) {
     tbl(['单词', '中文', '复习进度', '答错次数', '下次复习'], learning.map(([k, r]) => { const x = word(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td>${r.st || 0} / 8</td><td>${r.wr || 0}</td><td>${fmtDue(r.due)}</td></tr>`; })) +
     `<h3 style="margin-top:20px">已掌握（${known.length}）</h3>` +
     tbl(['单词', '中文', '时间'], known.map(([k, r]) => { const x = word(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td class="note">${fmtTime(r.t)}</td></tr>`; })) +
-    `<h3 style="margin-top:20px">自己添加的单词（${(s.v.mine || []).length}）</h3>` +
+    `<h3 style="margin-top:20px">自定义单词（${(s.v.mine || []).length}）</h3>` +
     tbl(['单词', '中文'], (s.v.mine || []).map(m => `<tr><td class="w" lang="en">${esc(m.w)}</td><td class="z">${esc(m.zh)}</td></tr>`)) + `</div>`;
   $('addetail').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -8543,24 +8606,23 @@ function toEmail(name) {
 }
 function authMsg(code) {
   return ({
-    'auth/email-already-in-use': '这个用户名已经有人用了，请换一个，或者直接登录。',
-    'auth/invalid-credential': '用户名或密码不对，请再试一次。',
-    'auth/invalid-login-credentials': '用户名或密码不对，请再试一次。',
-    'auth/wrong-password': '用户名或密码不对，请再试一次。',
-    'auth/user-not-found': '用户名或密码不对，请再试一次。',
-    'auth/weak-password': '密码至少要 6 个字符。',
-    'auth/too-many-requests': '尝试次数太多，请过几分钟再试。',
-    'auth/network-request-failed': '连不上网络，请检查网络后再试。',
-    'auth/operation-not-allowed': '老师还没有在 Firebase 里打开“电子邮件/密码”登录。',
-    'auth/user-disabled': '这个账号已被停用，请联系老师。',
+    'auth/email-already-in-use': '该用户名已被注册，请更换用户名或直接登录。',
+    'auth/invalid-credential': '用户名或密码错误，请重新输入。',
+    'auth/invalid-login-credentials': '用户名或密码错误，请重新输入。',
+    'auth/wrong-password': '用户名或密码错误，请重新输入。',
+    'auth/user-not-found': '用户名或密码错误，请重新输入。',
+    'auth/weak-password': '密码长度不得少于 6 个字符。',
+    'auth/too-many-requests': '尝试次数过多，请几分钟后再试。',
+    'auth/network-request-failed': '无法连接网络，请检查网络设置后重试。',
+    'auth/user-disabled': '该账号已被停用，请联系管理员。',
     'auth/popup-closed-by-user': '',
     'auth/cancelled-popup-request': '',
-    'auth/operation-not-supported-in-this-environment': '请不要直接打开文件，请用网站地址（https://oneedusg.github.io/…）打开再用 Google 登录。',
-    'auth/account-exists-with-different-credential': '这个邮箱已经用别的方式注册过了。请先用原来的方式登录，再到“账号”里连接。',
-    'auth/operation-not-allowed': '这种登录方式还没有在 Firebase 里打开，请老师设置。',
-    'auth/popup-blocked': '浏览器拦截了弹出窗口，请允许弹窗后再试。',
-    'auth/unauthorized-domain': '这个网址还没有加入 Firebase 的“已授权网域”，请老师设置。',
-  })[code] ?? (/api-key|invalid-api|configuration|app-not-authorized|unauthorized-domain/.test(code || '') ? 'Firebase 设置不对，请老师检查 index.html 里的 FIREBASE 设置。' : '出错了，请再试一次。');
+    'auth/operation-not-supported-in-this-environment': '请通过网站地址（https://oneedusg.github.io/…）访问后再使用 Google 登录，勿直接打开本地文件。',
+    'auth/account-exists-with-different-credential': '该邮箱已通过其他方式注册。请先使用原方式登录，再前往“账号”页完成关联。',
+    'auth/operation-not-allowed': '该登录方式尚未在 Firebase 中启用，请联系管理员配置。',
+    'auth/popup-blocked': '浏览器已拦截弹出窗口，请允许弹窗后重试。',
+    'auth/unauthorized-domain': '当前网址尚未加入 Firebase 的“已授权网域”，请联系管理员配置。',
+  })[code] ?? (/api-key|invalid-api|configuration|app-not-authorized|unauthorized-domain/.test(code || '') ? 'Firebase 配置有误，请联系管理员检查 index.html 中的 FIREBASE 配置。' : '操作失败，请稍后重试。');
 }
 let pendingSignup = null;
 async function initCloud() {
@@ -8571,18 +8633,25 @@ async function initCloud() {
     firebase.initializeApp(FIREBASE);
     CLOUD = {auth: firebase.auth(), db: firebase.firestore()};
   } catch (e) {
-    $('aerr').textContent = '连不上服务器，请检查网络后刷新页面。';
+    $('aerr').textContent = '无法连接服务器，请检查网络后刷新页面。';
     $('anote').textContent = ''; return;
   }
-  $('anote').textContent = '账号保存在网上，在任何电脑、平板或手机上都能登录。请记住你的密码；忘记了请告诉老师。在公用电脑上学完请点“退出登录”。';
+  $('anote').textContent = '账号数据已云端保存，可在电脑、平板或手机上登录使用。请妥善保管密码；如需重置请联系管理员。在公用设备上使用完毕后，请点击“退出登录”。';
   $('ago').disabled = false;
   $('gwrap').hidden = false;
-  CLOUD.auth.onAuthStateChanged(u => { if (u) startCloud(u).catch(() => { $('aerr').textContent = '读取学习记录失败，请刷新页面再试。'; CLOUD.auth.signOut(); }); else if (!USER) lock(true); });
+  CLOUD.auth.onAuthStateChanged(u => { if (u) startCloud(u).catch(() => { $('aerr').textContent = '读取学习记录失败，请刷新页面后重试。'; CLOUD.auth.signOut(); }); else if (!USER) lock(true); });
 }
 function applyRemote(v) {
+  const prevStat = S.stat;
   S = fresh();
-  S.prog = v.prog || {}; S.mine = Array.isArray(v.mine) ? v.mine : []; Object.assign(S.set, v.set || {});
-  lastSet = JSON.stringify(S.set);
+  S.prog = normProg(v.prog); S.mine = Array.isArray(v.mine) ? v.mine : []; S.stat = cleanStat(v.stat); Object.assign(S.set, v.set || {});
+  /* A local statistic update can race with an older cloud snapshot; keep the newer one. */
+  if (prevStat && prevStat.t > S.stat.t) {
+    S.stat = cleanStat(prevStat);
+    clearTimeout(setTimer);
+    setTimer = setTimeout(() => { lastSet = JSON.stringify({set: S.set, stat: S.stat}); cloudWrite({stat: S.stat}); }, 100);
+  } else lastSet = JSON.stringify({set: S.set, stat: S.stat});
+  saveL();
 }
 async function startCloud(user) {
   const ref = CLOUD.db.collection('users').doc(user.uid);
@@ -8592,31 +8661,32 @@ async function startCloud(user) {
     const p = pendingSignup && pendingSignup.email === user.email ? pendingSignup : null;
     name = p ? p.name : niceName(user);
     const d = p ? p.data : fresh();
-    await ref.set({name, prog: d.prog, mine: d.mine, set: d.set, created: firebase.firestore.FieldValue.serverTimestamp()});
+    await ref.set({name, prog: d.prog, mine: d.mine, stat: d.stat, set: d.set, created: firebase.firestore.FieldValue.serverTimestamp()});
     S = d;
   } else { const v = snap.data(); name = v.name || niceName(user); applyRemote(v); }
   pendingSignup = null;
   REF = ref; USER = user.uid;
+  saveL();
   showApp(name); syncNote('已保存');
   cloudWrite({lastSeen: firebase.firestore.FieldValue.serverTimestamp()}); /* for the teacher's page: when the student last opened the site */
   /* Keep this page in step with changes made on another device. */
   unsub = ref.onSnapshot(s => {
     if (!s.exists || s.metadata.hasPendingWrites || REF !== ref) return;
     applyRemote(s.data()); buildWords(); renderControls(); renderStats();
-    if (cur === 'book') renderBook(); if (cur === 'bank' && !document.activeElement.closest('#p-bank')) renderBank(); if (!Q) show();
-  }, () => syncNote('同步中断，请刷新页面'));
+    if (cur === 'book') renderBook(); if (cur === 'bank' && !document.activeElement.closest('#p-bank')) renderBank(); if (cur === 'ai') renderAI(); if (!Q) show();
+  }, () => syncNote('同步中断，请刷新页面重试'));
 }
 async function submitCloud(name, pw, err) {
   const email = toEmail(name);
-  if (!email) { err.textContent = '用户名太长了（中文最多 10 个字）。'; return; }
-  if (pw.length < 6) { err.textContent = '密码至少要 6 个字符。'; $('ap').focus(); return; }
-  if (mode === 'signup' && pw !== $('ap2').value) { err.textContent = '两次输入的密码不一样。'; $('ap2').focus(); return; }
+  if (!email) { err.textContent = '用户名过长（中文最多 10 个字）。'; return; }
+  if (pw.length < 6) { err.textContent = '密码长度不得少于 6 个字符。'; $('ap').focus(); return; }
+  if (mode === 'signup' && pw !== $('ap2').value) { err.textContent = '两次输入的密码不一致。'; $('ap2').focus(); return; }
   const P = firebase.auth.Auth.Persistence;
   await CLOUD.auth.setPersistence($('arem').checked ? P.LOCAL : P.SESSION);
   if (mode === 'signup') {
     /* A student who already studied in this browser keeps that progress in the new online account. */
     let data = fresh();
-    try { const r = JSON.parse(localStorage.getItem(LK + ':' + ukey(name)) || 'null'); if (r) { data.prog = r.prog || {}; data.mine = r.mine || []; Object.assign(data.set, r.set || {}); } } catch (x) {}
+    try { const r = JSON.parse(localStorage.getItem(LK + ':' + ukey(name)) || 'null'); if (r) { data.prog = r.prog || {}; data.mine = r.mine || []; data.stat = cleanStat(r.stat); Object.assign(data.set, r.set || {}); } } catch (x) {}
     pendingSignup = {email, name, data};
     await CLOUD.auth.createUserWithEmailAndPassword(email, pw);
   } else await CLOUD.auth.signInWithEmailAndPassword(email, pw);
@@ -8626,7 +8696,7 @@ function niceName(u) {
   if (u.isAnonymous) return '游客-' + u.uid.slice(0, 4);
   const e = u.email || '';
   const pre = /privaterelay\.appleid\.com$/i.test(e) ? '' : e.split('@')[0];
-  return (u.displayName || pre || '新同学').slice(0, 20);
+  return (u.displayName || pre || '新用户').slice(0, 20);
 }
 function isGuest() { const u = typeof CLOUD !== 'undefined' && CLOUD && CLOUD.auth.currentUser; return !!(u && u.isAnonymous); }
 function guestUI() { const g = isGuest(); $('guestbar').hidden = !g; $('guestbox').hidden = !g; }
@@ -8648,9 +8718,9 @@ async function guestSignup() {
   const name = $('gsu').value.trim().replace(/\s+/g, ' '), pw = $('gsp').value;
   if (!name) { m.textContent = '请输入用户名。'; $('gsu').focus(); return; }
   const email = toEmail(name);
-  if (!email) { m.textContent = '用户名太长了（中文最多 10 个字）。'; return; }
-  if (pw.length < 6) { m.textContent = '密码至少要 6 个字符。'; $('gsp').focus(); return; }
-  if (pw !== $('gsp2').value) { m.textContent = '两次输入的密码不一样。'; $('gsp2').focus(); return; }
+  if (!email) { m.textContent = '用户名过长（中文最多 10 个字）。'; return; }
+  if (pw.length < 6) { m.textContent = '密码长度不得少于 6 个字符。'; $('gsp').focus(); return; }
+  if (pw !== $('gsp2').value) { m.textContent = '两次输入的密码不一致。'; $('gsp2').focus(); return; }
   const b = $('gsgo'); b.disabled = true;
   try {
     await u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(email, pw));
@@ -8683,7 +8753,7 @@ function renderAcct() {
   Object.values(OAUTH).forEach(o => {
     const info = u && u.providerData.find(d => d.providerId === o.id);
     $(o.pre + 'msg').textContent = '';
-    $(o.pre + 'state').textContent = info ? '已连接 ' + o.label + '：' + (info.email || info.displayName || '') : '还没有连接 ' + o.label + ' 账号。';
+    $(o.pre + 'state').textContent = info ? '已关联 ' + o.label + '：' + (info.email || info.displayName || '') : '尚未关联 ' + o.label + ' 账号。';
     $(o.pre + 'connect').hidden = !!info;
   });
 }
@@ -8696,12 +8766,12 @@ async function oauthConnect(key) {
     const wasGuest = u.isAnonymous;
     const res = await u.linkWithPopup(o.make());
     if (wasGuest) { const n = niceName(res.user); cloudWrite({name: n}); $('who').textContent = n; guestUI(); showRank(); }
-    renderAcct(); $(o.pre + 'msg').textContent = '连接成功！';
+    renderAcct(); $(o.pre + 'msg').textContent = '关联成功。';
   } catch (x) {
     console.error(o.label + ' link:', x);
     const c = x && x.code;
-    m.textContent = c === 'auth/credential-already-in-use' ? '这个 ' + o.label + ' 账号已经连接了另一个账号，请换一个账号。'
-      : c === 'auth/provider-already-linked' ? '已经连接过了。'
+    m.textContent = c === 'auth/credential-already-in-use' ? '该 ' + o.label + ' 账号已关联其他用户，请更换账号。'
+      : c === 'auth/provider-already-linked' ? '该账号已关联。'
       : authMsg(c);
   } finally { b.disabled = false; }
 }
@@ -8719,26 +8789,26 @@ async function submitAuth(e) {
     finally { $('ago').disabled = false; }
     return;
   }
-  if (pw.length < 4) { err.textContent = '密码至少要 4 个字符。'; $('ap').focus(); return; }
+  if (pw.length < 4) { err.textContent = '密码长度不得少于 4 个字符。'; $('ap').focus(); return; }
   const acc = loadAcc();
   $('ago').disabled = true;
   try {
     if (mode === 'signup') {
-      if (acc.users[k]) { err.textContent = '这个用户名已经有人用了，请换一个，或者直接登录。'; return; }
-      if (pw !== $('ap2').value) { err.textContent = '两次输入的密码不一样。'; $('ap2').focus(); return; }
+      if (acc.users[k]) { err.textContent = '该用户名已被注册，请更换用户名或直接登录。'; return; }
+      if (pw !== $('ap2').value) { err.textContent = '两次输入的密码不一致。'; $('ap2').focus(); return; }
       const alg = canPbkdf2() ? 'pbkdf2' : 'sha', salt = newSalt();
       const first = !Object.keys(acc.users).length;
       acc.users[k] = {name, salt, alg, hash: await hashPw(pw, salt, alg), created: Date.now()};
-      if (!saveAcc(acc)) { err.textContent = '这个浏览器不能保存数据（可能是无痕模式），无法注册。'; return; }
+      if (!saveAcc(acc)) { err.textContent = '当前浏览器无法保存数据（可能处于无痕模式），注册失败。'; return; }
       /* Progress saved before accounts existed goes to the first account made in this browser. */
       if (first) { try { const old = localStorage.getItem(LK); if (old && !localStorage.getItem(LK + ':' + k)) { localStorage.setItem(LK + ':' + k, old); localStorage.removeItem(LK); } } catch (x) {} }
       enter(name, $('arem').checked);
     } else {
       const u = acc.users[k];
-      if (!u || (await hashPw(pw, u.salt, u.alg)) !== u.hash) { err.textContent = '用户名或密码不对，请再试一次。'; $('ap').select(); return; }
+      if (!u || (await hashPw(pw, u.salt, u.alg)) !== u.hash) { err.textContent = '用户名或密码错误，请重新输入。'; $('ap').select(); return; }
       enter(u.name, $('arem').checked);
     }
-  } catch (x) { err.textContent = '出错了，请再试一次。'; }
+  } catch (x) { err.textContent = '操作失败，请稍后重试。'; }
   finally { $('ago').disabled = false; }
 }
 
@@ -9449,7 +9519,7 @@ function renderDetailBody(x, info, tab) {
   }
   if (!info) {
     if (tab === 'ex') return `<div class="dex"><p>${highlightWord(`Try to remember the meaning of ${x.w} and use it in a sentence.`, x.w)}</p></div>`;
-    return `<p class="note" style="margin:0">暂无该词的在线扩展信息。可以先点上方喇叭多听读音并记住中文意思。</p>`;
+    return `<p class="note" style="margin:0">暂无该词的在线扩展信息。可点击上方朗读按钮听取发音，并结合中文释义记忆。</p>`;
   }
   if (tab === 'syn') {
     return (info.syn && info.syn.length)
@@ -9661,11 +9731,11 @@ function renderDetailCard(x, a, it) {
   const us = info && info.us ? info.us : '';
   const uk = info && info.uk ? info.uk : '';
   return `<div class="dcard">
-    <div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再练一次' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
+    <div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再次练习' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
     <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
     <div class="dhead">
       <h2 class="dword" lang="en">${esc(x.w)}</h2>
-      <span class="dbadge">${a.i < 0 ? '不认识 · 已加入生词本' : '答错了 · 已加入生词本'}</span>
+      <span class="dbadge">${a.i < 0 ? '选择“不认识”' : '回答错误'} · ${Q.mode !== 'practice' && !it.again ? '已加入生词本' : '未加入生词本'}</span>
     </div>
     <div class="dpron">
       <button class="pbtn" data-say="${esc(x.w)}" data-accent="en-US" aria-label="美音朗读">${SPK} 美${us ? ' ' + esc(us) : ''}</button>
@@ -9677,7 +9747,7 @@ function renderDetailCard(x, a, it) {
       <div class="dbody" id="dbody">${renderDetailBody(x, info, DTAB)}</div>
     </div>
     <div class="dfoot">
-      <span class="hint">按 Enter 或空格继续</span>
+      <span class="hint">按 Enter 或空格键继续</span>
       <button class="btn dnext" data-act="next">继续</button>
     </div>
   </div>`;
@@ -9725,16 +9795,16 @@ function start(mode) {
   tab('study'); show();
   $('card').scrollIntoView({block: 'nearest'});
 }
-const MODE_L = {learn: '学新词', review: '复习生词', practice: '额外练习', revisit: '重温已学'};
+const MODE_L = {learn: '学习新词', review: '复习生词', practice: '补充练习', revisit: '重温已学词汇'};
 function show() {
   const c = $('card');
   if (!Q) { c.innerHTML = welcome(); return; }
   if (Q.empty) {
-    const msg = Q.mode === 'learn' ? ['这个范围的新词都学完了', '可以直接点“重温已学”反复巩固，或换一个学习范围。']
-      : Q.mode === 'review' ? ['现在没有要复习的单词', nextDueText()]
-      : Q.mode === 'revisit' ? ['这个范围还没有学过的单词', '先去学一组新词吧。']
-      : ['生词本是空的', '学新词时答错或点“不认识”的单词会出现在这里。'];
-    c.innerHTML = `<p class="big">${msg[0]}</p><p class="sub">${esc(msg[1])}</p><div class="row"><button class="btn" data-act="learn">学新词</button><button class="btn alt" data-act="home">返回</button></div>`;
+    const msg = Q.mode === 'learn' ? ['当前范围的新词已全部学完', '可选择“重温已学词汇”进行巩固，或切换其他学习范围。']
+      : Q.mode === 'review' ? ['当前没有待复习的单词', nextDueText()]
+      : Q.mode === 'revisit' ? ['当前范围暂无已学词汇', '请先学习一组新词。']
+      : ['生词本为空', '学习新词时答错或选择“不认识”的单词将自动加入此处。'];
+    c.innerHTML = `<p class="big">${msg[0]}</p><p class="sub">${esc(msg[1])}</p><div class="row"><button class="btn" data-act="learn">学习新词</button><button class="btn alt" data-act="home">返回</button></div>`;
     return;
   }
   if (Q.i >= Q.queue.length) { c.innerHTML = summary(); return; }
@@ -9763,9 +9833,9 @@ function show() {
     return;
   }
   let foot;
-  if (!a) foot = `<button class="link" data-act="dunno">不认识</button><span class="hint">按 1 2 3 作答</span>`;
-  else foot = `<span class="fb ok">答对了！</span><button class="btn" data-act="next">下一个</button>`;
-  c.innerHTML = `<div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再练一次' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
+  if (!a) foot = `<button class="link" data-act="dunno">不认识</button><span class="hint">按 ${Q.cur.opts.length === 1 ? '1' : '1 – ' + Q.cur.opts.length} 键作答</span>`;
+  else foot = `<span class="fb ok">回答正确</span><button class="btn" data-act="next">下一题</button>`;
+  c.innerHTML = `<div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再次练习' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
     <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
     <div class="word"><h2 lang="en">${esc(x.w)}</h2><button class="spk" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button></div>
     <div class="opts">${optsHtml}</div><div class="foot">${foot}</div>`;
@@ -9778,6 +9848,10 @@ function answer(i) {
   Q.cur.ans = {i, ok}; DTAB = 'ex';
   if (!it.again) {
     ok ? Q.ok++ : Q.bad++;
+    if (!S.stat) S.stat = freshStat();
+    S.stat.ans++; if (ok) S.stat.ok++;
+    S.stat.t = Date.now();
+    const dk = dayKey(); S.stat.days[dk] = (S.stat.days[dk] || 0) + 1;
     if (Q.mode === 'learn') {
       if (ok) setProg(x.k, {s: 'k', st: 0, due: 0, wr: 0});
       else { setProg(x.k, {s: 'l', st: 0, due: now + INT[0], wr: 1}); Q.added++; }
@@ -9801,27 +9875,230 @@ function next() { clearTimeout(timer); if (!Q) return; Q.i++; show(); }
 function summary() {
   const n = Q.ok + Q.bad, pct = n ? Math.round(Q.ok / n * 100) : 0;
   const d = dueNow().length;
-  let line = `答对 ${Q.ok} 个，答错 ${Q.bad} 个。`;
-  if (Q.mode === 'learn' && Q.added) line += `${Q.added} 个不熟的单词已加入生词本，5 分钟后第一次复习。`;
-  if (Q.mode === 'review') line += d ? `还有 ${d} 个要复习。` : nextDueText();
-  if (Q.mode === 'practice') line += '额外练习不改变复习计划。';
-  if (Q.mode === 'revisit') line += Q.added ? `重温中答错的 ${Q.added} 个单词已加回生词本。` : '全部答对，原复习计划不变。';
+  let line = `答对 ${Q.ok} 题，答错 ${Q.bad} 题。`;
+  if (Q.mode === 'learn' && Q.added) line += `${Q.added} 个不熟悉单词已加入生词本，将于 5 分钟后进行首次复习。`;
+  if (Q.mode === 'review') line += d ? `仍有 ${d} 个单词待复习。` : nextDueText();
+  if (Q.mode === 'practice') line += '补充练习不影响既定复习计划。';
+  if (Q.mode === 'revisit') line += Q.added ? `重温中答错的 ${Q.added} 个单词已重新加入生词本。` : '全部回答正确，原复习计划保持不变。';
   return `<div class="top"><span>${MODE_L[Q.mode]} · 完成</span><span>${n} / ${n}</span></div><div class="bar"><i style="width:100%"></i></div>
     <p class="big">正确率 ${pct}%</p><p class="sub">${esc(line)}</p>
-    <div class="row">${d ? `<button class="btn" data-act="review">复习生词（${d}）</button>` : ''}${Q.mode === 'revisit' ? `<button class="btn${d ? ' alt' : ''}" data-act="revisit">再重温一组</button>` : `<button class="btn${d ? ' alt' : ''}" data-act="learn">再学一组新词</button>`}<button class="btn alt" data-act="book">看生词本</button></div>`;
+    <div class="row">${d ? `<button class="btn" data-act="review">复习生词（${d}）</button>` : ''}${Q.mode === 'revisit' ? `<button class="btn${d ? ' alt' : ''}" data-act="revisit">再重温一组</button>` : `<button class="btn${d ? ' alt' : ''}" data-act="learn">继续学习新词</button>`}<button class="btn alt" data-act="book">查看生词本</button></div>`;
 }
 function nextDueText() {
   const l = learning();
-  return l.length ? `下一次复习：${fmtDue(l[0][1].due)}（${W.get(l[0][0]).w}）。` : '生词本里还没有单词。';
+  return l.length ? `下一次复习：${fmtDue(l[0][1].due)}（${W.get(l[0][0]).w}）。` : '生词本中暂无单词。';
 }
 function welcome() {
   const d = dueNow().length, nw = newIn(S.set.scope).length, rv = learnedIn(S.set.scope).length;
   const s1Empty = S.set.book === 'S1' && !nw && !rv;
-  const head = s1Empty ? 'S1 词汇待上传' : d ? `有 ${d} 个生词该复习了` : nw ? '开始学新词吧' : '本范围新词已学完，可以重复巩固';
-  const sub = s1Empty ? '老师正在整理 S1 词汇表，敬请期待。你可以先选择其他词库继续学习。' : d ? '按时复习，记得最牢。先复习，再学新词。' : nw ? `每组 ${S.set.n} 个单词。每个单词有三个中文意思，选出正确的一个；不认识就点“不认识”，它会进入生词本。` : nextDueText();
-  return `<div class="top"><span>准备好了</span><span></span></div><div class="bar"><i style="width:0"></i></div>
+  const head = s1Empty ? 'S1 词汇待录入' : d ? `有 ${d} 个生词待复习` : nw ? '开始学习新词' : '当前范围新词已学完，可重复巩固';
+  const sub = s1Empty ? '教师正在整理 S1 词汇表，敬请期待。您可先选择其他词库继续学习。' : d ? '按时复习有助于巩固记忆。建议先完成复习，再学习新词。' : nw ? `每组 ${S.set.n} 个单词。请根据英文单词从三个中文释义中选出正确项；若选择“不认识”，该词将加入生词本。` : nextDueText();
+  return `<div class="top"><span>学习准备就绪</span><span></span></div><div class="bar"><i style="width:0"></i></div>
     <p class="big">${esc(head)}</p><p class="sub">${esc(sub)}</p>
-    <div class="row">${d ? `<button class="btn" data-act="review">开始复习（${d}）</button>` : ''}${nw ? `<button class="btn${d ? ' alt' : ''}" data-act="learn">学新词</button>` : ''}${rv ? `<button class="btn${d || nw ? ' alt' : ''}" data-act="revisit">重温已学（${rv}）</button>` : ''}<button class="btn alt" data-act="bank">添加我的单词</button></div>`;
+    <div class="row">${d ? `<button class="btn" data-act="review">开始复习（${d}）</button>` : ''}${nw ? `<button class="btn${d ? ' alt' : ''}" data-act="learn">学习新词</button>` : ''}${rv ? `<button class="btn${d || nw ? ' alt' : ''}" data-act="revisit">重温已学（${rv}）</button>` : ''}<button class="btn alt" data-act="bank">添加自定义单词</button></div>`;
+}
+
+/* ---------- AI learning advisor ---------- */
+/* Level estimate and recommendations run entirely in the browser from the student's own
+   progress, so they work offline and never expose a server key. An OpenAI-compatible API
+   can optionally be configured in localStorage for a longer-form generated review. */
+const AIK = 'vocab-trainer-ai-v1';
+const AI_BASE_DEF = 'https://api.openai.com/v1', AI_MODEL_DEF = 'gpt-4o-mini';
+const loadAI = () => { try { return JSON.parse(localStorage.getItem(AIK) || '{}') || {}; } catch (e) { return {}; } };
+const saveAI = c => { try { localStorage.setItem(AIK, JSON.stringify(c)); return true; } catch (e) { return false; } };
+const dayKeyFor = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dayKey = () => dayKeyFor(new Date());
+const LEVEL_META = {
+  A1: {name: '入门水平', exam: '基础阶段 · 对应 KET 预备', next: 'KET（A2）'},
+  A2: {name: '基础水平', exam: '对应 KET（A2）词汇要求', next: 'PET（B1）'},
+  B1: {name: '进阶水平', exam: '对应 PET（B1）词汇要求', next: 'B2 巩固与拓展'},
+  B2: {name: '巩固水平', exam: '已覆盖 PET（B1）核心词汇', next: '高阶阅读与输出'}
+};
+let AI_CACHE = null, AI_LLM_TEXT = '';
+const isMastered = r => !!r && (r.s === 'm' || r.s === 'k' || (r.s === 'l' && (r.st || 0) >= 4));
+
+function aiProfile() {
+  const all = recs(), st = cleanStat(S.stat);
+  const mastered = all.filter(([, r]) => isMastered(r)).length;
+  const days = st.days || {};
+  let active7 = 0, ans7 = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const v = days[dayKeyFor(d)];
+    if (v) { active7++; ans7 += v; }
+  }
+  const acc = st.ans ? Math.round(st.ok / st.ans * 100) : null;
+  const wrTotal = all.reduce((n, [, r]) => n + (r.wr || 0), 0);
+  const stTotal = all.reduce((n, [, r]) => n + (r.st || 0), 0);
+  const accEst = acc !== null ? acc : (stTotal + wrTotal ? Math.round(stTotal / (stTotal + wrTotal) * 100) : null);
+  const byBook = {};
+  BOOKS.forEach(b => {
+    const ws = [...W.values()].filter(x => x.books.includes(b.id));
+    const m = ws.filter(x => isMastered(S.prog[x.k])).length;
+    const touched = ws.filter(x => !!S.prog[x.k]).length;
+    byBook[b.id] = {total: ws.length, mastered: m, touched, rate: ws.length ? Math.round(m / ws.length * 100) : 0};
+  });
+  return {touched: all.length, mastered, learning: learning().length, due: dueNow().length,
+    mine: S.mine.length, ans: st.ans, ok: st.ok, acc: accEst, accMeasured: acc !== null,
+    active7, ans7, byBook, wrTotal, stTotal};
+}
+function aiLevel(p) {
+  const b = p.byBook;
+  const a1 = (b.P3 ? b.P3.mastered : 0) + (b.P4 ? b.P4.mastered : 0) + (b.P5 ? b.P5.mastered : 0);
+  const a2 = (b.KET ? b.KET.mastered : 0) + (b.P6 ? b.P6.mastered : 0);
+  const b1 = b.PET ? b.PET.mastered : 0;
+  let code = 'A1';
+  if (b1 >= 500 && a2 >= 300) code = 'B2';
+  else if (a2 >= 250 || b1 >= 150) code = 'B1';
+  else if (a1 >= 60 || a2 >= 120) code = 'A2';
+  /* Low accuracy holds back a promotion so the estimate does not overstate ability. */
+  if (p.acc !== null && p.acc < 55 && code !== 'A1') code = code === 'B2' ? 'B1' : code === 'B1' ? 'A2' : 'A1';
+  const score = Math.min(100, Math.round(
+    Math.min(30, p.mastered / 2) +
+    Math.min(25, (p.acc === null ? 0 : p.acc) * 0.28) +
+    Math.min(25, a1 * 0.25 + a2 * 0.4 + b1 * 0.55) +
+    Math.min(20, p.active7 * 3)
+  ));
+  return Object.assign({code, score}, LEVEL_META[code]);
+}
+function aiRecommend(p, lv) {
+  const targets = {A1: ['P3', 'P4', 'P5'], A2: ['KET', 'P5', 'P6'], B1: ['PET', 'P6', 'KET'], B2: ['PET', 'P6', 'KET']}[lv.code];
+  const cand = targets.map(id => Object.assign({id}, p.byBook[id])).filter(x => x && x.total > 0);
+  /* Follow the level's book order while it still has plenty to learn. */
+  const pick = cand.find(x => x.total - x.mastered >= 30)
+    || cand.sort((a, b) => (b.total - b.mastered) - (a.total - a.mastered))[0]
+    || {id: 'P5', total: 0, mastered: 0};
+  const book = BOOKS.find(x => x.id === pick.id) || BOOKS[0];
+  /* Recommend the first unlearned group so students progress in order. */
+  let group = null, first = null;
+  BANK.forEach((L, i) => {
+    if (L.book !== pick.id) return;
+    const nw = L.words.filter(([w]) => !S.prog[key(w)]).length;
+    if (!first) first = {id: 'L' + i, name: L.name, nw};
+    if (nw > 0 && !group) group = {id: 'L' + i, name: L.name, nw};
+  });
+  group = group || first;
+  const avg = p.active7 ? Math.round(p.ans7 / p.active7) : 0;
+  let size = avg < 8 ? 5 : avg < 20 ? 10 : avg < 40 ? 15 : 20;
+  if (p.due > 30 && size > 10) size = 10;
+  const rhythm = p.due >= size
+    ? `当前有 ${p.due} 个生词到期，建议先完成到期复习，再按每组 ${size} 个推进「${book.name}」。`
+    : p.due > 0
+      ? `建议先完成 ${p.due} 个到期复习，再学习 ${size} 个新词，并在 5 分钟后完成首次复习。`
+      : `当前无到期复习，建议按每组 ${size} 个学习「${book.name}」新词，并于当日完成首次复习。`;
+  return {bookId: pick.id, bookName: book.name, scope: group ? group.id : 'book:' + pick.id,
+    groupName: group ? group.name : '全部', newCount: pick.total - pick.mastered,
+    size, rhythm, avg};
+}
+function aiComment(p, lv, r) {
+  const lines = [];
+  lines.push(`综合 ${p.touched} 个已接触词条、${p.mastered} 个已掌握词条与复习表现，当前词汇水平评估为 ${lv.code}（${lv.name}），建议以「${lv.next}」为下一阶段目标。`);
+  if (p.acc === null) lines.push('目前答题样本较少，完成几组练习后，评估结果与推荐将更为准确。');
+  else if (p.acc >= 85) lines.push(`答题正确率 ${p.acc}%，基础较为扎实，可适当提高每组新词量，并优先拓展更高阶词库。`);
+  else if (p.acc >= 65) lines.push(`答题正确率 ${p.acc}%，整体表现稳定；建议坚持按时复习，减少因间隔过久造成的遗忘。`);
+  else lines.push(`答题正确率 ${p.acc}%，建议先控制新词量，优先消化生词本中的到期词条，再逐步推进新词。`);
+  if (p.due >= 20) lines.push(`待复习积压 ${p.due} 个，建议今日集中清理到期词条，避免复习队列继续堆积。`);
+  else if (p.due > 0) lines.push(`当前有 ${p.due} 个词条已到复习时间，建议优先完成复习后再学习新词。`);
+  if (p.wrTotal >= 10) lines.push(`累计出现 ${p.wrTotal} 次错误，建议重点查看答错词条的助记与词根解析，对易混词进行对比记忆。`);
+  if (p.active7 <= 1) lines.push('近 7 日学习记录较少，建议设定固定的每日学习时段，以保持复习节奏的连续性。');
+  else lines.push(`近 7 日有 ${p.active7} 天保持学习，节奏良好，建议继续保持复习优先的学习习惯。`);
+  lines.push(`下一步建议：${r.rhythm}`);
+  return lines.join('\n');
+}
+function renderAI() {
+  const p = aiProfile(), lv = aiLevel(p), r = aiRecommend(p, lv);
+  AI_CACHE = {p, lv, r};
+  $('ailevel').innerHTML = `<h3>水平评估</h3>
+    <div class="ai-lv"><div class="lv">${lv.code}</div><div class="meta"><b>${esc(lv.name)}</b><span>${esc(lv.exam)}</span></div></div>
+    <div class="ai-meter" role="progressbar" aria-label="综合水平进度" aria-valuenow="${lv.score}" aria-valuemin="0" aria-valuemax="100"><i style="width:${lv.score}%"></i></div>
+    <div class="ai-kpis">
+      <div class="ai-kpi"><b>${p.touched}</b><span>已接触词条</span></div>
+      <div class="ai-kpi"><b>${p.mastered}</b><span>已掌握词条</span></div>
+      <div class="ai-kpi"><b>${p.acc === null ? '—' : p.acc + '%'}</b><span>${p.accMeasured ? '答题正确率' : '估算正确率'}</span></div>
+      <div class="ai-kpi"><b>${p.active7} / 7 天</b><span>近 7 日活跃</span></div>
+      <div class="ai-kpi"><b>${p.due}</b><span>待复习词条</span></div>
+      <div class="ai-kpi"><b>${p.mine}</b><span>自定义单词</span></div>
+    </div>
+    <p class="note" style="margin:12px 0 0">评估依据：各词库掌握情况、复习阶段、答题正确率与近 7 日活跃度；数据来源于当前账号的学习记录，随练习实时更新。</p>`;
+  $('airecs').innerHTML = `<h3>推荐学习方案</h3>
+    <div class="ai-rec"><h4>推荐词库：<span class="val">${esc(r.bookName)}</span></h4><p>建议从该词库继续推进，尚有 ${r.newCount} 个词条未充分掌握；建议范围：${esc(r.groupName)}。</p></div>
+    <div class="ai-rec"><h4>推荐每组词量：<span class="val">${r.size} 个</span></h4><p>${p.active7 ? `依据近 7 日平均每日 ${r.avg} 题的学习强度` : '依据初始学习强度'}及当前待复习数量综合建议。</p></div>
+    <div class="ai-rec"><h4>复习节奏</h4><p>${esc(r.rhythm)}</p></div>
+    <div class="row"><button class="btn" type="button" data-aiapply="1">应用推荐设置</button><button class="btn alt" type="button" data-aistart="review"${p.due ? '' : ' disabled'}>开始复习</button><button class="btn alt" type="button" data-aistart="learn">学习推荐范围</button></div>
+    <div class="msg" id="aiapplymsg" role="status"></div>`;
+  $('aicomment').textContent = AI_LLM_TEXT || aiComment(p, lv, r);
+  $('aitags').innerHTML = `<span class="chip">${lv.code} · ${esc(lv.name)}</span><span class="chip">目标：${esc(lv.next)}</span><span class="chip">${AI_LLM_TEXT ? '大模型点评' : '内置评估引擎'}</span>`;
+}
+function applyAIRec() {
+  if (!AI_CACHE) return;
+  const r = AI_CACHE.r;
+  S.set.book = r.bookId; S.set.scope = r.scope; S.set.n = r.size;
+  saveL(); buildWords(); renderControls(); renderStats(); show();
+  const m = $('aiapplymsg'); if (m) m.textContent = `已应用推荐：${r.bookName} · ${r.groupName}，每组 ${r.size} 个。`;
+}
+function aiStatus(msg, ok) {
+  const el = $('aistatus'); if (!el) return;
+  el.textContent = msg; el.style.color = ok ? 'var(--ok)' : 'var(--bad)';
+}
+async function generateAIComment() {
+  const base = ($('aibase').value || AI_BASE_DEF).trim();
+  const model = ($('aimodel').value || AI_MODEL_DEF).trim();
+  const token = $('aikey').value.trim() || (loadAI().key || '');
+  saveAI({base, model, key: token});
+  if (!token) { aiStatus('请先填写 API 密钥，或直接使用内置评估评语。', false); return; }
+  if (!/^https?:\/\//i.test(base)) { aiStatus('接口地址须以 http:// 或 https:// 开头。', false); return; }
+  if (!model) { aiStatus('请填写模型名称。', false); return; }
+  if (!AI_CACHE) renderAI();
+  const {p, lv, r} = AI_CACHE;
+  aiStatus('正在生成 AI 点评…', true);
+  const ctrl = new AbortController(), tmo = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const resp = await fetch(base.replace(/\/+$/, '') + '/chat/completions', {
+      method: 'POST', signal: ctrl.signal,
+      headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token},
+      body: JSON.stringify({
+        model, temperature: 0.4, max_tokens: 600,
+        messages: [
+          {role: 'system', content: '你是英语词汇学习顾问。根据学生学习数据，用简体中文给出正式、简洁、可执行的水平评估与学习建议（分 3-5 条，每条不超过 60 字），不要使用表情符号或口语化表达，不要编造数据。'},
+          {role: 'user', content: JSON.stringify({level: lv.code, levelName: lv.name, score: lv.score,
+            touchedWords: p.touched, masteredWords: p.mastered, accuracy: p.acc,
+            dueWords: p.due, wrongCount: p.wrTotal, activeDays7: p.active7,
+            avgQuestionsPerActiveDay: r.avg, customWords: p.mine,
+            bookMastery: p.byBook, recommendedBook: r.bookName, recommendedGroupSize: r.size,
+            recommendedRhythm: r.rhythm})}
+        ]
+      })
+    });
+    clearTimeout(tmo);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    const txt = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!txt || typeof txt !== 'string') throw new Error('返回内容为空');
+    AI_LLM_TEXT = txt.trim();
+    renderAI();
+    aiStatus('已生成大模型点评。', true);
+  } catch (err) {
+    clearTimeout(tmo);
+    $('aicomment').textContent = aiComment(p, lv, r);
+    aiStatus('大模型点评生成失败（' + (err.name === 'AbortError' ? '请求超时' : err.message) + '），已显示内置评估评语。', false);
+  }
+}
+function initAI() {
+  const cfg = loadAI();
+  $('aibase').value = cfg.base || AI_BASE_DEF;
+  $('aimodel').value = cfg.model || AI_MODEL_DEF;
+  $('aikey').value = cfg.key || '';
+  $('aisave').addEventListener('click', () => {
+    saveAI({base: $('aibase').value.trim() || AI_BASE_DEF, model: $('aimodel').value.trim() || AI_MODEL_DEF, key: $('aikey').value.trim()});
+    aiStatus('AI 服务设置已保存在本设备。', true);
+  });
+  $('aigen').addEventListener('click', generateAIComment);
+  $('airefresh').addEventListener('click', () => { AI_LLM_TEXT = ''; renderAI(); aiStatus('已根据最新学习记录重新评估。', true); });
+  $('airecs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.aiapply) applyAIRec();
+    else if (b.dataset.aistart) start(b.dataset.aistart);
+  });
 }
 
 /* ---------- render ---------- */
@@ -9832,15 +10109,15 @@ function renderStats() {
   $('a-due').textContent = d; $('a-new').textContent = newIn(S.set.scope).length;
   const rv = learnedIn(S.set.scope).length;
   $('a-revisit').textContent = rv; $('go-revisit').disabled = !rv;
-  $('a-next').textContent = d ? '个生词到了复习时间' : l ? '个到期 · 下一次复习：' + fmtDue(learning()[0][1].due) : '个生词要复习';
+  $('a-next').textContent = d ? '个生词已到复习时间' : l ? '个已到期 · 下次复习：' + fmtDue(learning()[0][1].due) : '个生词待复习';
   $('go-review').disabled = !d; $('go-review').className = d ? 'btn' : 'btn alt';
   $('t-n').textContent = d; $('t-n').hidden = !d;
 }
 const groupOpts = b => BANK.map((L, i) => L.book === b ? `<option value="L${i}">${esc(L.name)}</option>` : '').join('');
 /* Study panel: groups of the chosen book only. Word bank tab: every book. */
 function scopeOpts(withMine, book) {
-  if (book === 'MINE') return `<option value="mine">全部 我的单词</option>`;
-  const mine = withMine ? `<option value="mine">我的单词</option>` : '';
+  if (book === 'MINE') return `<option value="mine">全部自定义单词</option>`;
+  const mine = withMine ? `<option value="mine">自定义单词</option>` : '';
   if (book) return `<option value="book:${book}">全部 ${esc(BOOKS.find(b => b.id === book).name)}</option>` + groupOpts(book) + mine;
   return `<option value="all">全部单词</option>` + BOOKS.map(b => `<optgroup label="${esc(b.name)}"><option value="book:${b.id}">全部 ${esc(b.name)}</option>${groupOpts(b.id)}</optgroup>`).join('') + mine;
 }
@@ -9852,8 +10129,8 @@ function renderControls() {
   const hasMine = S.mine.length > 0, book = curBook();
   if (book === 'MINE') S.set.scope = 'mine';
   else if (S.set.scope !== 'mine' && bookOf(S.set.scope) !== book) S.set.scope = 'book:' + book;
-  const mineBtn = `<button type="button" class="bk${book === 'MINE' ? ' on' : ''}" data-book="MINE" aria-pressed="${book === 'MINE'}">我的单词<small>${S.mine.length} 词</small></button>`;
-  $('books').innerHTML = BOOKS.map(b => { const cnt = [...W.values()].filter(x => x.books.includes(b.id)).length; const sub = cnt === 0 && b.id === 'S1' ? '待上传' : `${cnt} 词`; return `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(b.name)}<small>${sub}</small></button>`; }).join('') + mineBtn;
+  const mineBtn = `<button type="button" class="bk${book === 'MINE' ? ' on' : ''}" data-book="MINE" aria-pressed="${book === 'MINE'}">自定义单词<small>${S.mine.length} 词</small></button>`;
+  $('books').innerHTML = BOOKS.map(b => { const cnt = [...W.values()].filter(x => x.books.includes(b.id)).length; const sub = cnt === 0 && b.id === 'S1' ? '待录入' : `${cnt} 词`; return `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(b.name)}<small>${sub}</small></button>`; }).join('') + mineBtn;
   $('scope').innerHTML = scopeOpts(hasMine, book); $('scope').value = S.set.scope;
   const bs = $('bscope').value || 'all';
   $('bscope').innerHTML = scopeOpts(hasMine); $('bscope').value = [...$('bscope').options].some(o => o.value === bs) ? bs : 'all';
@@ -9863,22 +10140,22 @@ function renderControls() {
 function renderBook() {
   const l = learning();
   $('book').innerHTML = l.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th>复习进度</th><th>下次复习</th><th></th></tr></thead><tbody>` +
-    l.map(([k, r]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="dots" title="已通过 ${r.st} / 8 次">${INT.map((_, i) => `<i class="${i < r.st ? 'on' : ''}"></i>`).join('')}</div></td><td class="due${r.due <= Date.now() ? ' now' : ''}">${fmtDue(r.due)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button><button class="btn alt sm" data-known="${esc(k)}">我会了</button></div></td></tr>`; }).join('') +
-    `</tbody></table></div>` : `<div class="empty">生词本是空的。学新词时答错或点“不认识”的单词会自动加入这里。</div>`;
+    l.map(([k, r]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="dots" title="已通过 ${r.st} / 8 次">${INT.map((_, i) => `<i class="${i < r.st ? 'on' : ''}"></i>`).join('')}</div></td><td class="due${r.due <= Date.now() ? ' now' : ''}">${fmtDue(r.due)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button><button class="btn alt sm" data-known="${esc(k)}">标记掌握</button></div></td></tr>`; }).join('') +
+    `</tbody></table></div>` : `<div class="empty">生词本为空。学习新词时答错或选择“不认识”的单词将自动加入此处。</div>`;
   const kn = recs().filter(([, r]) => r.s !== 'l');
   $('known-sum').textContent = `已掌握的单词（${kn.length}）`;
   $('known').innerHTML = kn.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th></th></tr></thead><tbody>` +
-    kn.sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).map(([k]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="acts"><button class="btn alt sm" data-relearn="${esc(k)}">加回生词本</button></div></td></tr>`; }).join('') +
-    `</tbody></table></div>` : `<p class="note">还没有。</p>`;
+    kn.sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).map(([k]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="acts"><button class="btn alt sm" data-relearn="${esc(k)}">重新加入生词本</button></div></td></tr>`; }).join('') +
+    `</tbody></table></div>` : `<p class="note">暂无记录。</p>`;
 }
 function renderBank() {
   const sc = $('bscope').value || 'all', q = key($('q').value || '');
   const list = [...W.values()].filter(x => inScope(x, sc) && (!q || x.k.includes(q) || x.zh.includes($('q').value.trim())));
-  $('bankinfo').textContent = `共 ${W.size} 个单词，其中我的单词 ${S.mine.length} 个。${BANK_NOTE}。`;
+  $('bankinfo').textContent = `共 ${W.size} 个单词，其中自定义单词 ${S.mine.length} 个。${BANK_NOTE}。`;
   const st = k => { const r = S.prog[k]; return !r ? '<span class="chip">新词</span>' : r.s === 'l' ? '<span class="chip l">生词本</span>' : '<span class="chip k">已掌握</span>'; };
   $('blist').innerHTML = list.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th>词表</th><th>状态</th><th></th></tr></thead><tbody>` +
     list.map(x => `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td class="note">${esc(x.lists.map(listName).join('、'))}</td><td>${st(x.k)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button>${x.mine ? `<button class="btn alt sm" data-del="${esc(x.k)}">删除</button>` : ''}</div></td></tr>`).join('') +
-    `</tbody></table></div>` : `<div class="empty">没有找到单词。</div>`;
+    `</tbody></table></div>` : `<div class="empty">未找到匹配的单词。</div>`;
 }
 function renderAll() { renderControls(); renderStats(); renderBook(); renderBank(); show(); }
 
@@ -9887,8 +10164,9 @@ function tab(t) {
   cur = t;
   if (t === 'admin' && !isAdmin()) t = 'study';
   cur = t;
-  ['study', 'book', 'bank', 'acct', 'admin'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
+  ['study', 'book', 'ai', 'bank', 'acct', 'admin'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
   if (t === 'book') renderBook();
+  if (t === 'ai') renderAI();
   if (t === 'bank') renderBank();
   if (t === 'acct') renderAcct();
   if (t === 'admin') loadAdmin();
@@ -9898,8 +10176,8 @@ function tab(t) {
 /* ---------- parsing bulk input ---------- */
 function parseLine(s) {
   s = s.trim(); if (!s) return null;
-  let m = s.match(/^([A-Za-z][A-Za-z\s'’\-\.]*?)\s*[,，\t:：|=]\s*(.+)$/);
-  if (!m) m = s.match(/^([A-Za-z][A-Za-z'’\-\s]*?)\s+((?:[a-z]+\.\s*)?[^\x00-\x7F].*)$/);
+  let m = s.match(/^([A-Za-z][A-Za-z0-9\s'’\-\.\/()]*?)\s*[,，\t:：|=]\s*(.+)$/);
+  if (!m) m = s.match(/^([A-Za-z][A-Za-z0-9'’\-\.\/()\s]*?)\s+((?:[a-z]+\.\s*)?[^\x00-\x7F].*)$/);
   if (!m) return null;
   const w = m[1].trim(), rest = m[2].trim();
   const tp = rest.match(/^(.+?)\s*[\t|]\s*(.+)$/);
@@ -9941,10 +10219,10 @@ $('q').addEventListener('input', renderBank);
 $('addf').addEventListener('submit', e => {
   e.preventDefault();
   const w = $('nw').value, z = $('nz').value, tip = $('nt').value;
-  if (!w.trim() || !z.trim()) { $('addmsg').textContent = '请填写英文和中文。'; return; }
-  if (W.has(key(w)) && !S.mine.some(x => key(x.w) === key(w))) { $('addmsg').textContent = `“${w.trim()}”已经在词库里了。`; return; }
+  if (!w.trim() || !z.trim()) { $('addmsg').textContent = '请填写英文单词和中文释义。'; return; }
+  if (W.has(key(w)) && !S.mine.some(x => key(x.w) === key(w))) { $('addmsg').textContent = `“${w.trim()}”已存在于词库中。`; return; }
   if (addMine(w, z, tip)) { $('addmsg').textContent = `已添加：${w.trim()}`; $('nw').value = ''; $('nz').value = ''; $('nt').value = ''; $('nw').focus(); buildWords(); renderAll(); }
-  else $('addmsg').textContent = `“${w.trim()}”已经添加过了。`;
+  else $('addmsg').textContent = `“${w.trim()}”已添加过。`;
 });
 $('bulkbtn').addEventListener('click', () => {
   let ok = 0, dup = 0; const bad = [];
@@ -9955,13 +10233,13 @@ $('bulkbtn').addEventListener('click', () => {
   });
   buildWords(); renderAll();
   $('bulk').value = bad.join('\n');
-  $('bulkmsg').textContent = `添加了 ${ok} 个` + (dup ? `，${dup} 个已存在` : '') + (bad.length ? `，${bad.length} 行看不懂（留在框里，请检查格式）` : '') + '。';
+  $('bulkmsg').textContent = `成功添加 ${ok} 个` + (dup ? `，${dup} 个已存在` : '') + (bad.length ? `，${bad.length} 行格式无法识别（已保留在输入框中，请检查格式）` : '') + '。';
 });
 $('bkcopy').addEventListener('click', async () => {
   const code = JSON.stringify({v: 1, prog: S.prog, mine: S.mine});
   $('bk').value = code;
-  try { await navigator.clipboard.writeText(code); $('bkmsg').textContent = '备份码已复制。'; }
-  catch (e) { $('bk').select(); $('bkmsg').textContent = '备份码在框里，请手动复制。'; }
+  try { await navigator.clipboard.writeText(code); $('bkmsg').textContent = '备份码已复制到剪贴板。'; }
+  catch (e) { $('bk').select(); $('bkmsg').textContent = '备份码已显示在输入框中，请手动复制。'; }
 });
 $('bkload').addEventListener('click', () => {
   try {
@@ -9970,13 +10248,13 @@ $('bkload').addEventListener('click', () => {
     d.mine.forEach(x => { if (x && x.w && x.zh) addMine(String(x.w), String(x.zh), x.tip || ''); });
     buildWords();
     Object.entries(d.prog).forEach(([k, r]) => { if (r && ['l', 'k', 'm'].includes(r.s) && (!S.prog[k] || (S.prog[k].t || 0) < (r.t || 0))) { S.prog[k] = {s: r.s, st: +r.st || 0, due: +r.due || 0, wr: +r.wr || 0, t: +r.t || 0}; dbSet('p_' + enc(k), Object.assign({type: 'p', k}, S.prog[k])); } });
-    saveL(); renderAll(); $('bkmsg').textContent = '已恢复学习记录。';
-  } catch (e) { $('bkmsg').textContent = '备份码不正确，请重新粘贴。'; }
+    saveL(); renderAll(); $('bkmsg').textContent = '学习记录已恢复。';
+  } catch (e) { $('bkmsg').textContent = '备份码格式有误，请核对后重新粘贴。'; }
 });
 document.addEventListener('keydown', e => {
   if (!USER || cur !== 'study' || !Q || (e.target.closest && e.target.closest('input,textarea,select')) || e.ctrlKey || e.metaKey || e.altKey) return;
   const asking = !Q.empty && Q.i < Q.queue.length && Q.cur && !Q.cur.ans;
-  if (asking && ['1', '2', '3'].includes(e.key)) { e.preventDefault(); answer(+e.key - 1); }
+  if (asking && /^[1-9]$/.test(e.key) && +e.key <= Q.cur.opts.length) { e.preventDefault(); answer(+e.key - 1); }
   else if (!asking && Q.cur && Q.cur.ans && (e.key === 'Enter' || e.key === ' ') && Q.i < Q.queue.length) { e.preventDefault(); next(); }
 });
 
@@ -9993,19 +10271,20 @@ $('aforbtn').addEventListener('click', () => showForgot(true));
 $('aforback').addEventListener('click', () => { showForgot(false); setMode('login'); });
 $('ashow').addEventListener('change', e => { $('ap').type = $('ap2').type = e.target.checked ? 'text' : 'password'; });
 $('logout').addEventListener('click', () => {
-  if (isGuest() && !confirm('你现在是游客，退出后学习记录会丢失。\n建议先到“账号”里注册。确定要退出吗？')) return;
+  if (isGuest() && !confirm('当前为游客模式，退出后学习记录将无法保留。\n建议先前往“账号”页注册。确定退出吗？')) return;
   logout();
 });
 $('aguest').addEventListener('click', guestSignIn);
 $('gsgo').addEventListener('click', guestSignup);
 $('gotosignup').addEventListener('click', () => tab('acct'));
 
+initAI();
 buildWords();
 renderAll();
-setInterval(() => { if (!USER) return; renderStats(); if (cur === 'book') renderBook(); if (!Q) show(); }, 30000);
+setInterval(() => { if (!USER) return; renderStats(); if (cur === 'book') renderBook(); if (cur === 'ai') renderAI(); if (!Q) show(); }, 30000);
 if (FIREBASE) {
   $('ap').placeholder = '至少 6 个字符';
-  $('bknote').textContent = '你的学习记录已经自动保存在网上，换电脑或手机时直接登录就可以。备份码只是额外的保险。';
+  $('bknote').textContent = '学习记录已自动云端保存，更换电脑或手机后直接登录即可继续使用。备份码可作为额外的数据备份手段。';
   setMode('login'); lock(true); initCloud();
 } else {
   let s = null;
