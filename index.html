@@ -28,10 +28,26 @@ h1 small{display:block;font-size:17px;font-weight:400;letter-spacing:0;margin-to
 .stats{display:flex;gap:clamp(12px,2.6vw,32px);flex-wrap:wrap}
 .stat b{display:block;font-size:clamp(22px,3.4vw,38px);line-height:1;font-weight:700}
 .stat span{font-size:clamp(12px,1.5vw,14px);white-space:nowrap}
-header nav.in{display:flex;justify-content:flex-start;align-items:end;gap:4px;margin-top:22px;overflow-x:auto}
-nav button{font:inherit;font-size:calc(16px * var(--fs));border:0;background:transparent;color:inherit;padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
+header nav.in{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:end;gap:4px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
+header nav.in::-webkit-scrollbar{display:none}
+nav button{font:inherit;font-size:calc(16px * var(--fs));border:0;background:transparent;color:inherit;padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;white-space:nowrap;flex:none}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 nav .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--bad);color:#fff;font-size:13px;line-height:22px;text-align:center}
+.hwho{padding-top:10px;padding-bottom:8px;font-size:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-hint{margin:8px 0 2px auto;border:2px solid var(--bink);background:var(--bink);color:var(--band);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;line-height:1.4;display:flex;align-items:center;gap:6px;box-shadow:0 3px 10px rgba(0,0,0,.22);white-space:nowrap}
+.nav-hint[hidden]{display:none}
+.nav-hint:hover{transform:translateX(3px)}
+.tinthint{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;margin-bottom:4px;padding:10px 14px;border:2px solid var(--bink);border-radius:12px;background:var(--bink);color:var(--band);font-size:14px;line-height:1.5;font-weight:600}
+.tinthint[hidden]{display:none}
+.tinthint button{border:1.5px solid var(--band);background:var(--band);color:var(--bink);border-radius:8px;padding:5px 12px;font-size:14px;font-weight:700;min-height:34px}
+.help-btn{border:1.5px solid var(--bink);background:color-mix(in srgb,var(--bink) 18%,transparent);color:var(--bink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;min-height:34px;white-space:nowrap}
+.help-btn:hover{background:var(--bink);color:var(--band)}
+header .note{color:var(--bink);opacity:.9}
+.help{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.help .acard{max-width:540px;gap:12px}
+.help .acard h2{margin:0;font-size:clamp(26px,4vw,34px)}
+.help .head{align-items:center;margin-bottom:0}
+.help .rules{gap:10px}
 main{padding-block:clamp(20px,3vw,40px)}
 [hidden]{display:none!important}
 button{font:inherit;cursor:pointer}
@@ -91,6 +107,13 @@ textarea{min-height:120px;resize:vertical;font-family:Lexend,"Noto Sans SC",mono
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px}
 .steps li i{width:28px;height:28px;border-radius:50%;background:var(--band);color:var(--bink);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
 .steps li s{text-decoration:none;height:8px;border-radius:4px;background:var(--acc);opacity:.75}
+.more-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+@media(max-width:880px){.more-grid{grid-template-columns:minmax(0,1fr)}}
+#p-more .steps{gap:12px}
+#p-more .steps li{font-size:16px;min-height:32px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rules li{padding-left:14px;border-left:3px solid var(--acc);font-size:15px;line-height:1.6;color:var(--mut)}
+.rules b{color:var(--ink);font-size:16px}
 h2.sec{font-size:clamp(26px,3.5vw,36px);line-height:1.05;margin:0 0 6px}
 .sub{color:var(--mut);margin:0 0 20px;max-width:70ch}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
@@ -119,7 +142,8 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .rank{background:var(--ink);color:var(--band);border-radius:999px;padding:3px 12px;margin-right:10px;font-size:14px;font-weight:700}
 .rank b{font-size:16px}
 .who b{max-width:12em;overflow:hidden;text-overflow:ellipsis}
-nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;text-underline-offset:3px}
+.who button{border:1.5px solid var(--bink);background:var(--bink);color:var(--band);border-radius:10px;padding:7px 12px;text-decoration:none;font-size:14px;font-weight:700}
+.who button:hover{opacity:.9}
 .auth{position:fixed;inset:0;z-index:50;background:var(--band);display:grid;place-items:center;padding:16px;overflow-y:auto}
 .acard{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);padding:clamp(20px,4vw,36px);width:min(440px,100%);display:grid;gap:14px}
 .acard h2{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0}
@@ -404,16 +428,27 @@ body{letter-spacing:var(--ls)}
       <div class="stat"><b id="s-daily">—</b><span>今日使用</span></div>
     </div>
   </div>
-  <nav class="in" role="tablist">
-    <button id="t-study" role="tab" aria-selected="true" data-tab="study">学习</button>
-    <button id="t-book" role="tab" aria-selected="false" data-tab="book">生词本<span class="n" id="t-n" hidden>0</span></button>
-    <button id="t-ai" role="tab" aria-selected="false" data-tab="ai">AI 水平推荐</button>
-    <button id="t-style" role="tab" aria-selected="false" data-tab="style">个性化装扮<span class="skin-chip" id="style-badge" hidden>已解锁</span></button>
-    <button id="t-bank" role="tab" aria-selected="false" data-tab="bank">词库 · 添加单词</button>
-    <button id="t-acct" role="tab" aria-selected="false" data-tab="acct" hidden>账号</button>
-    <button id="t-admin" role="tab" aria-selected="false" data-tab="admin" hidden>老师后台</button>
+  <div class="nav-wrap" id="navwrap">
+    <nav class="in" role="tablist" aria-label="应用选项">
+      <button id="t-study" role="tab" aria-selected="true" data-tab="study">学习</button>
+      <button id="t-book" role="tab" aria-selected="false" data-tab="book">生词本<span class="n" id="t-n" hidden>0</span></button>
+      <button id="t-ai" role="tab" aria-selected="false" data-tab="ai">AI 水平推荐</button>
+      <button id="t-style" role="tab" aria-selected="false" data-tab="style">个性化装扮<span class="skin-chip" id="style-badge" hidden>已解锁</span></button>
+      <button id="t-bank" role="tab" aria-selected="false" data-tab="bank">词库 · 添加单词</button>
+      <button id="t-acct" role="tab" aria-selected="false" data-tab="acct" hidden>账号</button>
+      <button id="t-admin" role="tab" aria-selected="false" data-tab="admin" hidden>老师后台</button>
+      <button id="t-more" role="tab" aria-selected="false" data-tab="more">更多</button>
+    </nav>
+    <button class="nav-hint" id="navhint" type="button" aria-label="左右滑动查看更多菜单" hidden><b aria-hidden="true">→</b> 滑动更多</button>
+  </div>
+  <div class="in tinthint" id="tinthint" hidden>
+    <span>提示：顶部选项栏可左右滑动，切换学习、生词本、AI 推荐、装扮、词库与更多；点「使用帮助」查看说明。</span>
+    <button id="tinthint-ok" type="button">知道了</button>
+  </div>
+  <div class="in hwho">
+    <button class="help-btn" id="help-btn" type="button">? 使用帮助</button>
     <div class="who"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span><span>当前用户：</span><b id="who"></b><button id="logout" type="button">退出登录</button></div>
-  </nav>
+  </div>
 </header>
 <div class="guestbar" id="guestbar" hidden><span>当前为<b>游客</b>模式：学习记录仅保存在本浏览器中，退出后将无法保留。注册账号后可长期保存学习进度。</span><button class="btn" type="button" id="gotosignup" style="min-height:36px;padding:6px 14px">注册账号</button></div>
 
@@ -436,11 +471,6 @@ body{letter-spacing:var(--ls)}
           <label class="f">每组单词数<select id="size"><option>5</option><option>10</option><option>15</option><option>20</option><option>100</option></select></label>
         </div>
         <label class="chk"><input type="checkbox" id="auto"> 显示单词时自动朗读</label>
-      </div>
-      <div class="panel">
-        <h3>艾宾浩斯复习时间表</h3>
-        <p class="note" style="margin:0 0 12px">答错或选择“不认识”的单词将加入生词本。复习答对后进入下一阶段，答错则从第 1 阶段重新开始；累计通过 8 次复习即视为掌握。</p>
-        <ol class="steps" id="steps"></ol>
       </div>
     </aside>
   </div>
@@ -583,6 +613,28 @@ body{letter-spacing:var(--ls)}
   <div id="addetail"></div>
 </section>
 
+<section id="p-more" role="tabpanel" hidden>
+  <div class="head">
+    <div><h2 class="sec">更多</h2><p class="sub" style="margin:0">复习安排与学习说明。</p></div>
+  </div>
+  <div class="more-grid">
+    <div class="panel">
+      <h3>艾宾浩斯复习时间表</h3>
+      <p class="note" style="margin:0 0 16px">答错或选择“不认识”的单词将加入生词本。复习答对后进入下一阶段，答错则从第 1 阶段重新开始；累计通过 8 次复习即视为掌握。</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="panel">
+      <h3>复习规则</h3>
+      <ul class="rules">
+        <li><b>加入生词本：</b>学习新词时答错或选择“不认识”，单词会按时间表分批安排复习。</li>
+        <li><b>答对前进：</b>复习答对后进入下一阶段，生词本中的绿点表示已通过的复习次数。</li>
+        <li><b>答错重来：</b>复习答错则从第 1 阶段重新开始；累计通过 8 次即视为已掌握。</li>
+        <li><b>补充练习：</b>生词本中的“全部练习”为补充练习，不影响既定复习计划。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 </div>
 </main>
 
@@ -627,6 +679,22 @@ body{letter-spacing:var(--ls)}
       <button class="btn alt" type="button" id="aguest">以游客身份使用</button>
     </div>
     <p class="note" id="anote">账号信息仅保存在本设备的浏览器中。在公用设备上使用完毕后，请点击“退出登录”。密码遗忘无法找回，可重新注册新账号。</p>
+  </div>
+</div>
+
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="help-h" hidden>
+  <div class="acard">
+    <div class="head"><h2 id="help-h">使用帮助</h2><button class="btn alt sm" id="help-close" type="button">关闭</button></div>
+    <p class="sub" style="margin:0">顶部这一行是功能菜单，屏幕较窄时可左右滑动，点选即可切换。</p>
+    <ul class="rules">
+      <li><b>学习：</b>选择对应的中文释义开始学习；答错或点“不认识”的单词会自动进入生词本，按遗忘曲线安排复习。</li>
+      <li><b>生词本：</b>查看待复习单词；“复习到期单词”按计划复习，“全部练习”为补充练习。</li>
+      <li><b>AI 水平推荐：</b>根据答题记录评估词汇水平，推荐词库、每组词量与复习节奏。</li>
+      <li><b>个性化装扮：</b>累计学满 100 个单词或输入邀请码即可解锁主题配色与样式；连续学习每满 20 天解锁更多高级定制。</li>
+      <li><b>词库 · 添加单词：</b>添加或批量导入自定义单词，也可复制、恢复备份码。</li>
+      <li><b>更多：</b>查看艾宾浩斯复习时间表与复习规则。</li>
+    </ul>
+    <button class="btn" id="help-ok" type="button">知道了</button>
   </div>
 </div>
 
@@ -8983,6 +9051,7 @@ function setMode(m) {
 }
 function lock(on) {
   $('auth').hidden = !on;
+  if (on) closeHelp();
   document.querySelector('header').inert = on; document.querySelector('main').inert = on;
   if (on) setTimeout(() => ($('au').value ? $('ap') : $('au')).focus(), 0);
 }
@@ -10765,7 +10834,7 @@ function tab(t) {
   cur = t;
   if (t === 'admin' && !isAdmin()) t = 'study';
   cur = t;
-  ['study', 'book', 'ai', 'style', 'bank', 'acct', 'admin'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
+  ['study', 'book', 'ai', 'style', 'bank', 'acct', 'admin', 'more'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
   if (t === 'book') renderBook();
   if (t === 'ai') renderAI();
   if (t === 'style') renderStyle();
@@ -10773,6 +10842,32 @@ function tab(t) {
   if (t === 'acct') renderAcct();
   if (t === 'admin') loadAdmin();
   if (t === 'study' && Q && Q.i >= Q.queue.length) { /* keep summary */ }
+  updateNavHint();
+}
+
+/* ---------- 菜单引导：横向滑动提示与首次使用帮助 ---------- */
+const navEl = document.querySelector('header nav');
+const navHint = $('navhint');
+function updateNavHint() {
+  const max = Math.max(0, navEl.scrollWidth - navEl.clientWidth);
+  navHint.hidden = max <= 8 || navEl.scrollLeft >= max - 8;
+}
+function closeHelp() { $('help').hidden = true; }
+function openHelp() { $('help').hidden = false; $('help-close').focus(); }
+navEl.addEventListener('scroll', updateNavHint, {passive: true});
+window.addEventListener('resize', updateNavHint);
+navHint.addEventListener('click', () => navEl.scrollBy({left: Math.max(navEl.clientWidth * .7, 220), behavior: 'smooth'}));
+$('help-btn').addEventListener('click', openHelp);
+$('help-close').addEventListener('click', closeHelp);
+$('help-ok').addEventListener('click', closeHelp);
+$('help').addEventListener('click', e => { if (e.target === $('help')) closeHelp(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('help').hidden) closeHelp(); });
+$('tinthint-ok').addEventListener('click', () => { $('tinthint').hidden = true; try { localStorage.setItem(LK + ':hint', '1'); } catch (e) {} });
+function initHint() {
+  let seen = false;
+  try { seen = localStorage.getItem(LK + ':hint') === '1'; } catch (e) {}
+  $('tinthint').hidden = seen;
+  updateNavHint();
 }
 
 /* ---------- parsing bulk input ---------- */
@@ -10787,7 +10882,7 @@ function parseLine(s) {
 }
 
 /* ---------- events ---------- */
-document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab); });
+document.querySelector('header nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab); });
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.dtab) { DTAB = t.dataset.dtab; if (Q && Q.cur && Q.cur.ans && !Q.cur.ans.ok) { const it = Q.queue[Q.i], x = W.get(it.k); $('card').innerHTML = renderDetailCard(x, Q.cur.ans, it); } return; }
@@ -10889,6 +10984,7 @@ initAI();
 initStyle();
 buildWords();
 renderAll();
+initHint();
 setInterval(() => { if (!USER) return; renderStats(); if (cur === 'book') renderBook(); if (cur === 'ai') renderAI(); if (!Q) show(); }, 30000);
 if (FIREBASE) {
   $('ap').placeholder = '至少 6 个字符';
