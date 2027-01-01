@@ -43,6 +43,18 @@ nav .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-
 .help-btn{border:1.5px solid var(--bink);background:color-mix(in srgb,var(--bink) 18%,transparent);color:var(--bink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;min-height:34px;white-space:nowrap}
 .help-btn:hover{background:var(--bink);color:var(--band)}
 header .note{color:var(--bink);opacity:.9}
+.profile{max-width:520px;display:grid;gap:12px}
+.profile-row{display:flex;align-items:center;gap:16px}
+.avatar{width:84px;height:84px;border-radius:50%;border:2px solid var(--ink);background:var(--band);color:var(--bink);display:grid;place-items:center;font-size:34px;font-weight:700;flex:none;overflow:hidden;box-shadow:0 3px 0 var(--line)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-info{display:grid;gap:4px;min-width:0}
+.profile-name{font-size:22px;font-weight:700;overflow-wrap:anywhere}
+.profile-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.profile-meta .note{color:var(--mut)}
+.avatar-creator{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.avatar-colors{display:flex;gap:8px;flex-wrap:wrap}
+.avatar-colors button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.avatar-colors button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--acc)}
 .help{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;overflow-y:auto}
 .help .acard{max-width:540px;gap:12px}
 .help .acard h2{margin:0;font-size:clamp(26px,4vw,34px)}
@@ -138,12 +150,8 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .bank2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(16px,3vw,32px);align-items:start}
 @media(max-width:880px){.bank2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mut);font-weight:400;font-size:13px}.stack td:empty{display:none}.acts{justify-content:flex-start}}
-.who{margin-left:auto;display:flex;align-items:center;gap:2px;padding-left:12px;white-space:nowrap;font-size:15px;flex-wrap:wrap;justify-content:flex-end}
-.rank{background:var(--ink);color:var(--band);border-radius:999px;padding:3px 12px;margin-right:10px;font-size:14px;font-weight:700}
-.rank b{font-size:16px}
-.who b{max-width:12em;overflow:hidden;text-overflow:ellipsis}
-.who button{border:1.5px solid var(--bink);background:var(--bink);color:var(--band);border-radius:10px;padding:7px 12px;text-decoration:none;font-size:14px;font-weight:700}
-.who button:hover{opacity:.9}
+.rank{background:var(--ink);color:var(--band);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.rank b{font-size:15px}
 .auth{position:fixed;inset:0;z-index:50;background:var(--band);display:grid;place-items:center;padding:16px;overflow-y:auto}
 .acard{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);padding:clamp(20px,4vw,36px);width:min(440px,100%);display:grid;gap:14px}
 .acard h2{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0}
@@ -447,7 +455,6 @@ body{letter-spacing:var(--ls)}
   </div>
   <div class="in hwho">
     <button class="help-btn" id="help-btn" type="button">? 使用帮助</button>
-    <div class="who"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span><span>当前用户：</span><b id="who"></b><button id="logout" type="button">退出登录</button></div>
   </div>
 </header>
 <div class="guestbar" id="guestbar" hidden><span>当前为<b>游客</b>模式：学习记录仅保存在本浏览器中，退出后将无法保留。注册账号后可长期保存学习进度。</span><button class="btn" type="button" id="gotosignup" style="min-height:36px;padding:6px 14px">注册账号</button></div>
@@ -577,6 +584,32 @@ body{letter-spacing:var(--ls)}
 
 <section id="p-acct" role="tabpanel" hidden>
   <h2 class="sec">我的账号</h2>
+  <div class="panel profile" id="profile">
+    <div class="profile-row">
+      <div class="avatar" id="avatar" role="img" aria-label="用户头像"></div>
+      <div class="profile-info">
+        <div class="profile-name" id="who"></div>
+        <div class="profile-meta"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span></div>
+        <div class="msg" id="avatarmsg" role="status" style="margin-top:2px"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:4px">
+      <label class="btn alt sm" for="avatarfile">上传图片作头像</label>
+      <input type="file" id="avatarfile" accept="image/*" hidden>
+      <button class="btn alt sm" id="avatar-gen" type="button">创建字母头像</button>
+      <button class="btn alt sm" id="avatar-reset" type="button">恢复默认</button>
+      <button class="btn alt sm" id="logout" type="button">退出登录</button>
+    </div>
+    <div class="avatar-creator" id="avatar-creator" hidden>
+      <p class="note" style="margin:0">选择底色并填写显示文字，即可创建专属头像。</p>
+      <div class="avatar-colors" id="avatar-colors" role="group" aria-label="头像底色"></div>
+      <div class="fl">
+        <label class="f">头像底色<input type="color" id="avatar-bg" value="#1f6feb"></label>
+        <label class="f">显示文字（1-2 个字）<input type="text" id="avatar-text" maxlength="2" autocomplete="off" placeholder="如：J 或 小明"></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn sm" id="avatar-save" type="button">保存头像</button></div>
+    </div>
+  </div>
   <div class="panel" style="max-width:520px;display:grid;gap:12px">
     <div id="guestbox" style="display:grid;gap:10px" hidden>
       <h3 style="margin:0">注册账号</h3>
@@ -8739,7 +8772,13 @@ const streakTier = () => Math.min(STREAK_MAX_TIER, Math.floor(streakDays() / STR
 function freshPref() {
   return {unlocked: false, via: '', theme: 'classic', accent: '', band: '',
     radius: 'soft', font: 'default', size: 'md', density: 'comfortable',
-    pattern: 'none', shadow: 'solid', motion: 'full', codes: [], advTier: 0, adv: freshAdv(), t: 0};
+    pattern: 'none', shadow: 'solid', motion: 'full', codes: [], advTier: 0, adv: freshAdv(), avatar: null, t: 0};
+}
+function cleanAvatar(a) {
+  if (!a || typeof a !== 'object') return null;
+  if (a.type === 'img' && typeof a.data === 'string' && a.data.length < 220000 && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a.data)) return {type: 'img', data: a.data};
+  if (a.type === 'letter' && /^#[0-9a-fA-F]{6}$/.test(a.bg || '') && typeof a.text === 'string') return {type: 'letter', bg: a.bg, text: a.text.slice(0, 2)};
+  return null;
 }
 function cleanPref(p) {
   const d = freshPref();
@@ -8761,6 +8800,7 @@ function cleanPref(p) {
     codes: Array.isArray(p.codes) ? p.codes.filter(x => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x)) : [],
     advTier: Math.max(0, Math.min(STREAK_MAX_TIER, +p.advTier || 0)),
     adv: cleanAdv(p.adv),
+    avatar: cleanAvatar(p.avatar),
     t: +p.t || 0
   };
 }
@@ -8806,6 +8846,7 @@ function applyPref(raw) {
   if (tag) tag.textContent = (can('brand') && a.tagline.trim()) ? a.tagline.trim() : 'Vocabulary trainer · 选择对应的中文释义';
   const badge = $('style-badge');
   if (badge) { badge.hidden = !p.unlocked; badge.textContent = tier > 0 ? '已解锁 · Lv.' + tier : '已解锁'; }
+  renderAvatar();
 }
 function setPref(patch, rerender = true) {
   if (!USER) return;
@@ -9414,7 +9455,96 @@ async function oauthSignIn(key) {
   finally { b.disabled = false; }
 }
 
+/* ---------- 账号头像：上传图片或创建字母头像（随个人偏好云端同步） ---------- */
+const AVATAR_COLORS = ['#1f6feb', '#237a4b', '#e8682c', '#6c4fd6', '#d94f83', '#0f766e', '#b45309', '#334155'];
+function avatarColor(s) {
+  let h = 0;
+  for (const ch of String(s || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
+}
+function avatarInitial() { return [...(USER || '游客').trim()][0] || 'U'; }
+function drawAvatar(av) {
+  const el = $('avatar');
+  if (!el) return;
+  const name = USER || '游客';
+  el.textContent = '';
+  el.style.background = '';
+  el.style.color = '';
+  if (av && av.type === 'img') {
+    const img = document.createElement('img');
+    img.src = av.data; img.alt = name + ' 的头像'; img.width = 84; img.height = 84;
+    el.appendChild(img);
+    el.setAttribute('aria-label', name + ' 的头像');
+    return;
+  }
+  const bg = av && av.type === 'letter' ? av.bg : avatarColor(name);
+  const txt = av && av.type === 'letter' && av.text ? av.text : avatarInitial();
+  el.style.background = bg;
+  el.style.color = contrastInk(bg);
+  el.textContent = txt;
+  el.setAttribute('aria-label', name + ' 的头像');
+}
+function renderAvatar() { drawAvatar(S.pref && S.pref.avatar); }
+function previewAvatar() {
+  const bg = $('avatar-bg').value || avatarColor(USER);
+  const txt = $('avatar-text').value.trim().slice(0, 2) || avatarInitial();
+  drawAvatar({type: 'letter', bg, text: txt});
+  document.querySelectorAll('#avatar-colors button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bg === bg)));
+}
+function initAvatar() {
+  $('avatar-colors').innerHTML = AVATAR_COLORS.map(c => `<button type="button" data-bg="${c}" style="background:${c}" aria-label="头像底色 ${c}" aria-pressed="false"></button>`).join('');
+  $('avatar-colors').addEventListener('click', e => {
+    const b = e.target.closest('button[data-bg]'); if (!b) return;
+    $('avatar-bg').value = b.dataset.bg; previewAvatar();
+  });
+  $('avatar-gen').addEventListener('click', () => {
+    const box = $('avatar-creator'); box.hidden = !box.hidden;
+    if (!box.hidden) {
+      const av = S.pref && S.pref.avatar;
+      $('avatar-bg').value = av && av.type === 'letter' ? av.bg : avatarColor(USER);
+      $('avatar-text').value = av && av.type === 'letter' ? av.text : avatarInitial();
+      $('avatarmsg').textContent = '';
+      previewAvatar();
+    } else renderAvatar();
+  });
+  $('avatar-bg').addEventListener('input', previewAvatar);
+  $('avatar-text').addEventListener('input', previewAvatar);
+  $('avatar-save').addEventListener('click', () => {
+    const bg = $('avatar-bg').value, text = $('avatar-text').value.trim().slice(0, 2) || avatarInitial();
+    setPref({avatar: {type: 'letter', bg, text}}, false);
+    renderAvatar(); $('avatarmsg').textContent = '头像已保存。';
+  });
+  $('avatar-reset').addEventListener('click', () => {
+    $('avatar-creator').hidden = true;
+    setPref({avatar: null}, false);
+    renderAvatar(); $('avatarmsg').textContent = '已恢复默认头像。';
+  });
+  $('avatarfile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (!f.type.startsWith('image/')) { $('avatarmsg').textContent = '请选择图片文件。'; return; }
+    const rd = new FileReader();
+    rd.onerror = () => { $('avatarmsg').textContent = '读取图片失败，请重试。'; };
+    rd.onload = () => {
+      const img = new Image();
+      img.onerror = () => { $('avatarmsg').textContent = '图片格式无法识别。'; };
+      img.onload = () => {
+        const side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+        const cv = document.createElement('canvas'); cv.width = cv.height = 240;
+        cv.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, 240, 240);
+        const data = cv.toDataURL('image/jpeg', .82);
+        if (data.length > 210000) { $('avatarmsg').textContent = '图片过大，请换一张较小的图片。'; return; }
+        setPref({avatar: {type: 'img', data}}, false);
+        $('avatar-creator').hidden = true;
+        renderAvatar(); $('avatarmsg').textContent = '头像已更新。';
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+}
 function renderAcct() {
+  renderAvatar();
   const u = CLOUD && CLOUD.auth.currentUser;
   Object.values(OAUTH).forEach(o => {
     const info = u && u.providerData.find(d => d.providerId === o.id);
@@ -10984,6 +11114,7 @@ initAI();
 initStyle();
 buildWords();
 renderAll();
+initAvatar();
 initHint();
 setInterval(() => { if (!USER) return; renderStats(); if (cur === 'book') renderBook(); if (cur === 'ai') renderAI(); if (!Q) show(); }, 30000);
 if (FIREBASE) {
