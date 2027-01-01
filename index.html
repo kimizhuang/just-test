@@ -60,6 +60,7 @@ header .note{color:var(--bink);opacity:.9}
 .help .acard h2{margin:0;font-size:clamp(26px,4vw,34px)}
 .help .head{align-items:center;margin-bottom:0}
 .help .rules{gap:10px}
+.reg-lang{display:grid;gap:6px;padding:8px 10px;border:1.5px dashed var(--line);border-radius:12px}
 main{padding-block:clamp(20px,3vw,40px)}
 [hidden]{display:none!important}
 button{font:inherit;cursor:pointer}
@@ -423,41 +424,41 @@ body{letter-spacing:var(--ls)}
 <header class="band">
   <div class="in">
     <div>
-      <h1><span class="brand-title">背单词</span><span class="nw">新加坡名一教育</span></h1>
+      <h1><span class="brand-title" data-i18n="背单词">背单词</span><span class="nw" data-i18n="新加坡名一教育">新加坡名一教育</span></h1>
       <p class="contact">WeChat 282460345 or xie1987920106. 169A Thomson Road, Goldhill Shopping Center, S307621.</p>
-      <p class="tag">Vocabulary trainer · 选择对应的中文释义</p>
+      <p class="tag" data-i18n="Vocabulary trainer · 选择对应的中文释义">Vocabulary trainer · 选择对应的中文释义</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="s-due">0</b><span>待复习</span></div>
-      <div class="stat"><b id="s-learn">0</b><span>生词本</span></div>
-      <div class="stat"><b id="s-known">0</b><span>已掌握</span></div>
-      <div class="stat"><b id="s-new">0</b><span>未学新词</span></div>
-      <div class="stat"><b id="s-streak">0</b><span>连续学习天数</span></div>
-      <div class="stat"><b id="s-daily">—</b><span>今日使用</span></div>
+      <div class="stat"><b id="s-due">0</b> <span data-i18n="待复习">待复习</span></div>
+      <div class="stat"><b id="s-learn">0</b> <span data-i18n="生词本">生词本</span></div>
+      <div class="stat"><b id="s-known">0</b> <span data-i18n="已掌握">已掌握</span></div>
+      <div class="stat"><b id="s-new">0</b> <span data-i18n="未学新词">未学新词</span></div>
+      <div class="stat"><b id="s-streak">0</b> <span data-i18n="连续学习天数">连续学习天数</span></div>
+      <div class="stat"><b id="s-daily">—</b> <span data-i18n="今日使用">今日使用</span></div>
     </div>
   </div>
   <div class="nav-wrap" id="navwrap">
-    <nav class="in" role="tablist" aria-label="应用选项">
-      <button id="t-study" role="tab" aria-selected="true" data-tab="study">学习</button>
-      <button id="t-book" role="tab" aria-selected="false" data-tab="book">生词本<span class="n" id="t-n" hidden>0</span></button>
-      <button id="t-ai" role="tab" aria-selected="false" data-tab="ai">AI 水平推荐</button>
-      <button id="t-style" role="tab" aria-selected="false" data-tab="style">个性化装扮<span class="skin-chip" id="style-badge" hidden>已解锁</span></button>
-      <button id="t-bank" role="tab" aria-selected="false" data-tab="bank">词库 · 添加单词</button>
-      <button id="t-acct" role="tab" aria-selected="false" data-tab="acct" hidden>账号</button>
-      <button id="t-admin" role="tab" aria-selected="false" data-tab="admin" hidden>老师后台</button>
-      <button id="t-more" role="tab" aria-selected="false" data-tab="more">更多</button>
+    <nav class="in" role="tablist" aria-label="应用选项" data-i18n-aria="应用选项">
+      <button id="t-study" role="tab" aria-selected="true" data-tab="study" data-i18n="学习">学习</button>
+      <button id="t-book" role="tab" aria-selected="false" data-tab="book"><span data-i18n="生词本">生词本</span><span class="n" id="t-n" hidden>0</span></button>
+      <button id="t-ai" role="tab" aria-selected="false" data-tab="ai" data-i18n="AI 水平推荐">AI 水平推荐</button>
+      <button id="t-style" role="tab" aria-selected="false" data-tab="style"><span data-i18n="个性化装扮">个性化装扮</span><span class="skin-chip" id="style-badge" hidden data-i18n="已解锁">已解锁</span></button>
+      <button id="t-bank" role="tab" aria-selected="false" data-tab="bank" data-i18n="词库 · 添加单词">词库 · 添加单词</button>
+      <button id="t-acct" role="tab" aria-selected="false" data-tab="acct" hidden data-i18n="账号">账号</button>
+      <button id="t-admin" role="tab" aria-selected="false" data-tab="admin" hidden data-i18n="老师后台">老师后台</button>
+      <button id="t-more" role="tab" aria-selected="false" data-tab="more" data-i18n="更多">更多</button>
     </nav>
-    <button class="nav-hint" id="navhint" type="button" aria-label="左右滑动查看更多菜单" hidden><b aria-hidden="true">→</b> 滑动更多</button>
+    <button class="nav-hint" id="navhint" type="button" aria-label="左右滑动查看更多菜单" data-i18n-aria="左右滑动查看更多菜单" hidden><b aria-hidden="true">→</b> <span data-i18n="滑动更多">滑动更多</span></button>
   </div>
   <div class="in tinthint" id="tinthint" hidden>
-    <span>提示：顶部选项栏可左右滑动，切换学习、生词本、AI 推荐、装扮、词库与更多；点「使用帮助」查看说明。</span>
-    <button id="tinthint-ok" type="button">知道了</button>
+    <span data-i18n="提示：顶部选项栏可左右滑动，切换学习、生词本、AI 推荐、装扮、词库与更多；点「使用帮助」查看说明。">提示：顶部选项栏可左右滑动，切换学习、生词本、AI 推荐、装扮、词库与更多；点「使用帮助」查看说明。</span>
+    <button id="tinthint-ok" type="button" data-i18n="知道了">知道了</button>
   </div>
   <div class="in hwho">
-    <button class="help-btn" id="help-btn" type="button">? 使用帮助</button>
+    <button class="help-btn" id="help-btn" type="button" data-i18n="? 使用帮助">? 使用帮助</button>
   </div>
 </header>
-<div class="guestbar" id="guestbar" hidden><span>当前为<b>游客</b>模式：学习记录仅保存在本浏览器中，退出后将无法保留。注册账号后可长期保存学习进度。</span><button class="btn" type="button" id="gotosignup" style="min-height:36px;padding:6px 14px">注册账号</button></div>
+<div class="guestbar" id="guestbar" hidden><span>当前为<b data-i18n="游客">游客</b>模式：学习记录仅保存在本浏览器中，退出后将无法保留。注册账号后可长期保存学习进度。</span><button class="btn" type="button" id="gotosignup" style="min-height:36px;padding:6px 14px" data-i18n="注册账号">注册账号</button></div>
 
 <main class="band">
 <div class="in">
@@ -467,17 +468,17 @@ body{letter-spacing:var(--ls)}
     <div class="card" id="card" aria-live="polite"></div>
     <aside>
       <div class="panel">
-        <h3>今天的任务</h3>
-        <div class="task"><div><b id="a-due">0</b><span id="a-next">个生词已到复习时间</span></div><button class="btn" id="go-review">开始复习</button></div>
-        <div class="task"><div><b id="a-new">0</b><span>个新词尚未学习</span></div><button class="btn alt" id="go-learn">学习新词</button></div>
-        <div class="task"><div><b id="a-revisit">0</b><span>个已学或已掌握词汇可重温</span></div><button class="btn alt" id="go-revisit">重温词汇</button></div>
-        <h3 style="margin-top:16px">选择词库</h3>
-        <div class="books" id="books" role="group" aria-label="选择词库"></div>
+        <h3 data-i18n="今天的任务">今天的任务</h3>
+        <div class="task"><div><b id="a-due">0</b><span id="a-next" data-i18n="个生词已到复习时间">个生词已到复习时间</span></div><button class="btn" id="go-review" data-i18n="开始复习">开始复习</button></div>
+        <div class="task"><div><b id="a-new">0</b> <span data-i18n="个新词尚未学习">个新词尚未学习</span></div><button class="btn alt" id="go-learn" data-i18n="学习新词">学习新词</button></div>
+        <div class="task"><div><b id="a-revisit">0</b> <span data-i18n="个已学或已掌握词汇可重温">个已学或已掌握词汇可重温</span></div><button class="btn alt" id="go-revisit" data-i18n="重温词汇">重温词汇</button></div>
+        <h3 style="margin-top:16px" data-i18n="选择词库">选择词库</h3>
+        <div class="books" id="books" role="group" aria-label="选择词库" data-i18n-aria="选择词库"></div>
         <div class="fl" style="margin-top:12px">
-          <label class="f">学习范围<select id="scope"></select></label>
-          <label class="f">每组单词数<select id="size"><option>5</option><option>10</option><option>15</option><option>20</option><option>100</option></select></label>
+          <label class="f"><span data-i18n="学习范围">学习范围</span><select id="scope"></select></label>
+          <label class="f"><span data-i18n="每组单词数">每组单词数</span><select id="size"><option>5</option><option>10</option><option>15</option><option>20</option><option>100</option></select></label>
         </div>
-        <label class="chk"><input type="checkbox" id="auto"> 显示单词时自动朗读</label>
+        <label class="chk"><input type="checkbox" id="auto"> <span data-i18n="显示单词时自动朗读">显示单词时自动朗读</span></label>
       </div>
     </aside>
   </div>
@@ -485,39 +486,39 @@ body{letter-spacing:var(--ls)}
 
 <section id="p-book" role="tabpanel" hidden>
   <div class="head">
-    <div><h2 class="sec">生词本</h2><p class="sub" style="margin:0">不熟悉的单词将依据遗忘曲线安排复习。绿点表示已通过的复习次数。</p></div>
-    <div class="row" style="margin:0"><button class="btn" id="b-review">复习到期单词</button><button class="btn alt" id="b-practice">全部练习</button></div>
+    <div><h2 class="sec" data-i18n="生词本">生词本</h2><p class="sub" style="margin:0" data-i18n="不熟悉的单词将依据遗忘曲线安排复习。绿点表示已通过的复习次数。">不熟悉的单词将依据遗忘曲线安排复习。绿点表示已通过的复习次数。</p></div>
+    <div class="row" style="margin:0"><button class="btn" id="b-review" data-i18n="复习到期单词">复习到期单词</button><button class="btn alt" id="b-practice" data-i18n="全部练习">全部练习</button></div>
   </div>
-  <p class="note" style="margin-top:0">“全部练习”为补充练习，不影响既定复习计划。</p>
+  <p class="note" style="margin-top:0" data-i18n="“全部练习”为补充练习，不影响既定复习计划。">“全部练习”为补充练习，不影响既定复习计划。</p>
   <div id="book"></div>
-  <details id="known-wrap"><summary id="known-sum">已掌握的单词</summary><div id="known"></div></details>
+  <details id="known-wrap"><summary id="known-sum" data-i18n="已掌握的单词">已掌握的单词</summary><div id="known"></div></details>
 </section>
 
 <section id="p-ai" role="tabpanel" hidden>
   <div class="head">
-    <div><h2 class="sec">AI 学习顾问</h2><p class="sub" style="margin:0">依据学习记录评估当前词汇水平，并推荐词库、每组词量与复习节奏。</p></div>
-    <button class="btn alt" id="airefresh" type="button">重新评估</button>
+    <div><h2 class="sec" data-i18n="AI 学习顾问">AI 学习顾问</h2><p class="sub" style="margin:0" data-i18n="依据学习记录评估当前词汇水平，并推荐词库、每组词量与复习节奏。">依据学习记录评估当前词汇水平，并推荐词库、每组词量与复习节奏。</p></div>
+    <button class="btn alt" id="airefresh" type="button" data-i18n="重新评估">重新评估</button>
   </div>
   <div class="ai-grid">
     <div class="ai-stack">
       <div class="panel" id="ailevel"></div>
       <div class="panel">
-        <h3>AI 服务设置（选填）</h3>
-        <p class="note" style="margin:0 0 12px">默认使用内置评估引擎，无需配置。如需大模型点评，请填写 OpenAI 兼容接口；密钥仅保存在本设备浏览器中，不会写入源码或云端学习记录。</p>
+        <h3 data-i18n="AI 服务设置（选填）">AI 服务设置（选填）</h3>
+        <p class="note" style="margin:0 0 12px" data-i18n="默认使用内置评估引擎，无需配置。如需大模型点评，请填写 OpenAI 兼容接口；密钥仅保存在本设备浏览器中，不会写入源码或云端学习记录。">默认使用内置评估引擎，无需配置。如需大模型点评，请填写 OpenAI 兼容接口；密钥仅保存在本设备浏览器中，不会写入源码或云端学习记录。</p>
         <div class="ai-setting">
-          <label class="f">接口地址<input type="text" id="aibase" autocomplete="off" placeholder="https://api.openai.com/v1"></label>
-          <label class="f">模型名称<input type="text" id="aimodel" autocomplete="off" placeholder="gpt-4o-mini"></label>
-          <label class="f">API 密钥<input type="password" id="aikey" autocomplete="off" placeholder="sk-..."></label>
-          <div class="row" style="margin-top:0"><button class="btn" id="aisave" type="button">保存设置</button><button class="btn alt" id="aigen" type="button">生成 AI 点评</button></div>
+          <label class="f"><span data-i18n="接口地址">接口地址</span><input type="text" id="aibase" autocomplete="off" placeholder="https://api.openai.com/v1"></label>
+          <label class="f"><span data-i18n="模型名称">模型名称</span><input type="text" id="aimodel" autocomplete="off" placeholder="gpt-4o-mini"></label>
+          <label class="f"><span data-i18n="API 密钥">API 密钥</span><input type="password" id="aikey" autocomplete="off" placeholder="sk-..."></label>
+          <div class="row" style="margin-top:0"><button class="btn" id="aisave" type="button" data-i18n="保存设置">保存设置</button><button class="btn alt" id="aigen" type="button" data-i18n="生成 AI 点评">生成 AI 点评</button></div>
           <div class="msg" id="aistatus" role="status"></div>
-          <p class="note" style="margin:0">部分服务商不允许浏览器直接调用，如出现跨域（CORS）提示，请改用支持跨域的接口或由服务端代理转发。</p>
+          <p class="note" style="margin:0" data-i18n="部分服务商不允许浏览器直接调用，如出现跨域（CORS）提示，请改用支持跨域的接口或由服务端代理转发。">部分服务商不允许浏览器直接调用，如出现跨域（CORS）提示，请改用支持跨域的接口或由服务端代理转发。</p>
         </div>
       </div>
     </div>
     <div class="ai-stack">
       <div class="panel" id="airecs"></div>
       <div class="panel">
-        <h3>个性化学习评语</h3>
+        <h3 data-i18n="个性化学习评语">个性化学习评语</h3>
         <p class="ai-comment" id="aicomment"></p>
         <div class="ai-tags" id="aitags"></div>
       </div>
@@ -527,14 +528,14 @@ body{letter-spacing:var(--ls)}
 
 <section id="p-style" role="tabpanel" hidden>
   <div class="head">
-    <div><h2 class="sec">个性化装扮</h2><p class="sub" style="margin:0">累计学习 100 个单词，或使用邀请码即可解锁主题配色与界面样式设置。</p></div>
-    <div class="row" style="margin:0"><button class="btn alt" id="skin-reset" type="button">恢复默认外观</button></div>
+    <div><h2 class="sec" data-i18n="个性化装扮">个性化装扮</h2><p class="sub" style="margin:0" data-i18n="累计学习 100 个单词，或使用邀请码即可解锁主题配色与界面样式设置。">累计学习 100 个单词，或使用邀请码即可解锁主题配色与界面样式设置。</p></div>
+    <div class="row" style="margin:0"><button class="btn alt" id="skin-reset" type="button" data-i18n="恢复默认外观">恢复默认外观</button></div>
   </div>
   <div class="panel" id="skin-streak" style="margin-bottom:18px"></div>
   <div class="skin-grid">
     <div class="skin-stack">
       <div class="panel" id="skin-gate"></div>
-      <div class="panel" id="skin-preview-wrap" hidden><h3>实时预览</h3><div class="skin-preview" id="skin-preview"></div></div>
+      <div class="panel" id="skin-preview-wrap" hidden><h3 data-i18n="实时预览">实时预览</h3><div class="skin-preview" id="skin-preview"></div></div>
     </div>
     <div class="panel" id="skin-controls" hidden></div>
   </div>
@@ -543,39 +544,39 @@ body{letter-spacing:var(--ls)}
 <section id="p-bank" role="tabpanel" hidden>
   <div class="bank2">
     <div>
-      <h2 class="sec">添加自定义单词</h2>
-      <p class="sub">请输入英文单词及中文释义。词性可标注在中文释义前，例如：adj. 勇敢的。</p>
+      <h2 class="sec" data-i18n="添加自定义单词">添加自定义单词</h2>
+      <p class="sub" data-i18n="请输入英文单词及中文释义。词性可标注在中文释义前，例如：adj. 勇敢的。">请输入英文单词及中文释义。词性可标注在中文释义前，例如：adj. 勇敢的。</p>
       <form id="addf">
         <div class="fl">
-          <label class="f">英文<input type="text" id="nw" autocomplete="off" placeholder="brave"></label>
-          <label class="f">中文意思<input type="text" id="nz" autocomplete="off" placeholder="adj. 勇敢的"></label>
+          <label class="f"><span data-i18n="英文">英文</span><input type="text" id="nw" autocomplete="off" placeholder="brave"></label>
+          <label class="f"><span data-i18n="中文意思">中文意思</span><input type="text" id="nz" autocomplete="off" placeholder="adj. 勇敢的" data-i18n-ph="adj. 勇敢的"></label>
         </div>
-        <label class="f" style="margin-top:12px">助记提示（选填）<input type="text" id="nt" autocomplete="off" placeholder="留空将自动生成助记提示，如谐音、词根或易混词对比"></label>
-        <div class="row" style="margin-top:12px"><button class="btn" type="submit">添加</button></div>
+        <label class="f" style="margin-top:12px"><span data-i18n="助记提示（选填）">助记提示（选填）</span><input type="text" id="nt" autocomplete="off" placeholder="留空将自动生成助记提示，如谐音、词根或易混词对比" data-i18n-ph="留空将自动生成助记提示，如谐音、词根或易混词对比"></label>
+        <div class="row" style="margin-top:12px"><button class="btn" type="submit" data-i18n="添加">添加</button></div>
         <div class="msg" id="addmsg"></div>
       </form>
       <details open>
-        <summary>批量导入单词</summary>
-        <p class="note">每行一个词条，英文与中文之间可用空格、逗号、| 或 Tab 分隔；可增加一列填写自定义助记（留空则自动生成）。支持直接从 Excel 或 Word 复制粘贴。</p>
-        <textarea id="bulk" placeholder="brave adj. 勇敢的&#10;take off, 起飞&#10;journey	n. 旅行"></textarea>
-        <div class="row" style="margin-top:10px"><button class="btn" id="bulkbtn" type="button">批量添加</button></div>
+        <summary data-i18n="批量导入单词">批量导入单词</summary>
+        <p class="note" data-i18n="每行一个词条，英文与中文之间可用空格、逗号、| 或 Tab 分隔；可增加一列填写自定义助记（留空则自动生成）。支持直接从 Excel 或 Word 复制粘贴。">每行一个词条，英文与中文之间可用空格、逗号、| 或 Tab 分隔；可增加一列填写自定义助记（留空则自动生成）。支持直接从 Excel 或 Word 复制粘贴。</p>
+        <textarea id="bulk" placeholder="brave adj. 勇敢的&amp;#10;take off, 起飞&amp;#10;journey	n. 旅行" data-i18n-ph="brave adj. 勇敢的&amp;#10;take off, 起飞&amp;#10;journey	n. 旅行"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="bulkbtn" type="button" data-i18n="批量添加">批量添加</button></div>
         <div class="msg" id="bulkmsg"></div>
       </details>
       <details>
-        <summary>数据备份与迁移</summary>
-        <p class="note" id="bknote">学习记录保存在本设备的浏览器中，并归属于当前登录账号。更换设备前，请先复制备份码，再于新设备登录后粘贴并点击“恢复”。</p>
-        <textarea id="bk" placeholder="备份码"></textarea>
-        <div class="row" style="margin-top:10px"><button class="btn alt" id="bkcopy" type="button">复制备份码</button><button class="btn alt" id="bkload" type="button">恢复</button></div>
+        <summary data-i18n="数据备份与迁移">数据备份与迁移</summary>
+        <p class="note" id="bknote" data-i18n="学习记录保存在本设备的浏览器中，并归属于当前登录账号。更换设备前，请先复制备份码，再于新设备登录后粘贴并点击“恢复”。">学习记录保存在本设备的浏览器中，并归属于当前登录账号。更换设备前，请先复制备份码，再于新设备登录后粘贴并点击“恢复”。</p>
+        <textarea id="bk" placeholder="备份码" data-i18n-ph="备份码"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn alt" id="bkcopy" type="button" data-i18n="复制备份码">复制备份码</button><button class="btn alt" id="bkload" type="button" data-i18n="恢复">恢复</button></div>
         <div class="msg" id="bkmsg"></div>
       </details>
     </div>
     <div>
       <div class="head" style="margin-bottom:12px">
-        <div><h2 class="sec">词库</h2><p class="sub" style="margin:0" id="bankinfo"></p></div>
+        <div><h2 class="sec" data-i18n="词库">词库</h2><p class="sub" style="margin:0" id="bankinfo"></p></div>
       </div>
       <div class="fl" style="margin-bottom:12px">
-        <label class="f">显示<select id="bscope"></select></label>
-        <label class="f">搜索<input type="search" id="q" placeholder="英文或中文"></label>
+        <label class="f"><span data-i18n="显示">显示</span><select id="bscope"></select></label>
+        <label class="f"><span data-i18n="搜索">搜索</span><input type="search" id="q" placeholder="英文或中文" data-i18n-ph="英文或中文"></label>
       </div>
       <div id="blist"></div>
     </div>
@@ -583,10 +584,10 @@ body{letter-spacing:var(--ls)}
 </section>
 
 <section id="p-acct" role="tabpanel" hidden>
-  <h2 class="sec">我的账号</h2>
+  <h2 class="sec" data-i18n="我的账号">我的账号</h2>
   <div class="panel profile" id="profile">
     <div class="profile-row">
-      <div class="avatar" id="avatar" role="img" aria-label="用户头像"></div>
+      <div class="avatar" id="avatar" role="img" aria-label="用户头像" data-i18n-aria="用户头像"></div>
       <div class="profile-info">
         <div class="profile-name" id="who"></div>
         <div class="profile-meta"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span></div>
@@ -594,76 +595,87 @@ body{letter-spacing:var(--ls)}
       </div>
     </div>
     <div class="row" style="margin-top:4px">
-      <label class="btn alt sm" for="avatarfile">上传图片作头像</label>
+      <label class="btn alt sm" for="avatarfile" data-i18n="上传图片作头像">上传图片作头像</label>
       <input type="file" id="avatarfile" accept="image/*" hidden>
-      <button class="btn alt sm" id="avatar-gen" type="button">创建字母头像</button>
-      <button class="btn alt sm" id="avatar-reset" type="button">恢复默认</button>
-      <button class="btn alt sm" id="logout" type="button">退出登录</button>
+      <button class="btn alt sm" id="avatar-gen" type="button" data-i18n="创建字母头像">创建字母头像</button>
+      <button class="btn alt sm" id="avatar-reset" type="button" data-i18n="恢复默认">恢复默认</button>
+      <button class="btn alt sm" id="logout" type="button" data-i18n="退出登录">退出登录</button>
     </div>
     <div class="avatar-creator" id="avatar-creator" hidden>
-      <p class="note" style="margin:0">选择底色并填写显示文字，即可创建专属头像。</p>
-      <div class="avatar-colors" id="avatar-colors" role="group" aria-label="头像底色"></div>
+      <p class="note" style="margin:0" data-i18n="选择底色并填写显示文字，即可创建专属头像。">选择底色并填写显示文字，即可创建专属头像。</p>
+      <div class="avatar-colors" id="avatar-colors" role="group" aria-label="头像底色" data-i18n-aria="头像底色"></div>
       <div class="fl">
-        <label class="f">头像底色<input type="color" id="avatar-bg" value="#1f6feb"></label>
-        <label class="f">显示文字（1-2 个字）<input type="text" id="avatar-text" maxlength="2" autocomplete="off" placeholder="如：J 或 小明"></label>
+        <label class="f"><span data-i18n="头像底色">头像底色</span><input type="color" id="avatar-bg" value="#1f6feb"></label>
+        <label class="f"><span data-i18n="显示文字（1-2 个字）">显示文字（1-2 个字）</span><input type="text" id="avatar-text" maxlength="2" autocomplete="off" placeholder="如：J 或 小明" data-i18n-ph="如：J 或 小明"></label>
       </div>
-      <div class="row" style="margin-top:8px"><button class="btn sm" id="avatar-save" type="button">保存头像</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm" id="avatar-save" type="button" data-i18n="保存头像">保存头像</button></div>
     </div>
   </div>
   <div class="panel" style="max-width:520px;display:grid;gap:12px">
     <div id="guestbox" style="display:grid;gap:10px" hidden>
-      <h3 style="margin:0">注册账号</h3>
-      <p class="sub" style="margin:0">注册后，当前学习记录将自动保留，后续可使用用户名和密码登录。</p>
-      <label class="f">用户名<input type="text" id="gsu" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：Amy 或 王小明"></label>
-      <label class="f">密码<input type="password" id="gsp" autocomplete="new-password" placeholder="至少 6 个字符"></label>
-      <label class="f">确认密码<input type="password" id="gsp2" autocomplete="new-password"></label>
+      <h3 style="margin:0" data-i18n="注册账号">注册账号</h3>
+      <p class="sub" style="margin:0" data-i18n="注册后，当前学习记录将自动保留，后续可使用用户名和密码登录。">注册后，当前学习记录将自动保留，后续可使用用户名和密码登录。</p>
+      <label class="f"><span data-i18n="用户名">用户名</span><input type="text" id="gsu" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：Amy 或 王小明" data-i18n-ph="例如：Amy 或 王小明"></label>
+      <label class="f"><span data-i18n="密码">密码</span><input type="password" id="gsp" autocomplete="new-password" placeholder="至少 6 个字符" data-i18n-ph="至少 6 个字符"></label>
+      <label class="f"><span data-i18n="确认密码">确认密码</span><input type="password" id="gsp2" autocomplete="new-password"></label>
+      <div class="reg-lang"><span class="note" data-i18n="选择界面语言 / Choose interface language：">选择界面语言 / Choose interface language：</span>
+        <div class="skin-opts" role="group" aria-label="选择界面语言 / Choose interface language"><button type="button" class="skin-opt" data-reg-lang="zh" aria-pressed="true">中文</button><button type="button" class="skin-opt" data-reg-lang="en" aria-pressed="false">English</button></div>
+      </div>
       <div class="err" id="gsmsg" role="alert"></div>
-      <button class="btn" type="button" id="gsgo">注册账号</button>
+      <button class="btn" type="button" id="gsgo" data-i18n="注册账号">注册账号</button>
       <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:4px 0">
     </div>
-    <h3 style="margin:0">关联第三方账号（选填）</h3>
+    <h3 style="margin:0" data-i18n="关联第三方账号（选填）">关联第三方账号（选填）</h3>
     <p class="sub" style="margin:0" id="gstate"></p>
-    <button class="btn alt" type="button" id="gconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> 关联 Google 账号</button>
+    <button class="btn alt" type="button" id="gconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> <span data-i18n="关联 Google 账号">关联 Google 账号</span></button>
     <div class="msg" id="gmsg"></div>
     <p class="sub" style="margin:0" id="hstate"></p>
-    <button class="btn alt" type="button" id="hconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> 关联 GitHub 账号</button>
+    <button class="btn alt" type="button" id="hconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span data-i18n="关联 GitHub 账号">关联 GitHub 账号</span></button>
     <div class="msg" id="hmsg"></div>
     <p class="sub" style="margin:0" id="ystate"></p>
-    <button class="btn alt" type="button" id="yconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6001D2"/><path fill="#fff" d="M6.5 7h2.6l2.9 4.9L14.9 7h2.6l-4.2 6.3V18h-2.5v-4.7z"/></svg> 关联 Yahoo 账号</button>
+    <button class="btn alt" type="button" id="yconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6001D2"/><path fill="#fff" d="M6.5 7h2.6l2.9 4.9L14.9 7h2.6l-4.2 6.3V18h-2.5v-4.7z"/></svg> <span data-i18n="关联 Yahoo 账号">关联 Yahoo 账号</span></button>
     <div class="msg" id="ymsg"></div>
-    <p class="note" style="margin:0">关联后，可通过“使用 Google / GitHub / Yahoo 账号登录”直接进入同一账号，学习记录保持不变。未关联账号亦不影响使用，仍可通过用户名和密码登录。</p>
+    <p class="note" style="margin:0" data-i18n="关联后，可通过“使用 Google / GitHub / Yahoo 账号登录”直接进入同一账号，学习记录保持不变。未关联账号亦不影响使用，仍可通过用户名和密码登录。">关联后，可通过“使用 Google / GitHub / Yahoo 账号登录”直接进入同一账号，学习记录保持不变。未关联账号亦不影响使用，仍可通过用户名和密码登录。</p>
   </div>
 </section>
 
 <section id="p-admin" role="tabpanel" hidden>
   <div class="head" style="margin-bottom:12px">
-    <div><h2 class="sec">老师后台</h2><p class="sub" style="margin:0" id="adinfo">仅管理员账号可访问本页面。</p></div>
-    <button class="btn alt" id="adrefresh" type="button">刷新</button>
+    <div><h2 class="sec" data-i18n="老师后台">老师后台</h2><p class="sub" style="margin:0" id="adinfo" data-i18n="仅管理员账号可访问本页面。">仅管理员账号可访问本页面。</p></div>
+    <button class="btn alt" id="adrefresh" type="button" data-i18n="刷新">刷新</button>
   </div>
   <div class="adstats" id="adstats"></div>
-  <div class="fl" style="margin:16px 0 12px"><label class="f">搜索学生<input type="search" id="adq" placeholder="用户名"></label></div>
+  <div class="fl" style="margin:16px 0 12px"><label class="f"><span data-i18n="搜索学生">搜索学生</span><input type="search" id="adq" placeholder="用户名" data-i18n-ph="用户名"></label></div>
   <div id="adlist"></div>
   <div id="addetail"></div>
 </section>
 
 <section id="p-more" role="tabpanel" hidden>
   <div class="head">
-    <div><h2 class="sec">更多</h2><p class="sub" style="margin:0">复习安排与学习说明。</p></div>
+    <div><h2 class="sec" data-i18n="更多">更多</h2><p class="sub" style="margin:0" data-i18n="复习安排与学习说明。">复习安排与学习说明。</p></div>
   </div>
   <div class="more-grid">
     <div class="panel">
-      <h3>艾宾浩斯复习时间表</h3>
-      <p class="note" style="margin:0 0 16px">答错或选择“不认识”的单词将加入生词本。复习答对后进入下一阶段，答错则从第 1 阶段重新开始；累计通过 8 次复习即视为掌握。</p>
+      <h3 data-i18n="艾宾浩斯复习时间表">艾宾浩斯复习时间表</h3>
+      <p class="note" style="margin:0 0 16px" data-i18n="答错或选择“不认识”的单词将加入生词本。复习答对后进入下一阶段，答错则从第 1 阶段重新开始；累计通过 8 次复习即视为掌握。">答错或选择“不认识”的单词将加入生词本。复习答对后进入下一阶段，答错则从第 1 阶段重新开始；累计通过 8 次复习即视为掌握。</p>
       <ol class="steps" id="steps"></ol>
     </div>
     <div class="panel">
-      <h3>复习规则</h3>
+      <h3 data-i18n="复习规则">复习规则</h3>
       <ul class="rules">
-        <li><b>加入生词本：</b>学习新词时答错或选择“不认识”，单词会按时间表分批安排复习。</li>
-        <li><b>答对前进：</b>复习答对后进入下一阶段，生词本中的绿点表示已通过的复习次数。</li>
-        <li><b>答错重来：</b>复习答错则从第 1 阶段重新开始；累计通过 8 次即视为已掌握。</li>
-        <li><b>补充练习：</b>生词本中的“全部练习”为补充练习，不影响既定复习计划。</li>
+        <li><b data-i18n="加入生词本：">加入生词本：</b> <span data-i18n="学习新词时答错或选择“不认识”，单词会按时间表分批安排复习。">学习新词时答错或选择“不认识”，单词会按时间表分批安排复习。</span></li>
+        <li><b data-i18n="答对前进：">答对前进：</b> <span data-i18n="复习答对后进入下一阶段，生词本中的绿点表示已通过的复习次数。">复习答对后进入下一阶段，生词本中的绿点表示已通过的复习次数。</span></li>
+        <li><b data-i18n="答错重来：">答错重来：</b> <span data-i18n="复习答错则从第 1 阶段重新开始；累计通过 8 次即视为已掌握。">复习答错则从第 1 阶段重新开始；累计通过 8 次即视为已掌握。</span></li>
+        <li><b data-i18n="补充练习：">补充练习：</b> <span data-i18n="生词本中的“全部练习”为补充练习，不影响既定复习计划。">生词本中的“全部练习”为补充练习，不影响既定复习计划。</span></li>
       </ul>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <h3 data-i18n="界面语言">界面语言</h3>
+    <p class="note" style="margin:0 0 12px" data-i18n="选择网站显示语言；单词与中文释义作为学习内容保持不变。">选择网站显示语言；单词与中文释义作为学习内容保持不变。</p>
+    <div class="skin-opts" role="group" aria-label="界面语言">
+      <button type="button" class="skin-opt" data-lang-btn="zh" aria-pressed="true">中文</button>
+      <button type="button" class="skin-opt" data-lang-btn="en" aria-pressed="false">English</button>
     </div>
   </div>
 </section>
@@ -673,20 +685,23 @@ body{letter-spacing:var(--ls)}
 
 <div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-h">
   <div class="acard">
-    <h2 id="auth-h">背单词<span class="nw">新加坡名一教育</span></h2>
-    <p class="sub" style="margin:0">登录后，学习记录、生词本及自定义单词将归属你的个人账号。</p>
+    <h2 id="auth-h"><span data-i18n="背单词">背单词</span><span class="nw" data-i18n="新加坡名一教育">新加坡名一教育</span></h2>
+    <p class="sub" style="margin:0" data-i18n="登录后，学习记录、生词本及自定义单词将归属你的个人账号。">登录后，学习记录、生词本及自定义单词将归属你的个人账号。</p>
     <div class="atabs" role="tablist">
-      <button id="m-login" type="button" role="tab" aria-selected="true">登录</button>
-      <button id="m-signup" type="button" role="tab" aria-selected="false">注册新账号</button>
+      <button id="m-login" type="button" role="tab" aria-selected="true" data-i18n="登录">登录</button>
+      <button id="m-signup" type="button" role="tab" aria-selected="false" data-i18n="注册新账号">注册新账号</button>
     </div>
     <form id="authf" novalidate>
-      <label class="f">用户名<input type="text" id="au" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：Amy 或 王小明"></label>
-      <label class="f">密码<input type="password" id="ap" autocomplete="current-password" placeholder="至少 4 个字符"></label>
-      <label class="f" id="ap2w" hidden>确认密码<input type="password" id="ap2" autocomplete="new-password"></label>
-      <label class="chk"><input type="checkbox" id="ashow"> 显示密码</label>
-      <label class="chk"><input type="checkbox" id="arem"> 在这台设备上保持登录</label>
+      <label class="f"><span data-i18n="用户名">用户名</span><input type="text" id="au" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：Amy 或 王小明" data-i18n-ph="例如：Amy 或 王小明"></label>
+      <label class="f"><span data-i18n="密码">密码</span><input type="password" id="ap" autocomplete="current-password" placeholder="至少 4 个字符" data-i18n-ph="至少 4 个字符"></label>
+      <label class="f" id="ap2w" hidden><span data-i18n="确认密码">确认密码</span><input type="password" id="ap2" autocomplete="new-password"></label>
+      <label class="chk"><input type="checkbox" id="ashow"> <span data-i18n="显示密码">显示密码</span></label>
+      <label class="chk"><input type="checkbox" id="arem"> <span data-i18n="在这台设备上保持登录">在这台设备上保持登录</span></label>
+      <div class="reg-lang" id="reglang" hidden><span class="note" data-i18n="选择界面语言 / Choose interface language：">选择界面语言 / Choose interface language：</span>
+        <div class="skin-opts" role="group" aria-label="选择界面语言 / Choose interface language"><button type="button" class="skin-opt" data-reg-lang="zh" aria-pressed="true">中文</button><button type="button" class="skin-opt" data-reg-lang="en" aria-pressed="false">English</button></div>
+      </div>
       <div class="err" id="aerr" role="alert"></div>
-      <button class="btn" type="submit" id="ago">登录</button>
+      <button class="btn" type="submit" id="ago" data-i18n="登录">登录</button>
       <button class="link" type="button" id="aforbtn" style="padding:4px 0;min-height:36px;font-size:14px;justify-self:center">Forget password?</button>
     </form>
     <div id="aforgot" hidden style="display:grid;gap:14px">
@@ -698,36 +713,37 @@ body{letter-spacing:var(--ls)}
       <button class="btn alt" type="button" id="aforback">Back to login</button>
     </div>
     <div id="gwrap" hidden>
-      <div class="or">或</div>
+      <div class="or" data-i18n="或">或</div>
       <button class="btn alt" type="button" id="agoogle">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-        使用 Google 账号登录
+        <span data-i18n="使用 Google 账号登录">使用 Google 账号登录</span>
       </button>
       <button class="btn alt" type="button" id="agithub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-        使用 GitHub 账号登录
+        <span data-i18n="使用 GitHub 账号登录">使用 GitHub 账号登录</span>
       </button>
       <button class="btn alt" type="button" id="ayahoo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6001D2"/><path fill="#fff" d="M6.5 7h2.6l2.9 4.9L14.9 7h2.6l-4.2 6.3V18h-2.5v-4.7z"/></svg>
-        使用 Yahoo 账号登录
+        <span data-i18n="使用 Yahoo 账号登录">使用 Yahoo 账号登录</span>
       </button>
-      <button class="btn alt" type="button" id="aguest">以游客身份使用</button>
+      <button class="btn alt" type="button" id="aguest" data-i18n="以游客身份使用">以游客身份使用</button>
     </div>
-    <p class="note" id="anote">账号信息仅保存在本设备的浏览器中。在公用设备上使用完毕后，请点击“退出登录”。密码遗忘无法找回，可重新注册新账号。</p>
+    <p class="note" id="anote" data-i18n="账号信息仅保存在本设备的浏览器中。在公用设备上使用完毕后，请点击“退出登录”。密码遗忘无法找回，可重新注册新账号。">账号信息仅保存在本设备的浏览器中。在公用设备上使用完毕后，请点击“退出登录”。密码遗忘无法找回，可重新注册新账号。</p>
   </div>
 </div>
 
 <div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="help-h" hidden>
   <div class="acard">
-    <div class="head"><h2 id="help-h">使用帮助</h2><button class="btn alt sm" id="help-close" type="button">关闭</button></div>
-    <p class="sub" style="margin:0">顶部这一行是功能菜单，屏幕较窄时可左右滑动，点选即可切换。</p>
+    <div class="head"><h2 id="help-h" data-i18n="使用帮助">使用帮助</h2><button class="btn alt sm" id="help-close" type="button" data-i18n="关闭">关闭</button></div>
+    <p class="sub" style="margin:0" data-i18n="顶部这一行是功能菜单，屏幕较窄时可左右滑动，点选即可切换。">顶部这一行是功能菜单，屏幕较窄时可左右滑动，点选即可切换。</p>
     <ul class="rules">
-      <li><b>学习：</b>选择对应的中文释义开始学习；答错或点“不认识”的单词会自动进入生词本，按遗忘曲线安排复习。</li>
-      <li><b>生词本：</b>查看待复习单词；“复习到期单词”按计划复习，“全部练习”为补充练习。</li>
-      <li><b>AI 水平推荐：</b>根据答题记录评估词汇水平，推荐词库、每组词量与复习节奏。</li>
-      <li><b>个性化装扮：</b>累计学满 100 个单词或输入邀请码即可解锁主题配色与样式；连续学习每满 20 天解锁更多高级定制。</li>
-      <li><b>词库 · 添加单词：</b>添加或批量导入自定义单词，也可复制、恢复备份码。</li>
-      <li><b>更多：</b>查看艾宾浩斯复习时间表与复习规则。</li>
+      <li><b data-i18n="学习：">学习：</b> <span data-i18n="选择对应的中文释义开始学习；答错或点“不认识”的单词会自动进入生词本，按遗忘曲线安排复习。">选择对应的中文释义开始学习；答错或点“不认识”的单词会自动进入生词本，按遗忘曲线安排复习。</span></li>
+      <li><b data-i18n="生词本：">生词本：</b> <span data-i18n="查看待复习单词；“复习到期单词”按计划复习，“全部练习”为补充练习。">查看待复习单词；“复习到期单词”按计划复习，“全部练习”为补充练习。</span></li>
+      <li><b data-i18n="AI 水平推荐：">AI 水平推荐：</b> <span data-i18n="根据答题记录评估词汇水平，推荐词库、每组词量与复习节奏。">根据答题记录评估词汇水平，推荐词库、每组词量与复习节奏。</span></li>
+      <li><b data-i18n="个性化装扮：">个性化装扮：</b> <span data-i18n="累计学满 100 个单词或输入邀请码即可解锁主题配色与样式；连续学习每满 20 天解锁更多高级定制。">累计学满 100 个单词或输入邀请码即可解锁主题配色与样式；连续学习每满 20 天解锁更多高级定制。</span></li>
+      <li><b data-i18n="词库 · 添加单词：">词库 · 添加单词：</b> <span data-i18n="添加或批量导入自定义单词，也可复制、恢复备份码。">添加或批量导入自定义单词，也可复制、恢复备份码。</span></li>
+      <li><b data-i18n="更多：">更多：</b> <span data-i18n="查看艾宾浩斯复习时间表、复习规则，以及切换中文 / English 界面语言。">查看艾宾浩斯复习时间表、复习规则，以及切换中文 / English 界面语言。</span></li>
+      <li><b data-i18n="切换语言：">切换语言：</b> <span data-i18n="打开「更多」→「界面语言」，点选「中文」或「English」即可切换；注册新账号时也可直接选择语言。">打开「更多」→「界面语言」，点选「中文」或「English」即可切换；注册新账号时也可直接选择语言。</span></li>
     </ul>
-    <button class="btn" id="help-ok" type="button">知道了</button>
+    <button class="btn" id="help-ok" type="button" data-i18n="知道了">知道了</button>
   </div>
 </div>
 
@@ -8534,6 +8550,8 @@ const BANK_NOTE = '教师词库：P3、P4、P5、P6 英语词汇表，KET（A2�
 const MIN = 60e3, HR = 36e5, DAY = 864e5;
 const INT = [5*MIN, 30*MIN, 12*HR, DAY, 2*DAY, 4*DAY, 7*DAY, 15*DAY];
 const INT_L = ['5 分钟','30 分钟','12 小时','1 天','2 天','4 天','7 天','15 天'];
+const INT_L_EN = ['5 min','30 min','12 hr','1 day','2 days','4 days','7 days','15 days'];
+const intLabel = i => LANG === 'en' ? INT_L_EN[i] : INT_L[i];
 const LK = 'vocab-trainer-v1';
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
@@ -8561,7 +8579,7 @@ const $ = id => document.getElementById(id);
 const key = w => String(w).trim().toLowerCase().replace(/\s+/g, ' ');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const listName = id => id === 'mine' ? '自定义单词' : id.startsWith('book:') ? '全部 ' + ((BOOKS.find(b => b.id === id.slice(5)) || {}).name || '') : (L => L ? `${L.book} ${L.name}` : '')(BANK[+id.slice(1)]);
+const listName = id => id === 'mine' ? tr('自定义单词') : id.startsWith('book:') ? tr('全部') + ' ' + trLabel((BOOKS.find(b => b.id === id.slice(5)) || {}).name || '') : (L => L ? `${L.book} ${trLabel(L.name)}` : '')(BANK[+id.slice(1)]);
 
 /* ---------- words ---------- */
 let W = new Map();
@@ -8588,10 +8606,10 @@ const newIn = sc => [...W.values()].filter(x => inScope(x, sc) && !S.prog[x.k]);
 
 function fmtDue(t) {
   const d = t - Date.now();
-  if (d <= 0) return '已到期';
-  if (d < HR) return Math.ceil(d / MIN) + ' 分钟后';
-  if (d < DAY) return Math.round(d / HR) + ' 小时后';
-  return Math.round(d / DAY) + ' 天后';
+  if (d <= 0) return tr('已到期');
+  if (d < HR) return Math.ceil(d / MIN) + (LANG === 'en' ? ' min later' : ' 分钟后');
+  if (d < DAY) return Math.round(d / HR) + (LANG === 'en' ? ' hr later' : ' 小时后');
+  return Math.round(d / DAY) + (LANG === 'en' ? ' days later' : ' 天后');
 }
 
 /* ---------- online saving: one Firestore document per student, users/<uid> ---------- */
@@ -8602,7 +8620,7 @@ const enc = k => /[./\[\]*`]|^__|__$/.test(k) ? '~e~' + Array.from(new TextEncod
 const dec = k => k.startsWith('~e~') ? new TextDecoder().decode(Uint8Array.from((k.slice(3).match(/../g) || []), h => parseInt(h, 16))) : k;
 const normProg = p => { const o = {}; Object.entries(p || {}).forEach(([k, r]) => { o[dec(k)] = r; }); return o; };
 let CLOUD = null, REF = null, unsub = null, pending = 0;
-function syncNote(t) { const n = $('sync'); if (n) n.textContent = t; }
+function syncNote(t) { const n = $('sync'); if (n) n.textContent = tr(t); }
 function cloudWrite(obj) {
   if (!REF) return;
   pending++; syncNote('正在保存…');
@@ -8769,10 +8787,339 @@ function streakDays() {
   return n;
 }
 const streakTier = () => Math.min(STREAK_MAX_TIER, Math.floor(streakDays() / STREAK_STEP));
+
+/* ---------- 界面语言：中文 / English ---------- */
+let LANG = 'zh';
+const EN = {
+  "? 使用帮助": "? Help",
+  "背单词": "Vocab Trainer",
+  "滑动更多": "More",
+  "AI 学习顾问": "AI Study Advisor",
+  "AI 服务设置（选填）": "AI Service Settings (Optional)",
+  "AI 水平推荐": "AI Level & Recommendations",
+  "AI 水平推荐：": "AI Level & Recommendations:",
+  "API 密钥": "API Key",
+  "S1 词汇待录入": "S1 word list coming soon",
+  "Vocabulary trainer · 选择对应的中文释义": "Vocabulary trainer · Choose the matching Chinese meaning",
+  "“全部练习”为补充练习，不影响既定复习计划。": "Practice All is extra practice and does not affect your review schedule.",
+  "上传图片作头像": "Upload photo",
+  "下一题": "Next",
+  "下次复习": "Next review",
+  "不熟悉的单词将依据遗忘曲线安排复习。绿点表示已通过的复习次数。": "Unfamiliar words are scheduled using the forgetting curve. Green dots show passed reviews.",
+  "不认识": "I don't know",
+  "两次输入的密码不一致。": "The two passwords do not match.",
+  "个": "",
+  "个已到期 · 下次复习：": "due · Next review: ",
+  "个已学或已掌握词汇可重温": "learned or mastered words to review",
+  "个性化学习评语": "Personalized Study Feedback",
+  "个性化装扮": "Personalization",
+  "个性化装扮：": "Personalization:",
+  "个新词尚未学习": "new words not yet learned",
+  "个生词已到复习时间": "words due for review",
+  "个生词待复习": "words to review",
+  "中文": "Chinese",
+  "中文意思": "Chinese meaning",
+  "仅管理员账号可访问本页面。": "Only administrator accounts can access this page.",
+  "今天的任务": "Today's Tasks",
+  "今日使用": "Time today",
+  "以游客身份使用": "Continue as Guest",
+  "估算正确率": "Estimated accuracy",
+  "使用 GitHub 账号登录": "Sign in with GitHub",
+  "使用 Google 账号登录": "Sign in with Google",
+  "使用 Yahoo 账号登录": "Sign in with Yahoo",
+  "使用帮助": "Help",
+  "例句": "Examples",
+  "例如：Amy 或 王小明": "e.g. Amy or Xiaoming",
+  "依据初始学习强度": "Based on a starter workload",
+  "依据学习记录评估当前词汇水平，并推荐词库、每组词量与复习节奏。": "Assesses your vocabulary level from your study record and recommends word banks, set size, and review pace.",
+  "保存头像": "Save avatar",
+  "保存设置": "Save settings",
+  "全部": "All",
+  "全部单词": "All words",
+  "全部回答正确，原复习计划保持不变。": "All correct; your review schedule is unchanged.",
+  "全部练习": "Practice All",
+  "全部自定义单词": "All custom words",
+  "关联 Yahoo 账号": "Link Yahoo account",
+  "关联 Google 账号": "Link Google account",
+  "关联 GitHub 账号": "Link GitHub account",
+  "关联后，可通过“使用 Google / GitHub / Yahoo 账号登录”直接进入同一账号，学习记录保持不变。未关联账号亦不影响使用，仍可通过用户名和密码登录。": "Once linked, you can sign in with Google / GitHub / Yahoo to access the same account and keep your progress. Linking is optional; username and password still work.",
+  "关联成功。": "Linked successfully.",
+  "关联第三方账号（选填）": "Link Third-Party Accounts (Optional)",
+  "关闭": "Close",
+  "内置评估引擎": "Built-in assessment",
+  "再次练习": "Practice again",
+  "再重温一组": "Review one more set",
+  "切换语言：": "Switch language:",
+  "创建字母头像": "Create letter avatar",
+  "删除": "Delete",
+  "刷新": "Refresh",
+  "加入生词本：": "Added to wordbook:",
+  "助记": "Mnemonic",
+  "助记提示（选填）": "Mnemonic hint (optional)",
+  "单词": "Word",
+  "及当前待复习数量综合建议。": ", adjusted for your current due reviews.",
+  "可选择“重温已学词汇”进行巩固，或切换其他学习范围。": "Choose 'Revisit Learned' to reinforce, or switch to another scope.",
+  "同义替换": "Synonyms",
+  "后": " later",
+  "回答正确": "Correct",
+  "回答错误": "Incorrect",
+  "图片格式无法识别。": "Image format not recognized.",
+  "图片过大，请换一张较小的图片。": "Image is too large; please choose a smaller one.",
+  "在这台设备上保持登录": "Keep me signed in on this device",
+  "备份码": "Backup code",
+  "备份码已复制到剪贴板。": "Backup code copied to clipboard.",
+  "备份码已显示在输入框中，请手动复制。": "Backup code is shown in the box; please copy it manually.",
+  "备份码格式有误，请核对后重新粘贴。": "Invalid backup code; please check and paste again.",
+  "复习到期单词": "Review Due Words",
+  "复习安排与学习说明。": "Review schedule and study guide.",
+  "复习生词": "Review Words",
+  "复习答对后进入下一阶段，生词本中的绿点表示已通过的复习次数。": "A correct review moves to the next stage; green dots show passed reviews.",
+  "复习答错则从第 1 阶段重新开始；累计通过 8 次即视为已掌握。": "A wrong review restarts from stage 1; pass 8 reviews to master a word.",
+  "复习节奏": "Review pace",
+  "复习规则": "Review Rules",
+  "复习进度": "Review progress",
+  "复制备份码": "Copy backup code",
+  "大模型点评": "AI model feedback",
+  "天": "days",
+  "头像已保存。": "Avatar saved.",
+  "头像已更新。": "Avatar updated.",
+  "头像底色": "Avatar color",
+  "如：J 或 小明": "e.g. J or Amy",
+  "学习": "Study",
+  "学习准备就绪": "Ready to study",
+  "学习推荐范围": "Study Recommended Scope",
+  "学习新词": "Learn New Words",
+  "学习新词时答错或选择“不认识”的单词将自动加入此处。": "Words answered wrong or marked 'I don't know' are added here automatically.",
+  "学习新词时答错或选择“不认识”，单词会按时间表分批安排复习。": "Words missed while learning new words are scheduled according to the review timetable.",
+  "学习范围": "Study scope",
+  "学习记录保存在本设备的浏览器中，并归属于当前登录账号。更换设备前，请先复制备份码，再于新设备登录后粘贴并点击“恢复”。": "Progress is stored in this browser under your account. Before switching devices, copy your backup code, then paste and click Restore after signing in on the new device.",
+  "学习记录已恢复。": "Study record restored.",
+  "学习记录已自动云端保存，更换电脑或手机后直接登录即可继续使用。备份码可作为额外的数据备份手段。": "Progress is saved automatically to the cloud. Sign in on another computer or phone to continue. You can also use a backup code as an extra copy.",
+  "学习：": "Study:",
+  "完成": "Completed",
+  "实时预览": "Live Preview",
+  "密码": "Password",
+  "密码长度不得少于 4 个字符。": "Password must be at least 4 characters.",
+  "密码长度不得少于 6 个字符。": "Password must be at least 6 characters.",
+  "左右滑动查看更多菜单": "Swipe left/right for more menu options",
+  "已到期": "Due now",
+  "已加入生词本": "Added to wordbook",
+  "已恢复主题默认颜色。": "Restored default theme colors.",
+  "已恢复默认外观。": "Restored default appearance.",
+  "已恢复默认头像。": "Restored default avatar.",
+  "已掌握": "Mastered",
+  "已掌握的单词": "Mastered words",
+  "已掌握词条": "Mastered entries",
+  "已接触词条": "Words seen",
+  "已解锁": "Unlocked",
+  "已解锁 · Lv.": "Unlocked · Lv.",
+  "已通过": "Passed",
+  "应用推荐设置": "Apply Recommendations",
+  "应用选项": "App options",
+  "开始复习": "Start Review",
+  "开始学习新词": "Start Learning New Words",
+  "当前没有待复习的单词": "No words due for review",
+  "当前浏览器无法保存数据（可能处于无痕模式），注册失败。": "This browser cannot save data (possibly private mode); sign-up failed.",
+  "当前范围新词已学完，可重复巩固": "All new words in this scope are learned; revisit to reinforce",
+  "当前范围暂无已学词汇": "No learned words in this scope yet",
+  "当前范围的新词已全部学完": "All new words in this scope are learned",
+  "待复习": "Due",
+  "待复习词条": "Words due",
+  "待录入": "To be added",
+  "恢复": "Restore",
+  "恢复默认": "Reset",
+  "恢复默认外观": "Reset Appearance",
+  "我的账号": "My Account",
+  "或": "or",
+  "打开「更多」→「界面语言」，点选「中文」或「English」即可切换；注册新账号时也可直接选择语言。": "Open More → Interface Language and choose 中文 or English. You can also pick your language when creating an account.",
+  "批量导入单词": "Bulk Import Words",
+  "批量添加": "Bulk Add",
+  "按": "Press",
+  "按 Enter 或空格键继续": "Press Enter or Space to continue",
+  "按时复习有助于巩固记忆。建议先完成复习，再学习新词。": "Reviewing on time strengthens memory. Finish due reviews before learning new words.",
+  "接口地址": "API Base URL",
+  "推荐学习方案": "Recommended Study Plan",
+  "推荐每组词量：": "Recommended set size: ",
+  "推荐词库：": "Recommended word bank: ",
+  "提示：顶部选项栏可左右滑动，切换学习、生词本、AI 推荐、装扮、词库与更多；点「使用帮助」查看说明。": "Tip: Swipe the top menu horizontally for Study, Wordbook, AI Advisor, Personalization, Word Bank, and More. Tap Help for details.",
+  "搜索": "Search",
+  "搜索学生": "Search student",
+  "操作失败，请稍后重试。": "Operation failed. Please try again later.",
+  "教师正在整理 S1 词汇表，敬请期待。您可先选择其他词库继续学习。": "The S1 word list is being prepared. Please choose another bank for now.",
+  "数据备份与迁移": "Backup & Migration",
+  "新加坡名一教育": "Mingyi Education Singapore",
+  "新词": "New",
+  "无法连接服务器，请检查网络后刷新页面。": "Cannot reach the server. Check your network and refresh.",
+  "显示": "Show",
+  "显示单词时自动朗读": "Auto-pronounce words",
+  "显示密码": "Show password",
+  "显示文字（1-2 个字）": "Display text (1-2 characters)",
+  "暂无记录。": "No records yet.",
+  "更多": "More",
+  "更多：": "More:",
+  "朗读": "Pronounce",
+  "未加入生词本": "Not added to wordbook",
+  "未学新词": "Unlearned",
+  "未找到匹配的单词。": "No matching words found.",
+  "查看待复习单词；“复习到期单词”按计划复习，“全部练习”为补充练习。": "View due words. 'Review Due Words' follows your schedule; 'Practice All' is extra practice.",
+  "查看生词本": "View Wordbook",
+  "查看艾宾浩斯复习时间表、复习规则，以及切换中文 / English 界面语言。": "See the Ebbinghaus review timetable, review rules, and switch between 中文 / English.",
+  "标记掌握": "Mark mastered",
+  "根据答题记录评估词汇水平，推荐词库、每组词量与复习节奏。": "Estimates your level from your answers and recommends word bank, set size, and pace.",
+  "模型名称": "Model name",
+  "次": "",
+  "正在加载学生记录…": "Loading student record…",
+  "正在连接…": "Connecting…",
+  "正确率": "Accuracy",
+  "每组单词数": "Words per set",
+  "每行一个词条，英文与中文之间可用空格、逗号、| 或 Tab 分隔；可增加一列填写自定义助记（留空则自动生成）。支持直接从 Excel 或 Word 复制粘贴。": "One entry per line; separate English and Chinese with a space, comma, |, or Tab. An optional third column sets a custom mnemonic. Copy directly from Excel or Word.",
+  "水平评估": "Level Assessment",
+  "注册后，当前学习记录将自动保留，后续可使用用户名和密码登录。": "Your current progress is kept after signing up; sign in later with username and password.",
+  "注册并登录": "Sign Up & Sign In",
+  "注册新账号": "Create Account",
+  "注册账号": "Sign Up",
+  "添加": "Add",
+  "添加或批量导入自定义单词，也可复制、恢复备份码。": "Add or bulk-import custom words, and copy or restore a backup code.",
+  "添加自定义单词": "Add Custom Words",
+  "游客": "Guest",
+  "状态": "Status",
+  "生成 AI 点评": "Generate AI Feedback",
+  "生词本": "Wordbook",
+  "生词本中暂无单词。": "No words in your wordbook.",
+  "生词本中的“全部练习”为补充练习，不影响既定复习计划。": "'Practice All' is extra practice and does not change your review schedule.",
+  "生词本为空": "Wordbook is empty",
+  "生词本为空。学习新词时答错或选择“不认识”的单词将自动加入此处。": "Wordbook is empty. Missed words or words marked 'I don't know' appear here.",
+  "生词本：": "Wordbook:",
+  "用户名": "Username",
+  "用户名或密码错误，请重新输入。": "Incorrect username or password; please try again.",
+  "用户名过长（中文最多 10 个字）。": "Username is too long (max 10 Chinese characters).",
+  "用户头像": "User avatar",
+  "界面语言": "Interface Language",
+  "留空将自动生成助记提示，如谐音、词根或易混词对比": "Leave blank to auto-generate a mnemonic (homophone, root, or confusable word)",
+  "登录": "Sign In",
+  "登录后，学习记录、生词本及自定义单词将归属你的个人账号。": "After signing in, your progress, wordbook, and custom words belong to your account.",
+  "目标：": "Next goal: ",
+  "知道了": "Got it",
+  "确认密码": "Confirm password",
+  "答对前进：": "Correct → advance:",
+  "答错或选择“不认识”的单词将加入生词本。复习答对后进入下一阶段，答错则从第 1 阶段重新开始；累计通过 8 次复习即视为掌握。": "Words answered wrong or marked 'I don't know' go to your wordbook. Correct reviews advance a stage; wrong ones restart at stage 1. Pass 8 reviews to master a word.",
+  "答错重来：": "Wrong → restart:",
+  "答题正确率": "Answer accuracy",
+  "累计学习 100 个单词，或使用邀请码即可解锁主题配色与界面样式设置。": "Learn 100 words or use an invite code to unlock themes and interface styles.",
+  "累计学满 100 个单词或输入邀请码即可解锁主题配色与样式；连续学习每满 20 天解锁更多高级定制。": "Learn 100 words or use an invite code to unlock themes and styles; every 20 consecutive study days unlocks advanced customization.",
+  "继续": "Continue",
+  "继续学习新词": "Continue Learning",
+  "综合水平进度": "Overall level progress",
+  "美": "US",
+  "美音朗读": "US pronunciation",
+  "老师后台": "Teacher Console",
+  "背单词": "Vocabulary Trainer",
+  "自定义单词": "Custom words",
+  "至少 4 个字符": "At least 4 characters",
+  "至少 6 个字符": "At least 6 characters",
+  "艾宾浩斯复习时间表": "Ebbinghaus Review Timetable",
+  "英": "UK",
+  "英文": "English",
+  "英文或中文": "English or Chinese",
+  "英音朗读": "UK pronunciation",
+  "补充练习不影响既定复习计划。": "Extra practice does not affect your review schedule.",
+  "补充练习：": "Extra practice:",
+  "评估依据：各词库掌握情况、复习阶段、答题正确率与近 7 日活跃度；数据来源于当前账号的学习记录，随练习实时更新。": "Based on mastery per bank, review stage, accuracy, and 7-day activity. Data comes from your account and updates as you study.",
+  "词": "words",
+  "词库": "Word Bank",
+  "词库 · 添加单词": "Word Bank · Add Words",
+  "词库 · 添加单词：": "Word Bank · Add Words:",
+  "词根词缀": "Word Roots",
+  "词组搭配": "Phrases",
+  "词表": "Word list",
+  "该用户名已被注册，请更换用户名或直接登录。": "Username already taken; choose another or sign in.",
+  "请先学习一组新词。": "Learn a set of new words first.",
+  "请填写英文单词和中文释义。": "Please enter the English word and Chinese meaning.",
+  "请输入用户名。": "Please enter a username.",
+  "请输入英文单词及中文释义。词性可标注在中文释义前，例如：adj. 勇敢的。": "Enter an English word and its Chinese meaning. You may add a part of speech before the meaning, e.g. adj. 勇敢的.",
+  "请选择图片文件。": "Please choose an image file.",
+  "读取图片失败，请重试。": "Could not read the image; please try again.",
+  "读取学习记录失败，请刷新页面后重试。": "Could not load your record; please refresh and try again.",
+  "账号": "Account",
+  "账号信息仅保存在本设备的浏览器中。在公用设备上使用完毕后，请点击“退出登录”。密码遗忘无法找回，可重新注册新账号。": "Account info is stored in this browser. On shared devices, click 'Sign Out' when finished. Passwords cannot be recovered; create a new account if forgotten.",
+  "账号数据已云端保存，可在电脑、平板或手机上登录使用。请妥善保管密码；如需重置请联系管理员。在公用设备上使用完毕后，请点击“退出登录”。": "Account data is saved in the cloud; sign in on any device. Keep your password safe and contact the admin for a reset. On shared devices, click 'Sign Out' when finished.",
+  "近 7 日活跃": "Active in last 7 days",
+  "返回": "Back",
+  "连续学习天数": "Study streak (days)",
+  "退出登录": "Sign Out",
+  "选择“不认识”": "Selected 'I don't know'",
+  "选择对应的中文释义开始学习；答错或点“不认识”的单词会自动进入生词本，按遗忘曲线安排复习。": "Pick the matching Chinese meaning. Missed words or 'I don't know' go to your wordbook on a forgetting-curve schedule.",
+  "选择底色并填写显示文字，即可创建专属头像。": "Pick a color and enter 1-2 characters to create your avatar.",
+  "选择界面语言 / Choose interface language：": "选择界面语言 / Choose interface language: ",
+  "选择网站显示语言；单词与中文释义作为学习内容保持不变。": "Choose the interface language; English words and their Chinese meanings stay unchanged as study content.",
+  "选择词库": "Choose Word Bank",
+  "邀请码无效，请核对后重新输入。": "Invalid invite code; please check and try again.",
+  "邀请码验证成功，个性化装扮已解锁。": "Invite code accepted; personalization unlocked.",
+  "部分服务商不允许浏览器直接调用，如出现跨域（CORS）提示，请改用支持跨域的接口或由服务端代理转发。": "Some services block direct browser calls. If you see a CORS error, use a CORS-enabled endpoint or a server proxy.",
+  "配色方案已保存。": "Color scheme saved.",
+  "重新加入生词本": "Add back to wordbook",
+  "重新评估": "Reassess",
+  "重温已学": "Revisit Learned",
+  "重温词汇": "Revisit Words",
+  "键作答": "to answer",
+  "顶部这一行是功能菜单，屏幕较窄时可左右滑动，点选即可切换。": "The top row is the menu. On narrow screens, swipe left/right to see more options.",
+  "默认使用内置评估引擎，无需配置。如需大模型点评，请填写 OpenAI 兼容接口；密钥仅保存在本设备浏览器中，不会写入源码或云端学习记录。": "The built-in assessment works with no setup. For AI model feedback, enter an OpenAI-compatible endpoint; the key stays only in this browser and is never saved to the source or cloud records.",
+  "入门水平": "Beginner",
+  "基础水平": "Elementary",
+  "进阶水平": "Intermediate",
+  "巩固水平": "Upper Intermediate",
+  "基础阶段 · 对应 KET 预备": "Starter · Pre-KET",
+  "对应 KET（A2）词汇要求": "Matches KET (A2) vocabulary",
+  "对应 PET（B1）词汇要求": "Matches PET (B1) vocabulary",
+  "已覆盖 PET（B1）核心词汇": "Covers core PET (B1) vocabulary",
+  "KET（A2）": "KET (A2)",
+  "PET（B1）": "PET (B1)",
+  "B2 巩固与拓展": "B2 Consolidation & Extension",
+  "高阶阅读与输出": "Advanced reading & writing",
+  "界面语言已切换。": "Interface language switched.",
+  "Interface language switched.": "Interface language switched.",
+  "同步中断，请刷新页面重试": "Sync interrupted; please refresh and try again",
+  "正在保存…": "Saving…",
+  "已保存": "Saved",
+  "保存失败，请检查网络连接": "Save failed; check your network connection",
+  "Firebase 配置有误，请联系管理员检查 index.html 中的 FIREBASE 配置。": "Firebase configuration error; contact the admin to check FIREBASE in index.html.",
+  "该登录方式尚未在 Firebase 中启用，请联系管理员配置。": "This sign-in method is not enabled in Firebase; contact the admin.",
+  "浏览器已拦截弹出窗口，请允许弹窗后重试。": "The browser blocked the pop-up; allow pop-ups and try again.",
+  "当前网址尚未加入 Firebase 的“已授权网域”，请联系管理员配置。": "This domain is not authorized in Firebase; contact the admin.",
+  "请通过网站地址（https://oneedusg.github.io/…）访问后再使用 Google 登录，勿直接打开本地文件。": "Open the website URL (https://oneedusg.github.io/…) instead of a local file to use Google sign-in.",
+  "该邮箱已通过其他方式注册。请先使用原方式登录，再前往“账号”页完成关联。": "This email is registered with another method. Sign in that way first, then link it under Account.",
+  "无法连接网络，请检查网络设置后重试。": "Network unavailable; check your connection and retry.",
+  "尝试次数过多，请几分钟后再试。": "Too many attempts; please try again in a few minutes.",
+  "该账号已被停用，请联系管理员。": "This account is disabled; contact the admin.",
+  "密码错误，请重新输入。": "Incorrect password; please try again.",
+  "用户名不存在，请先注册。": "Username not found; please sign up first.",
+  "注册成功，已自动登录。": "Account created; you are now signed in.",
+  "登录成功。": "Signed in successfully.",
+  "请先登录。": "Please sign in first.",
+  "退出登录成功。": "Signed out.",
+  "学习记录已保存到云端。": "Progress saved to the cloud.",
+  "无待复习单词。": "No words due for review."
+};
+function tr(s) { return LANG === 'en' && EN[s] ? EN[s] : s; }
+/* 词库名与分组名属于数据标识，按显示层做英文映射，不改动底层键值 */
+function trLabel(s) {
+  if (LANG !== 'en') return s;
+  return EN[s] || s.replace(/^第\s*([\d–\-]+)\s*个$/, 'Words $1').replace(/^([A-Z0-9]+)\s*词汇$/, '$1 Vocabulary');
+}
+function applyLangDOM() {
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
+  document.title = LANG === 'en' ? 'Vocabulary Trainer · Mingyi Education Singapore' : '背单词 · 新加坡名一教育';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', tr(el.dataset.i18nAria)); });
+  document.querySelectorAll('[data-lang-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.langBtn === LANG)));
+  document.querySelectorAll('[data-reg-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.regLang === LANG)));
+}
+
 function freshPref() {
   return {unlocked: false, via: '', theme: 'classic', accent: '', band: '',
     radius: 'soft', font: 'default', size: 'md', density: 'comfortable',
-    pattern: 'none', shadow: 'solid', motion: 'full', codes: [], advTier: 0, adv: freshAdv(), avatar: null, t: 0};
+    pattern: 'none', shadow: 'solid', motion: 'full', codes: [], advTier: 0, adv: freshAdv(), avatar: null, lang: 'zh', t: 0};
 }
 function cleanAvatar(a) {
   if (!a || typeof a !== 'object') return null;
@@ -8801,6 +9148,7 @@ function cleanPref(p) {
     advTier: Math.max(0, Math.min(STREAK_MAX_TIER, +p.advTier || 0)),
     adv: cleanAdv(p.adv),
     avatar: cleanAvatar(p.avatar),
+    lang: pick('lang', ['zh', 'en']),
     t: +p.t || 0
   };
 }
@@ -8845,13 +9193,17 @@ function applyPref(raw) {
   const tag = document.querySelector('.tag');
   if (tag) tag.textContent = (can('brand') && a.tagline.trim()) ? a.tagline.trim() : 'Vocabulary trainer · 选择对应的中文释义';
   const badge = $('style-badge');
-  if (badge) { badge.hidden = !p.unlocked; badge.textContent = tier > 0 ? '已解锁 · Lv.' + tier : '已解锁'; }
+  if (badge) { badge.hidden = !p.unlocked; badge.textContent = tier > 0 ? tr('已解锁 · Lv.') + tier : tr('已解锁'); }
+  LANG = p.lang === 'en' ? 'en' : 'zh';
+  applyLangDOM();
   renderAvatar();
 }
 function setPref(patch, rerender = true) {
   if (!USER) return;
+  const langChanged = 'lang' in patch && patch.lang !== S.pref.lang;
   S.pref = cleanPref(Object.assign({}, S.pref, patch));
   S.pref.t = Date.now();
+  try { localStorage.setItem(LK + ':lang', S.pref.lang); } catch (e) {}
   applyPref(S.pref);
   clearTimeout(setTimer);
   saveL();
@@ -8861,6 +9213,7 @@ function setPref(patch, rerender = true) {
     cloudWrite({pref: S.pref});
   }
   if (rerender) renderStyle();
+  if (langChanged) { renderAll(); renderAI(); renderStyle(); renderAcct(); }
 }
 function skinToast(msg) {
   const old = document.querySelector('.skin-toast'); if (old) old.remove();
@@ -8884,7 +9237,7 @@ function verifyInvite(code) {
   if (!INVITE_HASHES.includes(h)) return false;
   const codes = Array.from(new Set((S.pref.codes || []).concat(h)));
   setPref({unlocked: true, via: 'code', codes});
-  skinToast('邀请码验证成功，个性化装扮已解锁。');
+  skinToast(tr('邀请码验证成功，个性化装扮已解锁。'));
   return true;
 }
 function checkStreakTier() {
@@ -9013,14 +9366,14 @@ function initStyle() {
     e.preventDefault();
     const msg = $('skin-msg'), code = $('skin-code') ? $('skin-code').value : '';
     if (verifyInvite(code)) return;
-    if (msg) msg.textContent = '邀请码无效，请核对后重新输入。';
+    if (msg) msg.textContent = tr('邀请码无效，请核对后重新输入。');
     const inp = $('skin-code'); if (inp) { inp.select(); inp.focus(); }
   });
   $('p-style').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.skinSet) { setPref({[b.dataset.skinSet]: b.dataset.skinVal}); return; }
     if (b.dataset.advSet) { setAdv({[b.dataset.advSet]: b.dataset.advVal}); return; }
-    if (b.id === 'skin-color-clear') { setPref({accent: '', band: ''}); skinToast('已恢复主题默认颜色。'); return; }
+    if (b.id === 'skin-color-clear') { setPref({accent: '', band: ''}); skinToast(tr('已恢复主题默认颜色。')); return; }
     if (b.dataset.advClear) {
       const k = b.dataset.advClear;
       if (k === 'accent2') setAdv({accent2: ''});
@@ -9037,7 +9390,7 @@ function initStyle() {
           radius: p.radius, font: p.font, size: p.size, density: p.density,
           pattern: p.pattern, shadow: p.shadow, motion: p.motion}, p.adv, {slots: []});
         setAdv({slots: slots.concat(snap)});
-        skinToast('配色方案已保存。');
+        skinToast(tr('配色方案已保存。'));
       } else if (act === 'load' || act === 'del') {
         const i = +b.dataset.slotIdx, snap = slots[i]; if (!snap) return;
         if (act === 'del') { setAdv({slots: slots.filter((_, j) => j !== i)}); return; }
@@ -9068,7 +9421,7 @@ function initStyle() {
   $('skin-reset').addEventListener('click', () => {
     if (!USER || !S.pref || !S.pref.unlocked) return;
     setPref(Object.assign(freshPref(), {unlocked: true, via: S.pref.via, codes: S.pref.codes, advTier: S.pref.advTier}));
-    skinToast('已恢复默认外观。');
+    skinToast(tr('已恢复默认外观。'));
   });
 }
 
@@ -9085,7 +9438,9 @@ function setMode(m) {
   mode = m;
   showForgot(false);
   $('m-login').setAttribute('aria-selected', m === 'login'); $('m-signup').setAttribute('aria-selected', m === 'signup');
-  $('ap2w').hidden = m === 'login'; $('ago').textContent = m === 'login' ? '登录' : '注册并登录';
+  $('ap2w').hidden = m === 'login'; $('ago').textContent = tr(m === 'login' ? '登录' : '注册并登录');
+  $('reglang').hidden = m !== 'signup';
+  document.querySelectorAll('[data-reg-lang]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.regLang === LANG)));
   $('aforbtn').hidden = m !== 'login';
   $('ap').autocomplete = m === 'login' ? 'current-password' : 'new-password';
   $('aerr').textContent = '';
@@ -9225,7 +9580,7 @@ function studentRow(id, v, created) {
 }
 async function loadAdmin() {
   if (!isAdmin()) return;
-  $('adinfo').textContent = '正在加载学生记录…'; $('adrefresh').disabled = true;
+  $('adinfo').textContent = tr('正在加载学生记录…'); $('adrefresh').disabled = true;
   try {
     const list = [];
     if (FIREBASE) {
@@ -9305,7 +9660,7 @@ function toEmail(name) {
   return 'u-' + Array.from(b, x => x.toString(16).padStart(2, '0')).join('') + '@students.example.com';
 }
 function authMsg(code) {
-  return ({
+  return tr(({
     'auth/email-already-in-use': '该用户名已被注册，请更换用户名或直接登录。',
     'auth/invalid-credential': '用户名或密码错误，请重新输入。',
     'auth/invalid-login-credentials': '用户名或密码错误，请重新输入。',
@@ -9322,24 +9677,24 @@ function authMsg(code) {
     'auth/operation-not-allowed': '该登录方式尚未在 Firebase 中启用，请联系管理员配置。',
     'auth/popup-blocked': '浏览器已拦截弹出窗口，请允许弹窗后重试。',
     'auth/unauthorized-domain': '当前网址尚未加入 Firebase 的“已授权网域”，请联系管理员配置。',
-  })[code] ?? (/api-key|invalid-api|configuration|app-not-authorized|unauthorized-domain/.test(code || '') ? 'Firebase 配置有误，请联系管理员检查 index.html 中的 FIREBASE 配置。' : '操作失败，请稍后重试。');
+  })[code] ?? (/api-key|invalid-api|configuration|app-not-authorized|unauthorized-domain/.test(code || '') ? 'Firebase 配置有误，请联系管理员检查 index.html 中的 FIREBASE 配置。' : '操作失败，请稍后重试。'));
 }
 let pendingSignup = null;
 async function initCloud() {
   $('ago').disabled = true; $('aerr').textContent = '';
-  $('anote').textContent = '正在连接…';
+  $('anote').textContent = tr('正在连接…');
   try {
     for (const m of ['app', 'auth', 'firestore']) await loadScript(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`);
     firebase.initializeApp(FIREBASE);
     CLOUD = {auth: firebase.auth(), db: firebase.firestore()};
   } catch (e) {
-    $('aerr').textContent = '无法连接服务器，请检查网络后刷新页面。';
+    $('aerr').textContent = tr('无法连接服务器，请检查网络后刷新页面。');
     $('anote').textContent = ''; return;
   }
-  $('anote').textContent = '账号数据已云端保存，可在电脑、平板或手机上登录使用。请妥善保管密码；如需重置请联系管理员。在公用设备上使用完毕后，请点击“退出登录”。';
+  $('anote').textContent = tr('账号数据已云端保存，可在电脑、平板或手机上登录使用。请妥善保管密码；如需重置请联系管理员。在公用设备上使用完毕后，请点击“退出登录”。');
   $('ago').disabled = false;
   $('gwrap').hidden = false;
-  CLOUD.auth.onAuthStateChanged(u => { if (u) startCloud(u).catch(() => { $('aerr').textContent = '读取学习记录失败，请刷新页面后重试。'; CLOUD.auth.signOut(); }); else if (!USER) lock(true); });
+  CLOUD.auth.onAuthStateChanged(u => { if (u) startCloud(u).catch(() => { $('aerr').textContent = tr('读取学习记录失败，请刷新页面后重试。'); CLOUD.auth.signOut(); }); else if (!USER) lock(true); });
 }
 function applyRemote(v) {
   const prevStat = S.stat, prevPref = S.pref;
@@ -9385,15 +9740,16 @@ async function startCloud(user) {
 }
 async function submitCloud(name, pw, err) {
   const email = toEmail(name);
-  if (!email) { err.textContent = '用户名过长（中文最多 10 个字）。'; return; }
-  if (pw.length < 6) { err.textContent = '密码长度不得少于 6 个字符。'; $('ap').focus(); return; }
-  if (mode === 'signup' && pw !== $('ap2').value) { err.textContent = '两次输入的密码不一致。'; $('ap2').focus(); return; }
+  if (!email) { err.textContent = tr('用户名过长（中文最多 10 个字）。'); return; }
+  if (pw.length < 6) { err.textContent = tr('密码长度不得少于 6 个字符。'); $('ap').focus(); return; }
+  if (mode === 'signup' && pw !== $('ap2').value) { err.textContent = tr('两次输入的密码不一致。'); $('ap2').focus(); return; }
   const P = firebase.auth.Auth.Persistence;
   await CLOUD.auth.setPersistence($('arem').checked ? P.LOCAL : P.SESSION);
   if (mode === 'signup') {
     /* A student who already studied in this browser keeps that progress in the new online account. */
     let data = fresh();
     try { const r = JSON.parse(localStorage.getItem(LK + ':' + ukey(name)) || 'null'); if (r) { data.prog = r.prog || {}; data.mine = r.mine || []; data.stat = cleanStat(r.stat); data.pref = cleanPref(r.pref); Object.assign(data.set, r.set || {}); } } catch (x) {}
+    data.pref.lang = selectedRegLang();
     pendingSignup = {email, name, data};
     await CLOUD.auth.createUserWithEmailAndPassword(email, pw);
   } else await CLOUD.auth.signInWithEmailAndPassword(email, pw);
@@ -9423,16 +9779,17 @@ async function guestSignup() {
   const u = CLOUD && CLOUD.auth.currentUser;
   if (!u || !u.isAnonymous) return;
   const name = $('gsu').value.trim().replace(/\s+/g, ' '), pw = $('gsp').value;
-  if (!name) { m.textContent = '请输入用户名。'; $('gsu').focus(); return; }
+  if (!name) { m.textContent = tr('请输入用户名。'); $('gsu').focus(); return; }
   const email = toEmail(name);
-  if (!email) { m.textContent = '用户名过长（中文最多 10 个字）。'; return; }
-  if (pw.length < 6) { m.textContent = '密码长度不得少于 6 个字符。'; $('gsp').focus(); return; }
-  if (pw !== $('gsp2').value) { m.textContent = '两次输入的密码不一致。'; $('gsp2').focus(); return; }
+  if (!email) { m.textContent = tr('用户名过长（中文最多 10 个字）。'); return; }
+  if (pw.length < 6) { m.textContent = tr('密码长度不得少于 6 个字符。'); $('gsp').focus(); return; }
+  if (pw !== $('gsp2').value) { m.textContent = tr('两次输入的密码不一致。'); $('gsp2').focus(); return; }
   const b = $('gsgo'); b.disabled = true;
   try {
     await u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(email, pw));
     cloudWrite({name}); $('who').textContent = name;
     $('gsu').value = ''; $('gsp').value = ''; $('gsp2').value = '';
+    setPref({lang: selectedRegLang()});
     guestUI(); renderAcct(); showRank();
   } catch (x) { console.error('guest signup:', x); m.textContent = authMsg(x && x.code); }
   finally { b.disabled = false; }
@@ -9512,31 +9869,31 @@ function initAvatar() {
   $('avatar-save').addEventListener('click', () => {
     const bg = $('avatar-bg').value, text = $('avatar-text').value.trim().slice(0, 2) || avatarInitial();
     setPref({avatar: {type: 'letter', bg, text}}, false);
-    renderAvatar(); $('avatarmsg').textContent = '头像已保存。';
+    renderAvatar(); $('avatarmsg').textContent = tr('头像已保存。');
   });
   $('avatar-reset').addEventListener('click', () => {
     $('avatar-creator').hidden = true;
     setPref({avatar: null}, false);
-    renderAvatar(); $('avatarmsg').textContent = '已恢复默认头像。';
+    renderAvatar(); $('avatarmsg').textContent = tr('已恢复默认头像。');
   });
   $('avatarfile').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0]; e.target.value = '';
     if (!f) return;
-    if (!f.type.startsWith('image/')) { $('avatarmsg').textContent = '请选择图片文件。'; return; }
+    if (!f.type.startsWith('image/')) { $('avatarmsg').textContent = tr('请选择图片文件。'); return; }
     const rd = new FileReader();
-    rd.onerror = () => { $('avatarmsg').textContent = '读取图片失败，请重试。'; };
+    rd.onerror = () => { $('avatarmsg').textContent = tr('读取图片失败，请重试。'); };
     rd.onload = () => {
       const img = new Image();
-      img.onerror = () => { $('avatarmsg').textContent = '图片格式无法识别。'; };
+      img.onerror = () => { $('avatarmsg').textContent = tr('图片格式无法识别。'); };
       img.onload = () => {
         const side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
         const cv = document.createElement('canvas'); cv.width = cv.height = 240;
         cv.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, 240, 240);
         const data = cv.toDataURL('image/jpeg', .82);
-        if (data.length > 210000) { $('avatarmsg').textContent = '图片过大，请换一张较小的图片。'; return; }
+        if (data.length > 210000) { $('avatarmsg').textContent = tr('图片过大，请换一张较小的图片。'); return; }
         setPref({avatar: {type: 'img', data}}, false);
         $('avatar-creator').hidden = true;
-        renderAvatar(); $('avatarmsg').textContent = '头像已更新。';
+        renderAvatar(); $('avatarmsg').textContent = tr('头像已更新。');
       };
       img.src = rd.result;
     };
@@ -9549,7 +9906,10 @@ function renderAcct() {
   Object.values(OAUTH).forEach(o => {
     const info = u && u.providerData.find(d => d.providerId === o.id);
     $(o.pre + 'msg').textContent = '';
-    $(o.pre + 'state').textContent = info ? '已关联 ' + o.label + '：' + (info.email || info.displayName || '') : '尚未关联 ' + o.label + ' 账号。';
+    const acc = info ? (info.email || info.displayName || '') : '';
+    $(o.pre + 'state').textContent = info
+      ? (LANG === 'en' ? `Linked to ${o.label}: ${acc}` : `已关联 ${o.label}：${acc}`)
+      : (LANG === 'en' ? `Not linked to ${o.label} yet.` : `尚未关联 ${o.label} 账号。`);
     $(o.pre + 'connect').hidden = !!info;
   });
 }
@@ -9562,7 +9922,7 @@ async function oauthConnect(key) {
     const wasGuest = u.isAnonymous;
     const res = await u.linkWithPopup(o.make());
     if (wasGuest) { const n = niceName(res.user); cloudWrite({name: n}); $('who').textContent = n; guestUI(); showRank(); }
-    renderAcct(); $(o.pre + 'msg').textContent = '关联成功。';
+    renderAcct(); $(o.pre + 'msg').textContent = tr('关联成功。');
   } catch (x) {
     console.error(o.label + ' link:', x);
     const c = x && x.code;
@@ -9576,7 +9936,7 @@ async function submitAuth(e) {
   e.preventDefault();
   const name = $('au').value.trim().replace(/\s+/g, ' '), pw = $('ap').value, k = ukey(name), err = $('aerr');
   err.textContent = '';
-  if (!name) { err.textContent = '请输入用户名。'; $('au').focus(); return; }
+  if (!name) { err.textContent = tr('请输入用户名。'); $('au').focus(); return; }
   if (FIREBASE) {
     if (!CLOUD) return;
     $('ago').disabled = true;
@@ -9585,26 +9945,27 @@ async function submitAuth(e) {
     finally { $('ago').disabled = false; }
     return;
   }
-  if (pw.length < 4) { err.textContent = '密码长度不得少于 4 个字符。'; $('ap').focus(); return; }
+  if (pw.length < 4) { err.textContent = tr('密码长度不得少于 4 个字符。'); $('ap').focus(); return; }
   const acc = loadAcc();
   $('ago').disabled = true;
   try {
     if (mode === 'signup') {
-      if (acc.users[k]) { err.textContent = '该用户名已被注册，请更换用户名或直接登录。'; return; }
-      if (pw !== $('ap2').value) { err.textContent = '两次输入的密码不一致。'; $('ap2').focus(); return; }
+      if (acc.users[k]) { err.textContent = tr('该用户名已被注册，请更换用户名或直接登录。'); return; }
+      if (pw !== $('ap2').value) { err.textContent = tr('两次输入的密码不一致。'); $('ap2').focus(); return; }
       const alg = canPbkdf2() ? 'pbkdf2' : 'sha', salt = newSalt();
       const first = !Object.keys(acc.users).length;
       acc.users[k] = {name, salt, alg, hash: await hashPw(pw, salt, alg), created: Date.now()};
-      if (!saveAcc(acc)) { err.textContent = '当前浏览器无法保存数据（可能处于无痕模式），注册失败。'; return; }
+      if (!saveAcc(acc)) { err.textContent = tr('当前浏览器无法保存数据（可能处于无痕模式），注册失败。'); return; }
       /* Progress saved before accounts existed goes to the first account made in this browser. */
       if (first) { try { const old = localStorage.getItem(LK); if (old && !localStorage.getItem(LK + ':' + k)) { localStorage.setItem(LK + ':' + k, old); localStorage.removeItem(LK); } } catch (x) {} }
       enter(name, $('arem').checked);
+      setPref({lang: selectedRegLang()});
     } else {
       const u = acc.users[k];
-      if (!u || (await hashPw(pw, u.salt, u.alg)) !== u.hash) { err.textContent = '用户名或密码错误，请重新输入。'; $('ap').select(); return; }
+      if (!u || (await hashPw(pw, u.salt, u.alg)) !== u.hash) { err.textContent = tr('用户名或密码错误，请重新输入。'); $('ap').select(); return; }
       enter(u.name, $('arem').checked);
     }
-  } catch (x) { err.textContent = '操作失败，请稍后重试。'; }
+  } catch (x) { err.textContent = tr('操作失败，请稍后重试。'); }
   finally { $('ago').disabled = false; }
 }
 
@@ -10523,19 +10884,19 @@ function getEmoji(x) {
 function renderDetailCard(x, a, it) {
   const info = EXTRA[x.k] || DCACHE.get(x.k) || null;
   const total = Q.queue.length;
-  const tabs = [['ex','例句'],['root','词根词缀'],['syn','同义替换'],['phrases','词组搭配'],['tip','助记']];
+  const tabs = [['ex', tr('例句')],['root', tr('词根词缀')],['syn', tr('同义替换')],['phrases', tr('词组搭配')],['tip', tr('助记')]];
   const us = info && info.us ? info.us : '';
   const uk = info && info.uk ? info.uk : '';
   return `<div class="dcard">
-    <div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再次练习' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
+    <div class="top"><span>${tr(MODE_L[Q.mode])}${it.again ? ' · ' + tr('再次练习') : ''}</span><span>${Q.i + 1} / ${total}</span></div>
     <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
     <div class="dhead">
       <h2 class="dword" lang="en">${esc(x.w)}</h2>
-      <span class="dbadge">${a.i < 0 ? '选择“不认识”' : '回答错误'} · ${Q.mode !== 'practice' && !it.again ? '已加入生词本' : '未加入生词本'}</span>
+      <span class="dbadge">${tr(a.i < 0 ? '选择“不认识”' : '回答错误')} · ${tr(Q.mode !== 'practice' && !it.again ? '已加入生词本' : '未加入生词本')}</span>
     </div>
     <div class="dpron">
-      <button class="pbtn" data-say="${esc(x.w)}" data-accent="en-US" aria-label="美音朗读">${SPK} 美${us ? ' ' + esc(us) : ''}</button>
-      <button class="pbtn" data-say="${esc(x.w)}" data-accent="en-GB" aria-label="英音朗读">${SPK} 英${uk ? ' ' + esc(uk) : ''}</button>
+      <button class="pbtn" data-say="${esc(x.w)}" data-accent="en-US" aria-label="${tr('美音朗读')}">${SPK} ${tr('美')}${us ? ' ' + esc(us) : ''}</button>
+      <button class="pbtn" data-say="${esc(x.w)}" data-accent="en-GB" aria-label="${tr('英音朗读')}">${SPK} ${tr('英')}${uk ? ' ' + esc(uk) : ''}</button>
     </div>
     <div class="dmean-row">${(() => { const v = getEmoji(x); return v ? `<div class="dvis ${v[1]}" aria-hidden="true"><span>${v[0]}</span></div>` : ''; })()}<div class="dmean">${esc(x.zh)}</div></div>
     <div class="dbox">
@@ -10543,8 +10904,8 @@ function renderDetailCard(x, a, it) {
       <div class="dbody" id="dbody">${renderDetailBody(x, info, DTAB)}</div>
     </div>
     <div class="dfoot">
-      <span class="hint">按 Enter 或空格键继续</span>
-      <button class="btn dnext" data-act="next">继续</button>
+      <span class="hint">${tr('按 Enter 或空格键继续')}</span>
+      <button class="btn dnext" data-act="next">${tr('继续')}</button>
     </div>
   </div>`;
 }
@@ -10596,11 +10957,11 @@ function show() {
   const c = $('card');
   if (!Q) { c.innerHTML = welcome(); return; }
   if (Q.empty) {
-    const msg = Q.mode === 'learn' ? ['当前范围的新词已全部学完', '可选择“重温已学词汇”进行巩固，或切换其他学习范围。']
-      : Q.mode === 'review' ? ['当前没有待复习的单词', nextDueText()]
-      : Q.mode === 'revisit' ? ['当前范围暂无已学词汇', '请先学习一组新词。']
-      : ['生词本为空', '学习新词时答错或选择“不认识”的单词将自动加入此处。'];
-    c.innerHTML = `<p class="big">${msg[0]}</p><p class="sub">${esc(msg[1])}</p><div class="row"><button class="btn" data-act="learn">学习新词</button><button class="btn alt" data-act="home">返回</button></div>`;
+    const msg = Q.mode === 'learn' ? [tr('当前范围的新词已全部学完'), tr('可选择“重温已学词汇”进行巩固，或切换其他学习范围。')]
+      : Q.mode === 'review' ? [tr('当前没有待复习的单词'), nextDueText()]
+      : Q.mode === 'revisit' ? [tr('当前范围暂无已学词汇'), tr('请先学习一组新词。')]
+      : [tr('生词本为空'), tr('学习新词时答错或选择“不认识”的单词将自动加入此处。')];
+    c.innerHTML = `<p class="big">${tr(msg[0])}</p><p class="sub">${esc(tr(msg[1]))}</p><div class="row"><button class="btn" data-act="learn">${tr('学习新词')}</button><button class="btn alt" data-act="home">${tr('返回')}</button></div>`;
     return;
   }
   if (Q.i >= Q.queue.length) { c.innerHTML = summary(); return; }
@@ -10629,11 +10990,11 @@ function show() {
     return;
   }
   let foot;
-  if (!a) foot = `<button class="link" data-act="dunno">不认识</button><span class="hint">按 ${Q.cur.opts.length === 1 ? '1' : '1 – ' + Q.cur.opts.length} 键作答</span>`;
-  else foot = `<span class="fb ok">回答正确</span><button class="btn" data-act="next">下一题</button>`;
-  c.innerHTML = `<div class="top"><span>${MODE_L[Q.mode]}${it.again ? ' · 再次练习' : ''}</span><span>${Q.i + 1} / ${total}</span></div>
+  if (!a) foot = `<button class="link" data-act="dunno">${tr('不认识')}</button><span class="hint">${tr('按')} ${Q.cur.opts.length === 1 ? '1' : '1 – ' + Q.cur.opts.length} ${tr('键作答')}</span>`;
+  else foot = `<span class="fb ok">${tr('回答正确')}</span><button class="btn" data-act="next">${tr('下一题')}</button>`;
+  c.innerHTML = `<div class="top"><span>${tr(MODE_L[Q.mode])}${it.again ? ' · ' + tr('再次练习') : ''}</span><span>${Q.i + 1} / ${total}</span></div>
     <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
-    <div class="word"><h2 lang="en">${esc(x.w)}</h2><button class="spk" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button></div>
+    <div class="word"><h2 lang="en">${esc(x.w)}</h2><button class="spk" data-say="${esc(x.w)}" aria-label="${tr('朗读')} ${esc(x.w)}">${SPK}</button></div>
     <div class="opts">${optsHtml}</div><div class="foot">${foot}</div>`;
   if (a) { const n = c.querySelector('[data-act=next]'); if (n) n.focus({preventScroll: true}); }
 }
@@ -10671,27 +11032,27 @@ function next() { clearTimeout(timer); if (!Q) return; Q.i++; show(); }
 function summary() {
   const n = Q.ok + Q.bad, pct = n ? Math.round(Q.ok / n * 100) : 0;
   const d = dueNow().length;
-  let line = `答对 ${Q.ok} 题，答错 ${Q.bad} 题。`;
-  if (Q.mode === 'learn' && Q.added) line += `${Q.added} 个不熟悉单词已加入生词本，将于 5 分钟后进行首次复习。`;
-  if (Q.mode === 'review') line += d ? `仍有 ${d} 个单词待复习。` : nextDueText();
-  if (Q.mode === 'practice') line += '补充练习不影响既定复习计划。';
-  if (Q.mode === 'revisit') line += Q.added ? `重温中答错的 ${Q.added} 个单词已重新加入生词本。` : '全部回答正确，原复习计划保持不变。';
-  return `<div class="top"><span>${MODE_L[Q.mode]} · 完成</span><span>${n} / ${n}</span></div><div class="bar"><i style="width:100%"></i></div>
-    <p class="big">正确率 ${pct}%</p><p class="sub">${esc(line)}</p>
-    <div class="row">${d ? `<button class="btn" data-act="review">复习生词（${d}）</button>` : ''}${Q.mode === 'revisit' ? `<button class="btn${d ? ' alt' : ''}" data-act="revisit">再重温一组</button>` : `<button class="btn${d ? ' alt' : ''}" data-act="learn">继续学习新词</button>`}<button class="btn alt" data-act="book">查看生词本</button></div>`;
+  let line = LANG === 'en' ? `${Q.ok} correct, ${Q.bad} incorrect.` : `答对 ${Q.ok} 题，答错 ${Q.bad} 题。`;
+  if (Q.mode === 'learn' && Q.added) line += LANG === 'en' ? ` ${Q.added} unfamiliar words were added to your wordbook; first review in 5 minutes.` : `${Q.added} 个不熟悉单词已加入生词本，将于 5 分钟后进行首次复习。`;
+  if (Q.mode === 'review') line += d ? (LANG === 'en' ? ` ${d} words still due for review.` : `仍有 ${d} 个单词待复习。`) : nextDueText();
+  if (Q.mode === 'practice') line += tr('补充练习不影响既定复习计划。');
+  if (Q.mode === 'revisit') line += Q.added ? (LANG === 'en' ? ` ${Q.added} words missed during review were added to your wordbook.` : `重温中答错的 ${Q.added} 个单词已重新加入生词本。`) : tr('全部回答正确，原复习计划保持不变。');
+  return `<div class="top"><span>${tr(MODE_L[Q.mode])} · ${tr('完成')}</span><span>${n} / ${n}</span></div><div class="bar"><i style="width:100%"></i></div>
+    <p class="big">${tr('正确率')} ${pct}%</p><p class="sub">${esc(line)}</p>
+    <div class="row">${d ? `<button class="btn" data-act="review">${tr('复习生词')}（${d}）</button>` : ''}${Q.mode === 'revisit' ? `<button class="btn${d ? ' alt' : ''}" data-act="revisit">${tr('再重温一组')}</button>` : `<button class="btn${d ? ' alt' : ''}" data-act="learn">${tr('继续学习新词')}</button>`}<button class="btn alt" data-act="book">${tr('查看生词本')}</button></div>`;
 }
 function nextDueText() {
   const l = learning();
-  return l.length ? `下一次复习：${fmtDue(l[0][1].due)}（${W.get(l[0][0]).w}）。` : '生词本中暂无单词。';
+  return l.length ? (LANG === 'en' ? `Next review: ${fmtDue(l[0][1].due)} (${W.get(l[0][0]).w}).` : `下一次复习：${fmtDue(l[0][1].due)}（${W.get(l[0][0]).w}）。`) : tr('生词本中暂无单词。');
 }
 function welcome() {
   const d = dueNow().length, nw = newIn(S.set.scope).length, rv = learnedIn(S.set.scope).length;
   const s1Empty = S.set.book === 'S1' && !nw && !rv;
-  const head = s1Empty ? 'S1 词汇待录入' : d ? `有 ${d} 个生词待复习` : nw ? '开始学习新词' : '当前范围新词已学完，可重复巩固';
-  const sub = s1Empty ? '教师正在整理 S1 词汇表，敬请期待。您可先选择其他词库继续学习。' : d ? '按时复习有助于巩固记忆。建议先完成复习，再学习新词。' : nw ? `每组 ${S.set.n} 个单词。请根据英文单词从三个中文释义中选出正确项；若选择“不认识”，该词将加入生词本。` : nextDueText();
-  return `<div class="top"><span>学习准备就绪</span><span></span></div><div class="bar"><i style="width:0"></i></div>
+  const head = s1Empty ? tr('S1 词汇待录入') : d ? (LANG === 'en' ? `${d} words due for review` : `有 ${d} 个生词待复习`) : nw ? tr('开始学习新词') : tr('当前范围新词已学完，可重复巩固');
+  const sub = s1Empty ? tr('教师正在整理 S1 词汇表，敬请期待。您可先选择其他词库继续学习。') : d ? tr('按时复习有助于巩固记忆。建议先完成复习，再学习新词。') : nw ? (LANG === 'en' ? `${S.set.n} words per set. Pick the correct Chinese meaning for each English word; choosing “I don't know” adds it to your wordbook.` : `每组 ${S.set.n} 个单词。请根据英文单词从三个中文释义中选出正确项；若选择“不认识”，该词将加入生词本。`) : nextDueText();
+  return `<div class="top"><span>${tr('学习准备就绪')}</span><span></span></div><div class="bar"><i style="width:0"></i></div>
     <p class="big">${esc(head)}</p><p class="sub">${esc(sub)}</p>
-    <div class="row">${d ? `<button class="btn" data-act="review">开始复习（${d}）</button>` : ''}${nw ? `<button class="btn${d ? ' alt' : ''}" data-act="learn">学习新词</button>` : ''}${rv ? `<button class="btn${d || nw ? ' alt' : ''}" data-act="revisit">重温已学（${rv}）</button>` : ''}<button class="btn alt" data-act="bank">添加自定义单词</button></div>`;
+    <div class="row">${d ? `<button class="btn" data-act="review">${tr('开始复习')}（${d}）</button>` : ''}${nw ? `<button class="btn${d ? ' alt' : ''}" data-act="learn">${tr('学习新词')}</button>` : ''}${rv ? `<button class="btn${d || nw ? ' alt' : ''}" data-act="revisit">${tr('重温已学')}（${rv}）</button>` : ''}<button class="btn alt" data-act="bank">${tr('添加自定义单词')}</button></div>`;
 }
 
 /* ---------- AI learning advisor ---------- */
@@ -10777,17 +11138,37 @@ function aiRecommend(p, lv) {
   const avg = p.active7 ? Math.round(p.ans7 / p.active7) : 0;
   let size = avg < 8 ? 5 : avg < 20 ? 10 : avg < 40 ? 15 : 20;
   if (p.due > 30 && size > 10) size = 10;
-  const rhythm = p.due >= size
-    ? `当前有 ${p.due} 个生词到期，建议先完成到期复习，再按每组 ${size} 个推进「${book.name}」。`
-    : p.due > 0
-      ? `建议先完成 ${p.due} 个到期复习，再学习 ${size} 个新词，并在 5 分钟后完成首次复习。`
-      : `当前无到期复习，建议按每组 ${size} 个学习「${book.name}」新词，并于当日完成首次复习。`;
-  return {bookId: pick.id, bookName: book.name, scope: group ? group.id : 'book:' + pick.id,
-    groupName: group ? group.name : '全部', newCount: pick.total - pick.mastered,
+  const rhythm = LANG === 'en'
+    ? (p.due >= size
+      ? `${p.due} words are due. Finish due reviews first, then study ${trLabel(book.name)} in sets of ${size}.`
+      : p.due > 0
+        ? `Complete ${p.due} due reviews, then learn ${size} new words and do the first review in 5 minutes.`
+        : `No due reviews. Learn ${size} new words from ${trLabel(book.name)} and complete the first review today.`)
+    : (p.due >= size
+      ? `当前有 ${p.due} 个生词到期，建议先完成到期复习，再按每组 ${size} 个推进「${trLabel(book.name)}」。`
+      : p.due > 0
+        ? `建议先完成 ${p.due} 个到期复习，再学习 ${size} 个新词，并在 5 分钟后完成首次复习。`
+        : `当前无到期复习，建议按每组 ${size} 个学习「${trLabel(book.name)}」新词，并于当日完成首次复习。`);
+  return {bookId: pick.id, bookName: trLabel(book.name), scope: group ? group.id : 'book:' + pick.id,
+    groupName: group ? trLabel(group.name) : tr('全部'), newCount: pick.total - pick.mastered,
     size, rhythm, avg};
 }
 function aiComment(p, lv, r) {
   const lines = [];
+  if (LANG === 'en') {
+    lines.push(`Based on ${p.touched} words seen, ${p.mastered} mastered, and your review record, your estimated level is ${lv.code} (${tr(lv.name)}). Next milestone: ${tr(lv.next)}.`);
+    if (p.acc === null) lines.push('Too few answers so far; complete a few sets for a more accurate estimate.');
+    else if (p.acc >= 85) lines.push(`Accuracy ${p.acc}% is strong. You can increase set size and move to a higher-level bank.`);
+    else if (p.acc >= 65) lines.push(`Accuracy ${p.acc}% is steady. Keep reviewing on time to avoid forgetting.`);
+    else lines.push(`Accuracy ${p.acc}%. Consider fewer new words per set and clear due reviews first.`);
+    if (p.due >= 20) lines.push(`${p.due} words are due; clear them today to avoid a backlog.`);
+    else if (p.due > 0) lines.push(`${p.due} words are due; finish reviews before learning new words.`);
+    if (p.wrTotal >= 10) lines.push(`${p.wrTotal} mistakes recorded. Review the mnemonics and word roots for missed words.`);
+    if (p.active7 <= 1) lines.push('Active on few days in the past week; set a fixed daily study time.');
+    else lines.push(`Studied on ${p.active7} of the last 7 days. Keep reviews a priority.`);
+    lines.push(`Next step: ${r.rhythm}`);
+    return lines.join('\n');
+  }
   lines.push(`综合 ${p.touched} 个已接触词条、${p.mastered} 个已掌握词条与复习表现，当前词汇水平评估为 ${lv.code}（${lv.name}），建议以「${lv.next}」为下一阶段目标。`);
   if (p.acc === null) lines.push('目前答题样本较少，完成几组练习后，评估结果与推荐将更为准确。');
   else if (p.acc >= 85) lines.push(`答题正确率 ${p.acc}%，基础较为扎实，可适当提高每组新词量，并优先拓展更高阶词库。`);
@@ -10804,33 +11185,35 @@ function aiComment(p, lv, r) {
 function renderAI() {
   const p = aiProfile(), lv = aiLevel(p), r = aiRecommend(p, lv);
   AI_CACHE = {p, lv, r};
-  $('ailevel').innerHTML = `<h3>水平评估</h3>
-    <div class="ai-lv"><div class="lv">${lv.code}</div><div class="meta"><b>${esc(lv.name)}</b><span>${esc(lv.exam)}</span></div></div>
-    <div class="ai-meter" role="progressbar" aria-label="综合水平进度" aria-valuenow="${lv.score}" aria-valuemin="0" aria-valuemax="100"><i style="width:${lv.score}%"></i></div>
+  $('ailevel').innerHTML = `<h3>${tr('水平评估')}</h3>
+    <div class="ai-lv"><div class="lv">${lv.code}</div><div class="meta"><b>${esc(tr(lv.name))}</b><span>${esc(tr(lv.exam))}</span></div></div>
+    <div class="ai-meter" role="progressbar" aria-label="${tr('综合水平进度')}" aria-valuenow="${lv.score}" aria-valuemin="0" aria-valuemax="100"><i style="width:${lv.score}%"></i></div>
     <div class="ai-kpis">
-      <div class="ai-kpi"><b>${p.touched}</b><span>已接触词条</span></div>
-      <div class="ai-kpi"><b>${p.mastered}</b><span>已掌握词条</span></div>
-      <div class="ai-kpi"><b>${p.acc === null ? '—' : p.acc + '%'}</b><span>${p.accMeasured ? '答题正确率' : '估算正确率'}</span></div>
-      <div class="ai-kpi"><b>${p.active7} / 7 天</b><span>近 7 日活跃</span></div>
-      <div class="ai-kpi"><b>${p.due}</b><span>待复习词条</span></div>
-      <div class="ai-kpi"><b>${p.mine}</b><span>自定义单词</span></div>
+      <div class="ai-kpi"><b>${p.touched}</b><span>${tr('已接触词条')}</span></div>
+      <div class="ai-kpi"><b>${p.mastered}</b><span>${tr('已掌握词条')}</span></div>
+      <div class="ai-kpi"><b>${p.acc === null ? '—' : p.acc + '%'}</b><span>${tr(p.accMeasured ? '答题正确率' : '估算正确率')}</span></div>
+      <div class="ai-kpi"><b>${p.active7} / 7 ${tr('天')}</b><span>${tr('近 7 日活跃')}</span></div>
+      <div class="ai-kpi"><b>${p.due}</b><span>${tr('待复习词条')}</span></div>
+      <div class="ai-kpi"><b>${p.mine}</b><span>${tr('自定义单词')}</span></div>
     </div>
-    <p class="note" style="margin:12px 0 0">评估依据：各词库掌握情况、复习阶段、答题正确率与近 7 日活跃度；数据来源于当前账号的学习记录，随练习实时更新。</p>`;
-  $('airecs').innerHTML = `<h3>推荐学习方案</h3>
-    <div class="ai-rec"><h4>推荐词库：<span class="val">${esc(r.bookName)}</span></h4><p>建议从该词库继续推进，尚有 ${r.newCount} 个词条未充分掌握；建议范围：${esc(r.groupName)}。</p></div>
-    <div class="ai-rec"><h4>推荐每组词量：<span class="val">${r.size} 个</span></h4><p>${p.active7 ? `依据近 7 日平均每日 ${r.avg} 题的学习强度` : '依据初始学习强度'}及当前待复习数量综合建议。</p></div>
-    <div class="ai-rec"><h4>复习节奏</h4><p>${esc(r.rhythm)}</p></div>
-    <div class="row"><button class="btn" type="button" data-aiapply="1">应用推荐设置</button><button class="btn alt" type="button" data-aistart="review"${p.due ? '' : ' disabled'}>开始复习</button><button class="btn alt" type="button" data-aistart="learn">学习推荐范围</button></div>
+    <p class="note" style="margin:12px 0 0">${tr('评估依据：各词库掌握情况、复习阶段、答题正确率与近 7 日活跃度；数据来源于当前账号的学习记录，随练习实时更新。')}</p>`;
+  $('airecs').innerHTML = `<h3>${tr('推荐学习方案')}</h3>
+    <div class="ai-rec"><h4>${tr('推荐词库：')}<span class="val">${esc(r.bookName)}</span></h4><p>${LANG === 'en' ? `Continue with this word bank; ${r.newCount} entries are not yet fully mastered. Suggested scope: ${esc(r.groupName)}.` : `建议从该词库继续推进，尚有 ${r.newCount} 个词条未充分掌握；建议范围：${esc(r.groupName)}。`}</p></div>
+    <div class="ai-rec"><h4>${tr('推荐每组词量：')}<span class="val">${r.size} ${tr('个')}</span></h4><p>${p.active7 ? (LANG === 'en' ? `Based on an average of ${r.avg} answers per day over the last 7 days` : `依据近 7 日平均每日 ${r.avg} 题的学习强度`) : tr('依据初始学习强度')}${tr('及当前待复习数量综合建议。')}</p></div>
+    <div class="ai-rec"><h4>${tr('复习节奏')}</h4><p>${esc(tr(r.rhythm))}</p></div>
+    <div class="row"><button class="btn" type="button" data-aiapply="1">${tr('应用推荐设置')}</button><button class="btn alt" type="button" data-aistart="review"${p.due ? '' : ' disabled'}>${tr('开始复习')}</button><button class="btn alt" type="button" data-aistart="learn">${tr('学习推荐范围')}</button></div>
     <div class="msg" id="aiapplymsg" role="status"></div>`;
   $('aicomment').textContent = AI_LLM_TEXT || aiComment(p, lv, r);
-  $('aitags').innerHTML = `<span class="chip">${lv.code} · ${esc(lv.name)}</span><span class="chip">目标：${esc(lv.next)}</span><span class="chip">${AI_LLM_TEXT ? '大模型点评' : '内置评估引擎'}</span>`;
+  $('aitags').innerHTML = `<span class="chip">${lv.code} · ${esc(tr(lv.name))}</span><span class="chip">${tr('目标：')}${esc(tr(lv.next))}</span><span class="chip">${tr(AI_LLM_TEXT ? '大模型点评' : '内置评估引擎')}</span>`;
 }
 function applyAIRec() {
   if (!AI_CACHE) return;
   const r = AI_CACHE.r;
   S.set.book = r.bookId; S.set.scope = r.scope; S.set.n = r.size;
   saveL(); buildWords(); renderControls(); renderStats(); show();
-  const m = $('aiapplymsg'); if (m) m.textContent = `已应用推荐：${r.bookName} · ${r.groupName}，每组 ${r.size} 个。`;
+  const m = $('aiapplymsg'); if (m) m.textContent = LANG === 'en'
+    ? `Applied recommendation: ${r.bookName} · ${r.groupName}, ${r.size} words per set.`
+    : `已应用推荐：${r.bookName} · ${r.groupName}，每组 ${r.size} 个。`;
 }
 function aiStatus(msg, ok) {
   const el = $('aistatus'); if (!el) return;
@@ -10906,20 +11289,20 @@ function renderStats() {
   $('a-due').textContent = d; $('a-new').textContent = newIn(S.set.scope).length;
   const rv = learnedIn(S.set.scope).length;
   $('a-revisit').textContent = rv; $('go-revisit').disabled = !rv;
-  $('a-next').textContent = d ? '个生词已到复习时间' : l ? '个已到期 · 下次复习：' + fmtDue(learning()[0][1].due) : '个生词待复习';
+  $('a-next').textContent = d ? tr('个生词已到复习时间') : l ? tr('个已到期 · 下次复习：') + fmtDue(learning()[0][1].due) : tr('个生词待复习');
   $('go-review').disabled = !d; $('go-review').className = d ? 'btn' : 'btn alt';
   $('t-n').textContent = d; $('t-n').hidden = !d;
   bump('s-streak', streakDays());
   checkUnlock();
   checkStreakTier();
 }
-const groupOpts = b => BANK.map((L, i) => L.book === b ? `<option value="L${i}">${esc(L.name)}</option>` : '').join('');
+const groupOpts = b => BANK.map((L, i) => L.book === b ? `<option value="L${i}">${esc(trLabel(L.name))}</option>` : '').join('');
 /* Study panel: groups of the chosen book only. Word bank tab: every book. */
 function scopeOpts(withMine, book) {
-  if (book === 'MINE') return `<option value="mine">全部自定义单词</option>`;
-  const mine = withMine ? `<option value="mine">自定义单词</option>` : '';
-  if (book) return `<option value="book:${book}">全部 ${esc(BOOKS.find(b => b.id === book).name)}</option>` + groupOpts(book) + mine;
-  return `<option value="all">全部单词</option>` + BOOKS.map(b => `<optgroup label="${esc(b.name)}"><option value="book:${b.id}">全部 ${esc(b.name)}</option>${groupOpts(b.id)}</optgroup>`).join('') + mine;
+  if (book === 'MINE') return `<option value="mine">${tr('全部自定义单词')}</option>`;
+  const mine = withMine ? `<option value="mine">${tr('自定义单词')}</option>` : '';
+  if (book) return `<option value="book:${book}">${tr('全部')} ${esc(trLabel(BOOKS.find(b => b.id === book).name))}</option>` + groupOpts(book) + mine;
+  return `<option value="all">${tr('全部单词')}</option>` + BOOKS.map(b => `<optgroup label="${esc(trLabel(b.name))}"><option value="book:${b.id}">${tr('全部')} ${esc(trLabel(b.name))}</option>${groupOpts(b.id)}</optgroup>`).join('') + mine;
 }
 function curBook() {
   if (S.set.book !== 'MINE' && !BOOKS.some(b => b.id === S.set.book)) S.set.book = bookOf(S.set.scope || '') || 'P5';
@@ -10929,33 +11312,33 @@ function renderControls() {
   const hasMine = S.mine.length > 0, book = curBook();
   if (book === 'MINE') S.set.scope = 'mine';
   else if (S.set.scope !== 'mine' && bookOf(S.set.scope) !== book) S.set.scope = 'book:' + book;
-  const mineBtn = `<button type="button" class="bk${book === 'MINE' ? ' on' : ''}" data-book="MINE" aria-pressed="${book === 'MINE'}">自定义单词<small>${S.mine.length} 词</small></button>`;
-  $('books').innerHTML = BOOKS.map(b => { const cnt = [...W.values()].filter(x => x.books.includes(b.id)).length; const sub = cnt === 0 && b.id === 'S1' ? '待录入' : `${cnt} 词`; return `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(b.name)}<small>${sub}</small></button>`; }).join('') + mineBtn;
+  const mineBtn = `<button type="button" class="bk${book === 'MINE' ? ' on' : ''}" data-book="MINE" aria-pressed="${book === 'MINE'}">${tr('自定义单词')}<small>${S.mine.length} ${tr('词')}</small></button>`;
+  $('books').innerHTML = BOOKS.map(b => { const cnt = [...W.values()].filter(x => x.books.includes(b.id)).length; const sub = cnt === 0 && b.id === 'S1' ? tr('待录入') : `${cnt} ${tr('词')}`; return `<button type="button" class="bk${b.id === book ? ' on' : ''}" data-book="${b.id}" aria-pressed="${b.id === book}">${esc(trLabel(b.name))}<small>${sub}</small></button>`; }).join('') + mineBtn;
   $('scope').innerHTML = scopeOpts(hasMine, book); $('scope').value = S.set.scope;
   const bs = $('bscope').value || 'all';
   $('bscope').innerHTML = scopeOpts(hasMine); $('bscope').value = [...$('bscope').options].some(o => o.value === bs) ? bs : 'all';
   $('size').value = String(S.set.n); $('auto').checked = !!S.set.auto;
-  $('steps').innerHTML = INT_L.map((t, i) => `<li><i>${i + 1}</i><s style="width:${Math.max(8, Math.round(Math.log(INT[i] / MIN + 1) / Math.log(INT[7] / MIN + 1) * 100))}%"></s><span>${t}后</span></li>`).join('');
+  $('steps').innerHTML = INT_L.map((t, i) => `<li><i>${i + 1}</i><s style="width:${Math.max(8, Math.round(Math.log(INT[i] / MIN + 1) / Math.log(INT[7] / MIN + 1) * 100))}%"></s><span>${intLabel(i)}${tr('后')}</span></li>`).join('');
 }
 function renderBook() {
   const l = learning();
-  $('book').innerHTML = l.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th>复习进度</th><th>下次复习</th><th></th></tr></thead><tbody>` +
-    l.map(([k, r]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="dots" title="已通过 ${r.st} / 8 次">${INT.map((_, i) => `<i class="${i < r.st ? 'on' : ''}"></i>`).join('')}</div></td><td class="due${r.due <= Date.now() ? ' now' : ''}">${fmtDue(r.due)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button><button class="btn alt sm" data-known="${esc(k)}">标记掌握</button></div></td></tr>`; }).join('') +
-    `</tbody></table></div>` : `<div class="empty">生词本为空。学习新词时答错或选择“不认识”的单词将自动加入此处。</div>`;
+  $('book').innerHTML = l.length ? `<div class="scroll"><table class="stack"><thead><tr><th>${tr('单词')}</th><th>${tr('中文')}</th><th>${tr('复习进度')}</th><th>${tr('下次复习')}</th><th></th></tr></thead><tbody>` +
+    l.map(([k, r]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="dots" title="${tr('已通过')} ${r.st} / 8 ${tr('次')}">${INT.map((_, i) => `<i class="${i < r.st ? 'on' : ''}"></i>`).join('')}</div></td><td class="due${r.due <= Date.now() ? ' now' : ''}">${fmtDue(r.due)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="${tr('朗读')} ${esc(x.w)}">${SPK}</button><button class="btn alt sm" data-known="${esc(k)}">${tr('标记掌握')}</button></div></td></tr>`; }).join('') +
+    `</tbody></table></div>` : `<div class="empty">${tr('生词本为空。学习新词时答错或选择“不认识”的单词将自动加入此处。')}</div>`;
   const kn = recs().filter(([, r]) => r.s !== 'l');
-  $('known-sum').textContent = `已掌握的单词（${kn.length}）`;
-  $('known').innerHTML = kn.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th></th></tr></thead><tbody>` +
-    kn.sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).map(([k]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="acts"><button class="btn alt sm" data-relearn="${esc(k)}">重新加入生词本</button></div></td></tr>`; }).join('') +
-    `</tbody></table></div>` : `<p class="note">暂无记录。</p>`;
+  $('known-sum').textContent = `${tr('已掌握的单词')}（${kn.length}）`;
+  $('known').innerHTML = kn.length ? `<div class="scroll"><table class="stack"><thead><tr><th>${tr('单词')}</th><th>${tr('中文')}</th><th></th></tr></thead><tbody>` +
+    kn.sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).map(([k]) => { const x = W.get(k); return `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td><div class="acts"><button class="btn alt sm" data-relearn="${esc(k)}">${tr('重新加入生词本')}</button></div></td></tr>`; }).join('') +
+    `</tbody></table></div>` : `<p class="note">${tr('暂无记录。')}</p>`;
 }
 function renderBank() {
   const sc = $('bscope').value || 'all', q = key($('q').value || '');
   const list = [...W.values()].filter(x => inScope(x, sc) && (!q || x.k.includes(q) || x.zh.includes($('q').value.trim())));
-  $('bankinfo').textContent = `共 ${W.size} 个单词，其中自定义单词 ${S.mine.length} 个。${BANK_NOTE}。`;
-  const st = k => { const r = S.prog[k]; return !r ? '<span class="chip">新词</span>' : r.s === 'l' ? '<span class="chip l">生词本</span>' : '<span class="chip k">已掌握</span>'; };
-  $('blist').innerHTML = list.length ? `<div class="scroll"><table class="stack"><thead><tr><th>单词</th><th>中文</th><th>词表</th><th>状态</th><th></th></tr></thead><tbody>` +
-    list.map(x => `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td class="note">${esc(x.lists.map(listName).join('、'))}</td><td>${st(x.k)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="朗读 ${esc(x.w)}">${SPK}</button>${x.mine ? `<button class="btn alt sm" data-del="${esc(x.k)}">删除</button>` : ''}</div></td></tr>`).join('') +
-    `</tbody></table></div>` : `<div class="empty">未找到匹配的单词。</div>`;
+  $('bankinfo').textContent = LANG === 'en' ? `${W.size} words total, including ${S.mine.length} custom words. ${tr(BANK_NOTE)}.` : `共 ${W.size} 个单词，其中自定义单词 ${S.mine.length} 个。${BANK_NOTE}。`;
+  const st = k => { const r = S.prog[k]; return !r ? `<span class="chip">${tr('新词')}</span>` : r.s === 'l' ? `<span class="chip l">${tr('生词本')}</span>` : `<span class="chip k">${tr('已掌握')}</span>`; };
+  $('blist').innerHTML = list.length ? `<div class="scroll"><table class="stack"><thead><tr><th>${tr('单词')}</th><th>${tr('中文')}</th><th>${tr('词表')}</th><th>${tr('状态')}</th><th></th></tr></thead><tbody>` +
+    list.map(x => `<tr><td class="w" lang="en">${esc(x.w)}</td><td class="z">${esc(x.zh)}</td><td class="note">${esc(x.lists.map(listName).join('、'))}</td><td>${st(x.k)}</td><td><div class="acts"><button class="spk sm" data-say="${esc(x.w)}" aria-label="${tr('朗读')} ${esc(x.w)}">${SPK}</button>${x.mine ? `<button class="btn alt sm" data-del="${esc(x.k)}">${tr('删除')}</button>` : ''}</div></td></tr>`).join('') +
+    `</tbody></table></div>` : `<div class="empty">${tr('未找到匹配的单词。')}</div>`;
 }
 function renderAll() { renderControls(); renderStats(); renderBook(); renderBank(); show(); }
 
@@ -10993,6 +11376,32 @@ $('help-ok').addEventListener('click', closeHelp);
 $('help').addEventListener('click', e => { if (e.target === $('help')) closeHelp(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('help').hidden) closeHelp(); });
 $('tinthint-ok').addEventListener('click', () => { $('tinthint').hidden = true; try { localStorage.setItem(LK + ':hint', '1'); } catch (e) {} });
+function selectedRegLang() {
+  const b = document.querySelector('[data-reg-lang][aria-pressed="true"]');
+  return b ? b.dataset.regLang : LANG;
+}
+function initLang() {
+  let l = 'zh';
+  try { l = localStorage.getItem(LK + ':lang') || 'zh'; } catch (e) {}
+  LANG = l === 'en' ? 'en' : 'zh';
+  document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => {
+    const l = b.dataset.langBtn;
+    if (USER) setPref({lang: l});
+    else {
+      LANG = l;
+      try { localStorage.setItem(LK + ':lang', l); } catch (e) {}
+      applyLangDOM(); renderAll(); renderAI(); renderStyle(); renderAcct();
+    }
+    skinToast(LANG === 'en' ? 'Interface language switched.' : '界面语言已切换。');
+  }));
+  document.querySelectorAll('[data-reg-lang]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-reg-lang]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.regLang === b.dataset.regLang)));
+    LANG = b.dataset.regLang;
+    try { localStorage.setItem(LK + ':lang', LANG); } catch (e) {}
+    applyLangDOM();
+  }));
+  applyLangDOM();
+}
 function initHint() {
   let seen = false;
   try { seen = localStorage.getItem(LK + ':hint') === '1'; } catch (e) {}
@@ -11046,7 +11455,7 @@ $('q').addEventListener('input', renderBank);
 $('addf').addEventListener('submit', e => {
   e.preventDefault();
   const w = $('nw').value, z = $('nz').value, tip = $('nt').value;
-  if (!w.trim() || !z.trim()) { $('addmsg').textContent = '请填写英文单词和中文释义。'; return; }
+  if (!w.trim() || !z.trim()) { $('addmsg').textContent = tr('请填写英文单词和中文释义。'); return; }
   if (W.has(key(w)) && !S.mine.some(x => key(x.w) === key(w))) { $('addmsg').textContent = `“${w.trim()}”已存在于词库中。`; return; }
   if (addMine(w, z, tip)) { $('addmsg').textContent = `已添加：${w.trim()}`; $('nw').value = ''; $('nz').value = ''; $('nt').value = ''; $('nw').focus(); buildWords(); renderAll(); }
   else $('addmsg').textContent = `“${w.trim()}”已添加过。`;
@@ -11065,8 +11474,8 @@ $('bulkbtn').addEventListener('click', () => {
 $('bkcopy').addEventListener('click', async () => {
   const code = JSON.stringify({v: 1, prog: S.prog, mine: S.mine, pref: S.pref});
   $('bk').value = code;
-  try { await navigator.clipboard.writeText(code); $('bkmsg').textContent = '备份码已复制到剪贴板。'; }
-  catch (e) { $('bk').select(); $('bkmsg').textContent = '备份码已显示在输入框中，请手动复制。'; }
+  try { await navigator.clipboard.writeText(code); $('bkmsg').textContent = tr('备份码已复制到剪贴板。'); }
+  catch (e) { $('bk').select(); $('bkmsg').textContent = tr('备份码已显示在输入框中，请手动复制。'); }
 });
 $('bkload').addEventListener('click', () => {
   try {
@@ -11080,8 +11489,8 @@ $('bkload').addEventListener('click', () => {
       if (S.pref.unlocked || d.pref.unlocked) merged.unlocked = true;
       setPref(merged);
     }
-    saveL(); renderAll(); $('bkmsg').textContent = '学习记录已恢复。';
-  } catch (e) { $('bkmsg').textContent = '备份码格式有误，请核对后重新粘贴。'; }
+    saveL(); renderAll(); $('bkmsg').textContent = tr('学习记录已恢复。');
+  } catch (e) { $('bkmsg').textContent = tr('备份码格式有误，请核对后重新粘贴。'); }
 });
 document.addEventListener('keydown', e => {
   if (!USER || cur !== 'study' || !Q || (e.target.closest && e.target.closest('input,textarea,select')) || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -11112,14 +11521,15 @@ $('gotosignup').addEventListener('click', () => tab('acct'));
 
 initAI();
 initStyle();
-buildWords();
-renderAll();
+initLang();
 initAvatar();
 initHint();
+buildWords();
+renderAll();
 setInterval(() => { if (!USER) return; renderStats(); if (cur === 'book') renderBook(); if (cur === 'ai') renderAI(); if (!Q) show(); }, 30000);
 if (FIREBASE) {
-  $('ap').placeholder = '至少 6 个字符';
-  $('bknote').textContent = '学习记录已自动云端保存，更换电脑或手机后直接登录即可继续使用。备份码可作为额外的数据备份手段。';
+  $('ap').placeholder = tr('至少 6 个字符');
+  $('bknote').textContent = tr('学习记录已自动云端保存，更换电脑或手机后直接登录即可继续使用。备份码可作为额外的数据备份手段。');
   setMode('login'); lock(true); initCloud();
 } else {
   let s = null;
