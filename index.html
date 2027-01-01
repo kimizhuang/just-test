@@ -528,7 +528,7 @@ body{letter-spacing:var(--ls)}
 
 <section id="p-style" role="tabpanel" hidden>
   <div class="head">
-    <div><h2 class="sec" data-i18n="个性化装扮">个性化装扮</h2><p class="sub" style="margin:0" data-i18n="累计学习 100 个单词，或使用邀请码即可解锁主题配色与界面样式设置。">累计学习 100 个单词，或使用邀请码即可解锁主题配色与界面样式设置。</p></div>
+    <div><h2 class="sec" data-i18n="个性化装扮">个性化装扮</h2><p class="sub" style="margin:0" data-i18n="累计学习 100 个单词，或使用通用邀请码即可解锁主题配色与界面样式；通用邀请码可直接解锁全部高级定制，无需连续学习。">累计学习 100 个单词，或使用通用邀请码即可解锁主题配色与界面样式；通用邀请码可直接解锁全部高级定制，无需连续学习。</p></div>
     <div class="row" style="margin:0"><button class="btn alt" id="skin-reset" type="button" data-i18n="恢复默认外观">恢复默认外观</button></div>
   </div>
   <div class="panel" id="skin-streak" style="margin-bottom:18px"></div>
@@ -738,7 +738,7 @@ body{letter-spacing:var(--ls)}
       <li><b data-i18n="学习：">学习：</b> <span data-i18n="选择对应的中文释义开始学习；答错或点“不认识”的单词会自动进入生词本，按遗忘曲线安排复习。">选择对应的中文释义开始学习；答错或点“不认识”的单词会自动进入生词本，按遗忘曲线安排复习。</span></li>
       <li><b data-i18n="生词本：">生词本：</b> <span data-i18n="查看待复习单词；“复习到期单词”按计划复习，“全部练习”为补充练习。">查看待复习单词；“复习到期单词”按计划复习，“全部练习”为补充练习。</span></li>
       <li><b data-i18n="AI 水平推荐：">AI 水平推荐：</b> <span data-i18n="根据答题记录评估词汇水平，推荐词库、每组词量与复习节奏。">根据答题记录评估词汇水平，推荐词库、每组词量与复习节奏。</span></li>
-      <li><b data-i18n="个性化装扮：">个性化装扮：</b> <span data-i18n="累计学满 100 个单词或输入邀请码即可解锁主题配色与样式；连续学习每满 20 天解锁更多高级定制。">累计学满 100 个单词或输入邀请码即可解锁主题配色与样式；连续学习每满 20 天解锁更多高级定制。</span></li>
+      <li><b data-i18n="个性化装扮：">个性化装扮：</b> <span data-i18n="累计学满 100 个单词或输入通用邀请码即可解锁主题配色与样式；使用通用邀请码可直接开放全部高级定制，无需连续学习，也可按连续学习每满 20 天逐级解锁。">累计学满 100 个单词或输入通用邀请码即可解锁主题配色与样式；使用通用邀请码可直接开放全部高级定制，无需连续学习，也可按连续学习每满 20 天逐级解锁。</span></li>
       <li><b data-i18n="词库 · 添加单词：">词库 · 添加单词：</b> <span data-i18n="添加或批量导入自定义单词，也可复制、恢复备份码。">添加或批量导入自定义单词，也可复制、恢复备份码。</span></li>
       <li><b data-i18n="更多：">更多：</b> <span data-i18n="查看艾宾浩斯复习时间表、复习规则，以及切换中文 / English 界面语言。">查看艾宾浩斯复习时间表、复习规则，以及切换中文 / English 界面语言。</span></li>
       <li><b data-i18n="切换语言：">切换语言：</b> <span data-i18n="打开「更多」→「界面语言」，点选「中文」或「English」即可切换；注册新账号时也可直接选择语言。">打开「更多」→「界面语言」，点选「中文」或「English」即可切换；注册新账号时也可直接选择语言。</span></li>
@@ -8787,6 +8787,13 @@ function streakDays() {
   return n;
 }
 const streakTier = () => Math.min(STREAK_MAX_TIER, Math.floor(streakDays() / STREAK_STEP));
+/* 通用邀请码不限人数：一旦兑换，直接开放全部高级定制，与连续学习天数无关 */
+function hasInvite(p) {
+  return !!(p && Array.isArray(p.codes) && p.codes.some(c => INVITE_HASHES.includes(c)));
+}
+function effectiveTier(p) {
+  return hasInvite(p) ? STREAK_MAX_TIER : streakTier();
+}
 
 /* ---------- 界面语言：中文 / English ---------- */
 let LANG = 'zh';
@@ -9004,8 +9011,8 @@ const EN = {
   "答错或选择“不认识”的单词将加入生词本。复习答对后进入下一阶段，答错则从第 1 阶段重新开始；累计通过 8 次复习即视为掌握。": "Words answered wrong or marked 'I don't know' go to your wordbook. Correct reviews advance a stage; wrong ones restart at stage 1. Pass 8 reviews to master a word.",
   "答错重来：": "Wrong → restart:",
   "答题正确率": "Answer accuracy",
-  "累计学习 100 个单词，或使用邀请码即可解锁主题配色与界面样式设置。": "Learn 100 words or use an invite code to unlock themes and interface styles.",
-  "累计学满 100 个单词或输入邀请码即可解锁主题配色与样式；连续学习每满 20 天解锁更多高级定制。": "Learn 100 words or use an invite code to unlock themes and styles; every 20 consecutive study days unlocks advanced customization.",
+  "累计学习 100 个单词，或使用通用邀请码即可解锁主题配色与界面样式；通用邀请码可直接解锁全部高级定制，无需连续学习。": "Learn 100 words or use a universal invite code to unlock themes and interface styles; the invite code also unlocks all advanced customization without a study streak.",
+  "累计学满 100 个单词或输入通用邀请码即可解锁主题配色与样式；使用通用邀请码可直接开放全部高级定制，无需连续学习，也可按连续学习每满 20 天逐级解锁。": "Learn 100 words or enter a universal invite code to unlock themes and styles. The invite code unlocks all advanced customization immediately, with no streak required; alternatively, every 20 consecutive study days unlocks the next tier.",
   "继续": "Continue",
   "继续学习新词": "Continue Learning",
   "综合水平进度": "Overall level progress",
@@ -9053,7 +9060,7 @@ const EN = {
   "选择网站显示语言；单词与中文释义作为学习内容保持不变。": "Choose the interface language; English words and their Chinese meanings stay unchanged as study content.",
   "选择词库": "Choose Word Bank",
   "邀请码无效，请核对后重新输入。": "Invalid invite code; please check and try again.",
-  "邀请码验证成功，个性化装扮已解锁。": "Invite code accepted; personalization unlocked.",
+  "邀请码验证成功，全部高级定制已解锁。": "Invite code accepted; all advanced customization options are now unlocked.",
   "部分服务商不允许浏览器直接调用，如出现跨域（CORS）提示，请改用支持跨域的接口或由服务端代理转发。": "Some services block direct browser calls. If you see a CORS error, use a CORS-enabled endpoint or a server proxy.",
   "配色方案已保存。": "Color scheme saved.",
   "重新加入生词本": "Add back to wordbook",
@@ -9131,8 +9138,10 @@ function cleanPref(p) {
   if (!p || typeof p !== 'object') return d;
   const pick = (k, opts) => opts.includes(p[k]) ? p[k] : d[k];
   const col = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v) ? v : '';
+  const codes = Array.isArray(p.codes) ? p.codes.filter(x => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x)) : [];
+  const invite = codes.some(x => INVITE_HASHES.includes(x));
   return {
-    unlocked: !!p.unlocked || (Array.isArray(p.codes) && p.codes.length > 0),
+    unlocked: !!p.unlocked || codes.length > 0,
     via: ['words', 'code', 'streak'].includes(p.via) ? p.via : '',
     theme: pick('theme', SKINS.map(s => s.id)),
     accent: col(p.accent), band: col(p.band),
@@ -9143,8 +9152,8 @@ function cleanPref(p) {
     pattern: pick('pattern', ['none', 'dots', 'grid', 'aurora']),
     shadow: pick('shadow', ['solid', 'soft', 'none']),
     motion: pick('motion', ['full', 'gentle', 'off']),
-    codes: Array.isArray(p.codes) ? p.codes.filter(x => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x)) : [],
-    advTier: Math.max(0, Math.min(STREAK_MAX_TIER, +p.advTier || 0)),
+    codes,
+    advTier: invite ? STREAK_MAX_TIER : Math.max(0, Math.min(STREAK_MAX_TIER, +p.advTier || 0)),
     adv: cleanAdv(p.adv),
     avatar: cleanAvatar(p.avatar),
     lang: pick('lang', ['zh', 'en']),
@@ -9159,7 +9168,7 @@ function contrastInk(hex) {
 function applyPref(raw) {
   const p = cleanPref(raw), r = document.documentElement, a = p.adv;
   const opts = p.unlocked ? p : freshPref();
-  const tier = streakTier();
+  const tier = effectiveTier(p);
   const can = k => p.unlocked && ADV_FEATURES.some(f => f.key === k && tier >= f.tier);
   r.dataset.skin = opts.theme;
   ['radius', 'font', 'size', 'density', 'pattern', 'shadow', 'motion'].forEach(k => {
@@ -9235,12 +9244,12 @@ function verifyInvite(code) {
   const h = sha256('vocab-skin-' + String(code || '').trim().replace(/\s+/g, ''));
   if (!INVITE_HASHES.includes(h)) return false;
   const codes = Array.from(new Set((S.pref.codes || []).concat(h)));
-  setPref({unlocked: true, via: 'code', codes});
-  skinToast(tr('邀请码验证成功，个性化装扮已解锁。'));
+  setPref({unlocked: true, via: 'code', codes, advTier: STREAK_MAX_TIER});
+  skinToast(tr('邀请码验证成功，全部高级定制已解锁。'));
   return true;
 }
 function checkStreakTier() {
-  if (!USER || !S.pref) return;
+  if (!USER || !S.pref || hasInvite(S.pref)) return;
   const tier = streakTier(), prev = S.pref.advTier || 0;
   const firstUnlock = tier >= 1 && !S.pref.unlocked;
   if (tier === prev && !firstUnlock) return;
@@ -9260,7 +9269,7 @@ function checkStreakTier() {
 function renderStreak() {
   const el = $('skin-streak'); if (!el) return;
   if (!USER) { el.innerHTML = '<h3>连续学习进阶定制</h3><p class="note">登录后开始记录连续学习天数；每连续学习 20 天提升一级定制权限，最高 1820 天（约 5 年）。</p>'; return; }
-  const days = streakDays(), tier = streakTier();
+  const days = streakDays(), tier = effectiveTier(S.pref), byInvite = hasInvite(S.pref);
   const nextDays = tier < STREAK_MAX_TIER ? (tier + 1) * STREAK_STEP : STREAK_MAX_DAYS;
   const pct = tier < STREAK_MAX_TIER ? Math.min(100, Math.round((days - tier * STREAK_STEP) / STREAK_STEP * 100)) : 100;
   const left = tier < STREAK_MAX_TIER ? Math.max(0, nextDays - days) : 0;
@@ -9268,14 +9277,14 @@ function renderStreak() {
     const n = i + 1, d = n * STREAK_STEP;
     return `<span class="adv-tier ${n <= tier ? 'on' : n === tier + 1 ? 'next' : ''}" title="连续 ${d} 天：${tierUnlockText(n)}">${d}天</span>`;
   }).join('');
-  el.innerHTML = `<div class="head" style="margin-bottom:10px"><div><h3 style="margin:0">连续学习进阶定制</h3><p class="note" style="margin:0">每连续学习 20 天提升一级定制权限，最高 1820 天（约 5 年，Lv.${STREAK_MAX_TIER}）。</p></div><span class="skin-chip">定制 Lv.${tier}</span></div>
+  el.innerHTML = `<div class="head" style="margin-bottom:10px"><div><h3 style="margin:0">连续学习进阶定制</h3><p class="note" style="margin:0">${byInvite ? '已使用通用邀请码，全部高级定制已解锁，无需连续学习。' : `每连续学习 20 天提升一级定制权限，最高 ${STREAK_MAX_DAYS} 天（约 5 年，Lv.${STREAK_MAX_TIER}）。`}</p></div><span class="skin-chip">定制 Lv.${tier}</span></div>
     <div class="adv-stats">
       <div class="adv-stat"><b>${days}</b><span>当前连续学习天数</span></div>
       <div class="adv-stat"><b>${tier}</b><span>已解锁定制等级 / ${STREAK_MAX_TIER}</span></div>
-      <div class="adv-stat"><b>${tier < STREAK_MAX_TIER ? left : '已满级'}</b><span>${tier < STREAK_MAX_TIER ? `距下一档（${nextDays} 天）还需` : '已达 5 年上限'}</span></div>
+      <div class="adv-stat"><b>${tier < STREAK_MAX_TIER ? left : '已满级'}</b><span>${tier < STREAK_MAX_TIER ? `距下一档（${nextDays} 天）还需` : byInvite ? '通用邀请码已全解锁' : '已达 5 年上限'}</span></div>
     </div>
     <div class="skin-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="当前档位进度"><i style="width:${pct}%"></i></div>
-    <p class="note" style="margin:0 0 10px">${tier < STREAK_MAX_TIER ? `下一档（连续 ${nextDays} 天）解锁：${tierUnlockText(tier + 1)}` : '已解锁全部 91 档进阶定制能力。'}</p>
+    <p class="note" style="margin:0 0 10px">${tier < STREAK_MAX_TIER ? `下一档（连续 ${nextDays} 天）解锁：${tierUnlockText(tier + 1)}` : byInvite ? '已通过通用邀请码解锁全部 91 档进阶定制能力。' : '已解锁全部 91 档进阶定制能力。'}</p>
     <div class="adv-tier-list" aria-label="连续学习里程碑">${chips}</div>`;
 }
 function renderAdvControls(p, tier) {
@@ -9289,7 +9298,7 @@ function renderAdvControls(p, tier) {
   const maxSlots = Math.max(0, tier - 9);
   const slotRows = a.slots.map((s, i) => `<span class="chip">${esc(s.name)} <button class="link" type="button" data-slot-act="load" data-slot-idx="${i}" style="padding:0 4px;min-height:0">应用</button><button class="link" type="button" data-slot-act="del" data-slot-idx="${i}" style="padding:0 4px;min-height:0">删除</button></span>`).join('');
   const featList = ADV_FEATURES.map(f => `<div class="adv-feat ${tier >= f.tier ? '' : 'locked'}"><b>${f.label}</b><span>${tier >= f.tier ? '已解锁' : `连续 ${f.tier * STREAK_STEP} 天解锁`} · ${f.desc}</span></div>`).join('');
-  return `<details class="adv-detail" ${tier > 0 ? 'open' : ''}><summary>高级定制 · 连续学习逐级解锁（当前 Lv.${tier}）</summary>
+  return `<details class="adv-detail" ${tier > 0 ? 'open' : ''}><summary>${hasInvite(p) ? '高级定制 · 通用邀请码全解锁' : '高级定制 · 连续学习逐级解锁'}（当前 Lv.${tier}）</summary>
     <div class="skin-stack" style="margin-top:12px">
       <div class="adv-features">${featList}</div>
       ${optRow('hgrad', '页头渐变', [['none', '跟随主题'], ['aurora', '极光'], ['sunrise', '日出'], ['lagoon', '湖光'], ['royal', '皇家']])}
@@ -9313,7 +9322,7 @@ function renderStyle() {
   const gate = $('skin-gate'), controls = $('skin-controls'), previewWrap = $('skin-preview-wrap');
   if (!gate || !controls || !previewWrap) return;
   renderStreak();
-  const n = recs().length, p = cleanPref(S.pref || freshPref()), tier = streakTier();
+  const n = recs().length, p = cleanPref(S.pref || freshPref()), tier = effectiveTier(p);
   if (!USER) {
     gate.innerHTML = '<h3>个性化装扮</h3><p class="note">登录后即可查看解锁进度并设置外观。</p>';
     controls.hidden = true; previewWrap.hidden = true; return;
@@ -9321,7 +9330,7 @@ function renderStyle() {
   if (!p.unlocked) {
     const pct = Math.min(100, Math.round(n / SKIN_UNLOCK_WORDS * 100));
     gate.innerHTML = `<h3>解锁个性化装扮</h3>
-      <p class="sub" style="margin:0">累计学习 <b>${SKIN_UNLOCK_WORDS}</b> 个单词，或输入邀请码，即可解锁主题配色、圆角、字体、字号、背景纹理与动效设置。</p>
+      <p class="sub" style="margin:0">累计学习 <b>${SKIN_UNLOCK_WORDS}</b> 个单词，或输入通用邀请码，即可解锁主题配色、圆角、字体、字号、背景纹理与动效设置；输入通用邀请码更可直接开放全部 ${STREAK_MAX_TIER} 档高级定制，无需连续学习。</p>
       <div class="skin-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="解锁进度"><i style="width:${pct}%"></i></div>
       <p class="note" style="margin:0">当前已学习 <b>${n}</b> / ${SKIN_UNLOCK_WORDS} 个单词（${pct}%）</p>
       <form class="skin-code" id="skin-codeform">
@@ -9332,8 +9341,8 @@ function renderStyle() {
     controls.hidden = true; previewWrap.hidden = true; return;
   }
   gate.innerHTML = `<h3>装扮已解锁</h3>
-    <p class="note" style="margin:0">${p.via === 'words' ? '已通过累计学习 100 个单词自动解锁。' : p.via === 'streak' ? '已通过连续学习自动解锁。' : '已通过邀请码解锁。'}当前已学习 ${n} 个单词。</p>
-    <p class="note" style="margin:0">连续学习 <b>${streakDays()}</b> 天，高级定制等级 <b>Lv.${tier}</b>${tier < STREAK_MAX_TIER ? `（再连续 ${(tier + 1) * STREAK_STEP - streakDays()} 天解锁下一档）` : '（已达 5 年上限）'}。</p>
+    <p class="note" style="margin:0">${hasInvite(p) ? '已通过通用邀请码解锁，全部高级定制已开放，无需连续学习。' : p.via === 'words' ? '已通过累计学习 100 个单词自动解锁。' : p.via === 'streak' ? '已通过连续学习自动解锁。' : '已通过邀请码解锁。'}当前已学习 ${n} 个单词。</p>
+    <p class="note" style="margin:0">${hasInvite(p) ? `连续学习 <b>${streakDays()}</b> 天，高级定制等级 <b>Lv.${tier}</b>（通用邀请码已全解锁）。` : `连续学习 <b>${streakDays()}</b> 天，高级定制等级 <b>Lv.${tier}</b>${tier < STREAK_MAX_TIER ? `（再连续 ${(tier + 1) * STREAK_STEP - streakDays()} 天解锁下一档）` : '（已达 5 年上限）'}。`}</p>
     <p class="note" style="margin:0">外观设置随账号同步；邀请码仅以哈希形式记录，不保存明文。</p>`;
   const skin = SKINS.find(s => s.id === p.theme) || SKINS[0];
   const optGroup = (key, label, items) => `<div class="skin-field"><span>${label}</span><div class="skin-opts" role="group" aria-label="${label}">${items.map(([v, t]) => `<button type="button" class="skin-opt" data-skin-set="${key}" data-skin-val="${v}" aria-pressed="${p[key] === v}">${t}</button>`).join('')}</div></div>`;
@@ -9381,7 +9390,7 @@ function initStyle() {
       return;
     }
     if (b.dataset.slotAct) {
-      const act = b.dataset.slotAct, slots = S.pref.adv.slots || [], max = Math.max(0, streakTier() - 9);
+      const act = b.dataset.slotAct, slots = S.pref.adv.slots || [], max = Math.max(0, effectiveTier(S.pref) - 9);
       if (act === 'save' && slots.length < max) {
         const name = (($('adv-slot-name') && $('adv-slot-name').value.trim()) || `方案 ${slots.length + 1}`).slice(0, 20);
         const p = cleanPref(S.pref);
@@ -9701,7 +9710,10 @@ function applyRemote(v) {
   S.prog = normProg(v.prog); S.mine = Array.isArray(v.mine) ? v.mine : []; S.stat = cleanStat(v.stat); Object.assign(S.set, v.set || {});
   const localPref = cleanPref(prevPref), remotePref = cleanPref(v.pref);
   const prefNewer = localPref.t > remotePref.t;
-  S.pref = cleanPref(prefNewer ? Object.assign({}, remotePref, localPref) : Object.assign({}, localPref, remotePref));
+  const base = prefNewer ? Object.assign({}, remotePref, localPref) : Object.assign({}, localPref, remotePref);
+  base.codes = Array.from(new Set((localPref.codes || []).concat(remotePref.codes || [])));
+  base.advTier = Math.max(localPref.advTier, remotePref.advTier);
+  S.pref = cleanPref(base);
   if (localPref.unlocked) S.pref.unlocked = true;
   applyPref(S.pref);
   if (prefNewer && REF) cloudWrite({pref: S.pref});
