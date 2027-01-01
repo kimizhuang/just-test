@@ -8,16 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13120e);--ink:light-dark(#17160f,#f2eee1);--mut:light-dark(#5f5b4f,#b2ac98);--band:light-dark(#ffd23f,#2a2410);--bink:light-dark(#17160f,#ffd23f);--line:light-dark(#e7e2d4,#353125);--card:light-dark(#ffffff,#1d1b15);--soft:light-dark(#fff7d9,#221e11);--acc:light-dark(#2147e8,#8ea6ff);--ok:light-dark(#0e8547,#55d491);--okbg:light-dark(#e3f6ea,#123522);--bad:light-dark(#cf2f26,#ff7f74);--badbg:light-dark(#fde6e4,#3a1714)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13120e);--ink:light-dark(#17160f,#f2eee1);--mut:light-dark(#5f5b4f,#b2ac98);--band:light-dark(#ffd23f,#2a2410);--bink:light-dark(#17160f,#ffd23f);--line:light-dark(#e7e2d4,#353125);--card:light-dark(#ffffff,#1d1b15);--soft:light-dark(#fff7d9,#221e11);--acc:light-dark(#2147e8,#8ea6ff);--ok:light-dark(#0e8547,#55d491);--okbg:light-dark(#e3f6ea,#123522);--bad:light-dark(#cf2f26,#ff7f74);--badbg:light-dark(#fde6e4,#3a1714);
+  --r-card:20px;--r-panel:18px;--r-btn:12px;--r-opt:14px;--r-sm:10px;
+  --pad:clamp(18px,3.5vw,40px);--gap:clamp(16px,3vw,32px);--cell:14px;--fs:1;
+  --shadow:8px 8px 0 var(--band)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:calc(16px * var(--fs))/1.55 var(--font-body,Lexend,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif);overflow-x:clip}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
 header{background:var(--band);color:var(--bink);padding-top:clamp(20px,3vw,36px)}
 header .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+h1{font-size:calc(clamp(32px,5vw,50px) * var(--fs));line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
 h1 small{display:block;font-size:17px;font-weight:400;letter-spacing:0;margin-top:8px;opacity:.85}
 .nw{display:block;white-space:nowrap;margin-top:.12em}
 .contact{margin:8px 0 0;font-size:14px;line-height:1.45}
@@ -26,29 +29,29 @@ h1 small{display:block;font-size:17px;font-weight:400;letter-spacing:0;margin-to
 .stat b{display:block;font-size:clamp(22px,3.4vw,38px);line-height:1;font-weight:700}
 .stat span{font-size:clamp(12px,1.5vw,14px);white-space:nowrap}
 header nav.in{display:flex;justify-content:flex-start;align-items:end;gap:4px;margin-top:22px;overflow-x:auto}
-nav button{font:inherit;font-size:16px;border:0;background:transparent;color:inherit;padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
+nav button{font:inherit;font-size:calc(16px * var(--fs));border:0;background:transparent;color:inherit;padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 nav .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--bad);color:#fff;font-size:13px;line-height:22px;text-align:center}
 main{padding-block:clamp(20px,3vw,40px)}
 [hidden]{display:none!important}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px;min-height:44px;font-weight:600;white-space:nowrap}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:var(--r-btn);padding:10px 18px;min-height:44px;font-weight:600;white-space:nowrap;font-size:calc(16px * var(--fs))}
 .btn.alt{background:transparent;color:var(--ink)}
-.btn.sm{padding:6px 12px;min-height:36px;font-size:14px;border-width:1.5px}
-.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:calc(14px * var(--fs));border-width:1.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--gap);align-items:start}
 @media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:clamp(18px,3.5vw,40px);box-shadow:8px 8px 0 var(--band)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:var(--r-card);padding:var(--pad);box-shadow:var(--shadow)}
 .top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);flex-wrap:wrap}
 .bar{height:8px;background:var(--line);border-radius:4px;margin:10px 0 24px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .3s}
 .word{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
-.word h2{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.word h2{font-size:calc(clamp(40px,7vw,68px) * var(--fs));line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
 .spk{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none}
 .spk.sm{width:36px;height:36px;border-width:1.5px}
 .spk svg{width:22px;height:22px}.spk.sm svg{width:17px;height:17px}
 .opts{display:grid;gap:12px}
-.opt{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:60px;font-size:19px;font-family:"Noto Sans SC",Lexend,sans-serif}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-opt);padding:var(--cell) 16px;min-height:60px;font-size:calc(19px * var(--fs));font-family:var(--font-cjk,"Noto Sans SC",Lexend,sans-serif)}
 .opt:hover:not(:disabled){border-color:var(--ink)}
 .opt kbd{flex:none;width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font:600 15px Lexend,sans-serif}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}
@@ -58,18 +61,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
 .hint{font-size:14px;color:var(--mut)}
 .link{border:0;background:none;color:var(--acc);font-weight:600;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-.big{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px;font-weight:700}
+.big{font-size:calc(clamp(28px,4vw,40px) * var(--fs));line-height:1.1;margin:0 0 10px;font-weight:700}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 aside{display:grid;gap:18px}
-.panel{border:2px solid var(--line);border-radius:18px;padding:20px}
+.panel{border:2px solid var(--line);border-radius:var(--r-panel);padding:calc(20px * var(--fs))}
 .panel h3{margin:0 0 12px;font-size:18px}
 .adstats{display:flex;flex-wrap:wrap;gap:12px}
 .adstats .stat{border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-width:120px}
 #p-admin .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 #p-admin tr.sel td{background:var(--soft)}
-.books{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.books{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(10px * var(--fs))}
 .books .bk:last-child:nth-child(odd){grid-column:1/-1}
-.bk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:56px;font-weight:700;font-size:17px;text-align:left;white-space:nowrap;min-width:0}
+.bk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:calc(var(--r-btn) * .9);padding:10px 14px;min-height:56px;font-weight:700;font-size:calc(17px * var(--fs));text-align:left;white-space:nowrap;min-width:0}
 .bk small{font-weight:400;font-size:13px;color:var(--mut)}
 .bk:hover{border-color:var(--ink)}
 .bk.on{border-color:var(--ink);background:var(--band);color:var(--bink)}
@@ -138,18 +141,18 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 #ayahoo svg{width:20px;height:20px;flex:none}
 #agithub{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
 .err{color:var(--bad);font-size:14px;min-height:20px;font-weight:600}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Word detail card shown when a student gets a word wrong (inspired by Baicizhan) */
 .dcard{display:grid;gap:14px}
 .dhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.dword{font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+.dword{font-size:calc(clamp(34px,6vw,52px) * var(--fs));font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
 .dbadge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--badbg);color:var(--bad);white-space:nowrap}
 .dpron{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 12px;min-height:34px;font-size:14px}
 .pbtn:hover{border-color:var(--ink)}
 .pbtn svg{width:15px;height:15px}
-.dmean{font-size:20px;font-weight:700;color:var(--ink);background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 12px 12px 0}
+.dmean{font-size:calc(20px * var(--fs));font-weight:700;color:var(--ink);background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 12px 12px 0}
 .dmean-row{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap}
 .dmean-row .dmean{flex:1;min-width:180px;display:flex;align-items:center}
 .dvis{width:92px;min-height:84px;flex:none;border-radius:18px;border:1.5px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9),rgba(240,236,225,.75));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(23,22,15,.10)}
@@ -198,9 +201,189 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 .ai-rec h4{margin:0 0 4px;font-size:16px}
 .ai-rec p{margin:0;font-size:14px;color:var(--mut)}
 .ai-rec .val{font-size:20px;font-weight:700;color:var(--ink)}
-.ai-comment{white-space:pre-line;font-size:15px;line-height:1.8;margin:0}
+.ai-comment{white-space:pre-line;font-size:calc(15px * var(--fs));line-height:1.8;margin:0}
 .ai-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .ai-setting{display:grid;gap:12px}
+
+/* ---------- Motion & interaction polish ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.9)}65%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes bump{0%{transform:none;color:inherit}40%{transform:scale(1.22);color:var(--acc)}100%{transform:none;color:inherit}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.82}}
+@keyframes navLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shimmer{0%{transform:translateX(-110%)}100%{transform:translateX(220%)}}
+@keyframes glow{0%,100%{opacity:.35;transform:translate(0,0) scale(1)}50%{opacity:.6;transform:translate(28px,-12px) scale(1.08)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes meterGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Hover / press feedback on interactive controls */
+.btn,.bk,.opt,.spk,.pbtn,.dtab,.chip,nav button{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--line)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn:disabled{transform:none;box-shadow:none}
+.bk:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--band)}
+.opt:hover:not(:disabled){transform:translateX(4px)}
+.spk:hover{transform:scale(1.07)}
+.pbtn:hover{transform:translateY(-1px)}
+nav button:hover{transform:translateY(-2px)}
+nav button[aria-selected=true]{position:relative}
+nav button[aria-selected=true]::after{content:'';position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:2px;background:var(--acc);animation:navLine .28s ease-out both}
+tbody tr{transition:background-color .18s ease}
+tbody tr:hover{background:var(--soft)}
+.dvis span{transition:transform .25s ease}
+.dvis:hover span{transform:translateY(-4px) scale(1.08)}
+.dtab[aria-selected=true]{animation:popIn .22s ease-out both}
+
+/* Header ambience and page / panel entrances */
+header{position:relative;overflow:clip}
+header::before{content:'';position:absolute;inset:-30% -10% auto auto;width:min(520px,70vw);height:260px;background:radial-gradient(circle,rgba(255,255,255,.42),transparent 68%);pointer-events:none;animation:glow 12s ease-in-out infinite alternate}
+header .in,main.band>.in{position:relative}
+main.band>.in{animation:fadeUp .4s ease-out both}
+main section[role=tabpanel]:not([hidden]){animation:fadeUp .28s ease-out both}
+.guestbar{animation:fadeUp .35s ease-out both}
+.auth{animation:modalIn .3s ease-out both}
+.acard{animation:fadeUp .36s ease-out both}
+
+/* Quiz card, answer feedback and progress bar */
+#card>*{animation:fadeUp .3s cubic-bezier(.2,.8,.2,1) both}
+#card>*:nth-child(2){animation-delay:.03s}
+#card>*:nth-child(3){animation-delay:.06s}
+#card>*:nth-child(4){animation-delay:.09s}
+#card>*:nth-child(5){animation-delay:.12s}
+#card .word h2{animation:popIn .38s cubic-bezier(.2,.8,.2,1) both}
+#card .opt.ok{animation:popIn .32s ease-out both}
+#card .opt.bad{animation:shake .38s ease-in-out both}
+#card .dbadge{animation:popIn .36s ease-out both}
+#card .dcard{animation:fadeUp .34s ease-out both}
+#card .fb.ok{animation:popIn .32s ease-out both}
+.bar{position:relative}
+.bar i{position:relative;overflow:hidden}
+.bar i::after{content:'';position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shimmer 2.8s ease-in-out infinite}
+.stat b.bump{animation:bump .42s ease-out}
+nav .n{animation:pulse 2.4s ease-in-out infinite}
+
+/* AI advisor entrances */
+.ai-lv .lv{animation:popIn .45s cubic-bezier(.2,.9,.2,1) both}
+.ai-meter i{transform-origin:left;animation:meterGrow .65s cubic-bezier(.2,.8,.2,1) both}
+.ai-kpi{animation:fadeUp .36s ease-out both}
+.ai-kpi:nth-child(2){animation-delay:.05s}
+.ai-kpi:nth-child(3){animation-delay:.1s}
+.ai-kpi:nth-child(4){animation-delay:.15s}
+.ai-kpi:nth-child(5){animation-delay:.2s}
+.ai-kpi:nth-child(6){animation-delay:.25s}
+.ai-rec{animation:slideIn .36s ease-out both}
+.ai-rec:nth-child(2){animation-delay:.05s}
+.ai-rec:nth-child(3){animation-delay:.1s}
+.ai-rec:nth-child(4){animation-delay:.15s}
+.ai-tags .chip{animation:popIn .3s ease-out both}
+
+/* ---------- Unlockable skins & personalization ---------- */
+:root:not([data-skin=classic]):not([data-skin=midnight]):not([data-skin=mono]){color-scheme:light}
+:root[data-skin=ocean]{--bg:#f4f9ff;--ink:#0f2438;--mut:#4b647a;--band:#1f6feb;--bink:#ffffff;--line:#cfe0f2;--card:#ffffff;--soft:#e6f1ff;--acc:#1f6feb;--ok:#0d7a4b;--okbg:#dcf5e8;--bad:#c82d2d;--badbg:#fde6e6}
+:root[data-skin=forest]{--bg:#f5faf5;--ink:#132b1d;--mut:#4c6856;--band:#237a4b;--bink:#ffffff;--line:#cfe4d5;--card:#ffffff;--soft:#e5f5ea;--acc:#237a4b;--ok:#0f7a45;--okbg:#dcf5e8;--bad:#c0342b;--badbg:#fce7e5}
+:root[data-skin=sunset]{--bg:#fff8f4;--ink:#331e14;--mut:#735546;--band:#e8682c;--bink:#ffffff;--line:#f2d9c9;--card:#ffffff;--soft:#ffeadf;--acc:#d15420;--ok:#197a4c;--okbg:#e0f5e9;--bad:#c22b2b;--badbg:#fde6e4}
+:root[data-skin=lavender]{--bg:#f8f6ff;--ink:#231b38;--mut:#5f547a;--band:#6c4fd6;--bink:#ffffff;--line:#e0d9f5;--card:#ffffff;--soft:#eee9ff;--acc:#6c4fd6;--ok:#157a4d;--okbg:#def5e9;--bad:#c43246;--badbg:#fce7ea}
+:root[data-skin=sakura]{--bg:#fff7fa;--ink:#371c27;--mut:#795565;--band:#d94f83;--bink:#ffffff;--line:#f3d5e1;--card:#ffffff;--soft:#ffe9f1;--acc:#d94f83;--ok:#127c4e;--okbg:#def5e9;--bad:#bf2f36;--badbg:#fce7e8}
+:root[data-skin=midnight]{color-scheme:dark;--bg:#0e1420;--ink:#eaf0fb;--mut:#9fb0cb;--band:#2563eb;--bink:#ffffff;--line:#2a3852;--card:#151e2e;--soft:#1b2840;--acc:#7aa7ff;--ok:#55d491;--okbg:#123522;--bad:#ff7f74;--badbg:#3a1714}
+:root[data-skin=mono]{color-scheme:dark;--bg:#121212;--ink:#f2f2f2;--mut:#a8a8a8;--band:#e8e8e8;--bink:#141414;--line:#333333;--card:#1b1b1b;--soft:#262626;--acc:#e8e8e8;--ok:#6ee7a8;--okbg:#133423;--bad:#ff8b80;--badbg:#3b1a17}
+:root[data-skin=mono] .rank{background:var(--band);color:var(--bg)}
+:root[data-skin=midnight] .dvis,:root[data-skin=mono] .dvis{background:radial-gradient(circle at 30% 25%,#2d2a20,#1c1a14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.35)}
+:root:not([data-skin=midnight]):not([data-skin=mono]) .dvis{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9),rgba(240,236,225,.75));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(23,22,15,.10)}
+:root[data-radius=sharp]{--r-card:8px;--r-panel:8px;--r-btn:6px;--r-opt:6px;--r-sm:5px}
+:root[data-radius=round]{--r-card:30px;--r-panel:26px;--r-btn:22px;--r-opt:22px;--r-sm:16px}
+:root[data-size=sm]{--fs:.9}:root[data-size=lg]{--fs:1.12}
+:root[data-density=compact]{--pad:16px;--gap:14px;--cell:9px}
+:root[data-density=spacious]{--pad:clamp(24px,4.5vw,52px);--gap:clamp(22px,4vw,44px);--cell:18px}
+:root[data-shadow=soft]{--shadow:0 10px 30px rgba(0,0,0,.14)}
+:root[data-shadow=none]{--shadow:none}
+:root[data-font=serif]{--font-body:Georgia,"Noto Serif SC","Songti SC",serif;--font-cjk:"Noto Serif SC","Songti SC",Georgia,serif}
+:root[data-font=round]{--font-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--font-cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.01em}
+:root[data-motion=gentle] *,:root[data-motion=gentle] *::before,:root[data-motion=gentle] *::after{animation-duration:.12s!important;transition-duration:.08s!important}
+:root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5}
+header,main,.guestbar{position:relative;z-index:1}
+:root[data-pattern=dots] body::before{background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px}
+:root[data-pattern=grid] body::before{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.35}
+:root[data-pattern=aurora] body::before{background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--band) 24%,transparent),transparent 46%),radial-gradient(circle at 85% 75%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 48%);opacity:.9}
+.skin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);align-items:start}
+@media(max-width:880px){.skin-grid{grid-template-columns:minmax(0,1fr)}}
+.skin-stack{display:grid;gap:18px}
+.skin-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.skin-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skin-swatch{border:2px solid var(--line);border-radius:var(--r-opt);padding:8px;background:var(--card);color:var(--ink);text-align:left;display:grid;gap:6px;min-height:76px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.skin-swatch:hover{transform:translateY(-2px);border-color:var(--ink)}
+.skin-swatch[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--acc)}
+.skin-dots{display:flex;gap:4px}
+.skin-dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.skin-swatch b{font-size:13px;font-weight:600}
+.skin-opts{display:flex;flex-wrap:wrap;gap:8px}
+.skin-opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:38px;font-size:14px;font-weight:600}
+.skin-opt[aria-pressed=true]{border-color:var(--ink);background:var(--band);color:var(--bink)}
+.skin-field{display:grid;gap:6px}
+.skin-field>span{font-size:14px;color:var(--mut)}
+.skin-colors{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.skin-color{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);font-size:14px}
+.skin-color input[type=color]{width:34px;height:30px;border:0;background:none;padding:0;cursor:pointer}
+.skin-progress{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}
+.skin-progress i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .4s}
+.skin-unlock{border:2px dashed var(--band);border-radius:var(--r-card);padding:18px;background:var(--soft);display:grid;gap:10px;text-align:center}
+.skin-code{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.skin-code input{max-width:220px;text-align:center;letter-spacing:.12em}
+.skin-preview{border:2px solid var(--ink);border-radius:var(--r-card);padding:var(--pad);box-shadow:var(--shadow);background:var(--card);display:grid;gap:12px}
+.skin-preview .pv-word{font-size:calc(34px * var(--fs));font-weight:700;line-height:1.1}
+.skin-preview .pv-opt{border:2px solid var(--line);border-radius:var(--r-opt);padding:10px 14px;background:var(--card)}
+.skin-preview .pv-opt.on{border-color:var(--ok);background:var(--okbg)}
+.skin-chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--band);color:var(--bink)}
+nav button .skin-chip{margin-left:6px;vertical-align:middle}
+.skin-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);border-radius:var(--r-btn);padding:12px 20px;box-shadow:0 8px 24px rgba(0,0,0,.22);font-weight:600;animation:popIn .3s ease-out both}
+
+/* ---------- Streak tiers & advanced customization ---------- */
+@keyframes flipIn{from{opacity:0;transform:perspective(700px) rotateX(-18deg) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideSide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes rainbowSlide{0%{background-position:0 0}100%{background-position:200% 0}}
+:root{--adur:1;--ls:0}
+body{letter-spacing:var(--ls)}
+#card>*,main.band>.in,main section[role=tabpanel]:not([hidden]),.ai-lv .lv,.ai-rec{animation-duration:calc(.35s * var(--adur))}
+.bar i,.skin-progress i{background:linear-gradient(90deg,var(--acc),var(--acc2,var(--acc)))}
+:root[data-hgrad=aurora] header{background:linear-gradient(110deg,#1f6feb,#6c4fd6 55%,#d94f83)}
+:root[data-hgrad=sunrise] header{background:linear-gradient(110deg,#e8682c,#ffd23f)}
+:root[data-hgrad=lagoon] header{background:linear-gradient(110deg,#0f766e,#237a4b 55%,#a3e635)}
+:root[data-hgrad=royal] header{background:linear-gradient(110deg,#1e1b4b,#6c4fd6 60%,#ec4899)}
+:root[data-cardstyle=glass] .card{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--card) 82%,transparent)}
+:root[data-cardstyle=outline] .card{box-shadow:none;background:transparent;border-width:3px}
+:root[data-cardstyle=neon] .card{box-shadow:0 0 0 2px var(--acc),0 0 28px color-mix(in srgb,var(--acc) 32%,transparent)}
+:root[data-cardstyle=soft] .card{border-color:var(--line);box-shadow:12px 12px 28px color-mix(in srgb,var(--ink) 12%,transparent),-8px -8px 24px var(--bg)}
+:root[data-bw=thin] .card,.panel,.opt,.bk{border-width:1px}
+:root[data-bw=bold] .card,.panel,.opt,.bk{border-width:4px}
+:root[data-layout=wide] .in{max-width:1500px}
+:root[data-layout=narrow] .in{max-width:900px}
+:root[data-nav=pill] nav button[aria-selected=true]{border-radius:999px}
+:root[data-nav=minimal] nav button[aria-selected=true]{background:transparent;color:inherit}
+:root[data-nav=minimal] nav button[aria-selected=true]::after{height:4px}
+:root[data-anim=flip] #card>*{animation:flipIn .4s ease-out both}
+:root[data-anim=slide] #card>*{animation:slideSide .35s ease-out both}
+:root[data-anim=bounce] #card>*{animation:bounceIn .45s cubic-bezier(.2,.9,.2,1) both}
+:root[data-rainbow=on] header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#ff4d4d,#ffd23f,#4ade80,#38bdf8,#a78bfa,#ff4d4d);background-size:200% 100%;animation:rainbowSlide 5s linear infinite}
+.adv-stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.adv-stat{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);min-width:130px}
+.adv-stat b{display:block;font-size:24px;line-height:1.15;color:var(--acc)}
+.adv-stat span{font-size:13px;color:var(--mut)}
+.adv-tier-list{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow:auto;padding:2px 0}
+.adv-tier{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--mut);background:var(--card)}
+.adv-tier.on{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.adv-tier.next{border-color:var(--band);background:var(--soft);color:var(--ink)}
+.adv-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.adv-feat{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.adv-feat.locked{opacity:.55}
+.adv-feat b{display:block;font-size:14px}
+.adv-feat span{font-size:12px;color:var(--mut)}
+.adv-range{width:100%;accent-color:var(--acc);min-height:32px}
+.adv-slot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.adv-slot button[disabled],[disabled].skin-opt,[disabled].skin-swatch{opacity:.45;cursor:not-allowed;transform:none!important}
+.adv-detail summary{font-size:15px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -208,7 +391,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 <header class="band">
   <div class="in">
     <div>
-      <h1>背单词<span class="nw">新加坡名一教育</span></h1>
+      <h1><span class="brand-title">背单词</span><span class="nw">新加坡名一教育</span></h1>
       <p class="contact">WeChat 282460345 or xie1987920106. 169A Thomson Road, Goldhill Shopping Center, S307621.</p>
       <p class="tag">Vocabulary trainer · 选择对应的中文释义</p>
     </div>
@@ -217,6 +400,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
       <div class="stat"><b id="s-learn">0</b><span>生词本</span></div>
       <div class="stat"><b id="s-known">0</b><span>已掌握</span></div>
       <div class="stat"><b id="s-new">0</b><span>未学新词</span></div>
+      <div class="stat"><b id="s-streak">0</b><span>连续学习天数</span></div>
       <div class="stat"><b id="s-daily">—</b><span>今日使用</span></div>
     </div>
   </div>
@@ -224,6 +408,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
     <button id="t-study" role="tab" aria-selected="true" data-tab="study">学习</button>
     <button id="t-book" role="tab" aria-selected="false" data-tab="book">生词本<span class="n" id="t-n" hidden>0</span></button>
     <button id="t-ai" role="tab" aria-selected="false" data-tab="ai">AI 水平推荐</button>
+    <button id="t-style" role="tab" aria-selected="false" data-tab="style">个性化装扮<span class="skin-chip" id="style-badge" hidden>已解锁</span></button>
     <button id="t-bank" role="tab" aria-selected="false" data-tab="bank">词库 · 添加单词</button>
     <button id="t-acct" role="tab" aria-selected="false" data-tab="acct" hidden>账号</button>
     <button id="t-admin" role="tab" aria-selected="false" data-tab="admin" hidden>老师后台</button>
@@ -300,6 +485,21 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
         <div class="ai-tags" id="aitags"></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="p-style" role="tabpanel" hidden>
+  <div class="head">
+    <div><h2 class="sec">个性化装扮</h2><p class="sub" style="margin:0">累计学习 100 个单词，或使用邀请码即可解锁主题配色与界面样式设置。</p></div>
+    <div class="row" style="margin:0"><button class="btn alt" id="skin-reset" type="button">恢复默认外观</button></div>
+  </div>
+  <div class="panel" id="skin-streak" style="margin-bottom:18px"></div>
+  <div class="skin-grid">
+    <div class="skin-stack">
+      <div class="panel" id="skin-gate"></div>
+      <div class="panel" id="skin-preview-wrap" hidden><h3>实时预览</h3><div class="skin-preview" id="skin-preview"></div></div>
+    </div>
+    <div class="panel" id="skin-controls" hidden></div>
   </div>
 </section>
 
@@ -8239,11 +8439,11 @@ const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 /* Each account's data lives under its own key: vocab-trainer-v1:<username> */
 const freshStat = () => ({ans: 0, ok: 0, days: {}, t: 0});
 const cleanStat = s => s && typeof s === 'object' ? {ans: +s.ans || 0, ok: +s.ok || 0, days: s.days && typeof s.days === 'object' ? s.days : {}, t: +s.t || 0} : freshStat();
-const fresh = () => ({prog: {}, mine: [], stat: freshStat(), set: {n: 10, auto: true, scope: 'all'}});
+const fresh = () => ({prog: {}, mine: [], stat: freshStat(), set: {n: 10, auto: true, scope: 'all'}, pref: freshPref()});
 let S = fresh(), USER = null;
 function loadUser(u) {
   S = fresh();
-  try { const r = JSON.parse(localStorage.getItem(LK + ':' + u) || 'null'); if (r) { S.prog = r.prog || {}; S.mine = r.mine || []; S.stat = cleanStat(r.stat); Object.assign(S.set, r.set || {}); } } catch (e) {}
+  try { const r = JSON.parse(localStorage.getItem(LK + ':' + u) || 'null'); if (r) { S.prog = r.prog || {}; S.mine = r.mine || []; S.stat = cleanStat(r.stat); S.pref = cleanPref(r.pref); Object.assign(S.set, r.set || {}); } } catch (e) {}
 }
 let setTimer = 0, lastSet = '';
 const saveL = () => {
@@ -8375,6 +8575,394 @@ async function hashPw(pw, salt, alg) {
 const canPbkdf2 = () => !!(window.crypto && crypto.subtle && crypto.subtle.importKey);
 const newSalt = () => { const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256); return hex(a); };
 
+/* ---------- Unlockable skins & personalization ---------- */
+/* Unlocked by studying 100 distinct words or redeeming an invite code.
+   Invite codes are stored as salted SHA-256 hashes only (never plain text). */
+const SKIN_UNLOCK_WORDS = 100;
+const INVITE_HASHES = ['bfc9071fad2041d1e8f0e22df833c500f9d27ad4fd2ffd3a22fd17b80dc0cd31'];
+const SKINS = [
+  {id: 'classic', name: '经典黄', band: '#ffd23f', bg: '#ffffff', acc: '#2147e8'},
+  {id: 'ocean', name: '海洋蓝', band: '#1f6feb', bg: '#f4f9ff', acc: '#1f6feb'},
+  {id: 'forest', name: '森林绿', band: '#237a4b', bg: '#f5faf5', acc: '#237a4b'},
+  {id: 'sunset', name: '晚霞橙', band: '#e8682c', bg: '#fff8f4', acc: '#d15420'},
+  {id: 'lavender', name: '薰衣草紫', band: '#6c4fd6', bg: '#f8f6ff', acc: '#6c4fd6'},
+  {id: 'sakura', name: '樱花粉', band: '#d94f83', bg: '#fff7fa', acc: '#d94f83'},
+  {id: 'midnight', name: '深夜蓝', band: '#2563eb', bg: '#0e1420', acc: '#7aa7ff'},
+  {id: 'mono', name: '极简墨', band: '#e8e8e8', bg: '#121212', acc: '#e8e8e8'}
+];
+const STYLE_GROUPS = [
+  ['radius', '圆角风格', [['sharp', '利落'], ['soft', '柔和'], ['round', '圆润']]],
+  ['font', '字体风格', [['default', '默认'], ['serif', '衬线'], ['round', '圆润']]],
+  ['size', '字号', [['sm', '紧凑'], ['md', '标准'], ['lg', '加大']]],
+  ['density', '界面密度', [['compact', '紧凑'], ['comfortable', '标准'], ['spacious', '宽松']]],
+  ['pattern', '背景氛围', [['none', '纯净'], ['dots', '点阵'], ['grid', '网格'], ['aurora', '光晕']]],
+  ['shadow', '卡片阴影', [['solid', '硬边'], ['soft', '柔和'], ['none', '无阴影']]],
+  ['motion', '动效强度', [['full', '完整'], ['gentle', '轻快'], ['off', '关闭']]]
+];
+/* Consecutive study days unlock a higher customization tier every 20 days,
+   up to 1820 days (~5 years, tier 91). */
+const STREAK_STEP = 20, STREAK_MAX_DAYS = 1825, STREAK_MAX_TIER = Math.floor(STREAK_MAX_DAYS / STREAK_STEP);
+const ADV_FEATURES = [
+  {tier: 1, key: 'hgrad', label: '页头渐变', desc: '4 种页头渐变效果'},
+  {tier: 1, key: 'fontScale', label: '字号微调', desc: '无级缩放界面字号'},
+  {tier: 2, key: 'cardStyle', label: '卡片材质', desc: '毛玻璃 / 描边 / 霓虹 / 柔和'},
+  {tier: 3, key: 'borderWidth', label: '边框粗细', desc: '细线 / 标准 / 粗描边'},
+  {tier: 3, key: 'accent2', label: '第二强调色', desc: '自定义装饰点缀色'},
+  {tier: 4, key: 'feedback', label: '答题反馈色', desc: '自定义正确与错误提示色'},
+  {tier: 5, key: 'animStyle', label: '动画风格', desc: '翻转 / 滑入 / 弹性'},
+  {tier: 5, key: 'animSpeed', label: '动画速度', desc: '0.5 – 2 倍速调节'},
+  {tier: 6, key: 'tracking', label: '字距微调', desc: '调整全站文字间距'},
+  {tier: 7, key: 'layout', label: '布局宽度', desc: '窄屏 / 标准 / 宽屏'},
+  {tier: 8, key: 'brand', label: '自定义站点标题', desc: '修改页头标题与标语'},
+  {tier: 9, key: 'palette', label: '主题编辑器', desc: '5 色自由搭配'},
+  {tier: 10, key: 'slots', label: '配色方案槽位', desc: '保存并加载自定义外观'},
+  {tier: 11, key: 'navStyle', label: '导航风格', desc: '胶囊 / 极简 / 默认'},
+  {tier: 12, key: 'rainbow', label: '流光等级徽章', desc: '页头流光饰条'}
+];
+const TIER_UNLOCKS = {
+  1: '页头渐变 · 字号微调', 2: '卡片材质（毛玻璃 / 描边 / 霓虹 / 柔和）',
+  3: '边框粗细 · 第二强调色', 4: '自定义正确 / 错误反馈色',
+  5: '动画风格 · 动画速度', 6: '字距微调', 7: '布局宽度',
+  8: '自定义站点标题与标语', 9: '主题编辑器（5 色自由搭配）',
+  10: '配色方案槽位（此后每档 +1）', 11: '导航风格', 12: '流光等级徽章'
+};
+const tierUnlockText = t => t <= 12 ? (TIER_UNLOCKS[t] || '') : `配色方案槽位 +1（累计 ${t - 9} 个）· 进阶等级 Lv.${t}`;
+function freshAdv() {
+  return {hgrad: 'none', fontScale: 1, cardStyle: 'default', borderWidth: 'normal', accent2: '',
+    okColor: '', badColor: '', animStyle: 'default', animSpeed: 1, tracking: 0, layout: 'normal',
+    title: '', tagline: '', palette: {}, slots: [], navStyle: 'default', rainbow: false};
+}
+function cleanAdv(a) {
+  const d = freshAdv(); if (!a || typeof a !== 'object') return d;
+  const pick = (k, opts) => opts.includes(a[k]) ? a[k] : d[k];
+  const col = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v) ? v : '';
+  const num = (v, lo, hi, def) => { const n = +v; return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def; };
+  const pal = {};
+  ['bg', 'ink', 'band', 'card', 'line', 'acc'].forEach(k => { const c = col((a.palette || {})[k]); if (c) pal[k] = c; });
+  const slots = Array.isArray(a.slots) ? a.slots.filter(s => s && typeof s === 'object' && s.name).slice(0, STREAK_MAX_TIER) : [];
+  return {
+    hgrad: pick('hgrad', ['none', 'aurora', 'sunrise', 'lagoon', 'royal']),
+    fontScale: num(a.fontScale, .8, 1.4, 1),
+    cardStyle: pick('cardStyle', ['default', 'glass', 'outline', 'neon', 'soft']),
+    borderWidth: pick('borderWidth', ['thin', 'normal', 'bold']),
+    accent2: col(a.accent2), okColor: col(a.okColor), badColor: col(a.badColor),
+    animStyle: pick('animStyle', ['default', 'flip', 'slide', 'bounce']),
+    animSpeed: num(a.animSpeed, .5, 2, 1),
+    tracking: num(a.tracking, -.04, .12, 0),
+    layout: pick('layout', ['normal', 'wide', 'narrow']),
+    title: typeof a.title === 'string' ? a.title.slice(0, 24) : '',
+    tagline: typeof a.tagline === 'string' ? a.tagline.slice(0, 80) : '',
+    palette: pal, slots,
+    navStyle: pick('navStyle', ['default', 'pill', 'minimal']),
+    rainbow: !!a.rainbow
+  };
+}
+function streakDays() {
+  const days = (S.stat && S.stat.days) || {}, d = new Date();
+  if (!days[dayKeyFor(d)]) d.setDate(d.getDate() - 1);
+  let n = 0;
+  for (let i = 0; i < 10000; i++) {
+    if (!days[dayKeyFor(d)]) break;
+    n++; d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+const streakTier = () => Math.min(STREAK_MAX_TIER, Math.floor(streakDays() / STREAK_STEP));
+function freshPref() {
+  return {unlocked: false, via: '', theme: 'classic', accent: '', band: '',
+    radius: 'soft', font: 'default', size: 'md', density: 'comfortable',
+    pattern: 'none', shadow: 'solid', motion: 'full', codes: [], advTier: 0, adv: freshAdv(), t: 0};
+}
+function cleanPref(p) {
+  const d = freshPref();
+  if (!p || typeof p !== 'object') return d;
+  const pick = (k, opts) => opts.includes(p[k]) ? p[k] : d[k];
+  const col = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v) ? v : '';
+  return {
+    unlocked: !!p.unlocked || (Array.isArray(p.codes) && p.codes.length > 0),
+    via: ['words', 'code', 'streak'].includes(p.via) ? p.via : '',
+    theme: pick('theme', SKINS.map(s => s.id)),
+    accent: col(p.accent), band: col(p.band),
+    radius: pick('radius', ['sharp', 'soft', 'round']),
+    font: pick('font', ['default', 'serif', 'round']),
+    size: pick('size', ['sm', 'md', 'lg']),
+    density: pick('density', ['compact', 'comfortable', 'spacious']),
+    pattern: pick('pattern', ['none', 'dots', 'grid', 'aurora']),
+    shadow: pick('shadow', ['solid', 'soft', 'none']),
+    motion: pick('motion', ['full', 'gentle', 'off']),
+    codes: Array.isArray(p.codes) ? p.codes.filter(x => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x)) : [],
+    advTier: Math.max(0, Math.min(STREAK_MAX_TIER, +p.advTier || 0)),
+    adv: cleanAdv(p.adv),
+    t: +p.t || 0
+  };
+}
+function contrastInk(hex) {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] > .42 ? '#17160f' : '#ffffff';
+}
+function applyPref(raw) {
+  const p = cleanPref(raw), r = document.documentElement, a = p.adv;
+  const opts = p.unlocked ? p : freshPref();
+  const tier = streakTier();
+  const can = k => p.unlocked && ADV_FEATURES.some(f => f.key === k && tier >= f.tier);
+  r.dataset.skin = opts.theme;
+  ['radius', 'font', 'size', 'density', 'pattern', 'shadow', 'motion'].forEach(k => {
+    r.dataset[k] = opts[k];
+  });
+  const advDefaults = {hgrad: 'none', cardStyle: 'default', borderWidth: 'normal', layout: 'normal', navStyle: 'default', animStyle: 'default'};
+  [['hgrad', 'hgrad'], ['cardStyle', 'cardstyle'], ['borderWidth', 'bw'], ['layout', 'layout'], ['navStyle', 'nav'], ['animStyle', 'anim']].forEach(([k, attr]) => {
+    r.dataset[attr] = can(k) ? a[k] : advDefaults[k];
+  });
+  r.dataset.rainbow = (can('rainbow') && a.rainbow) ? 'on' : 'off';
+  const pal = can('palette') ? a.palette : {};
+  const band = pal.band || (p.unlocked && p.band) || '';
+  if (band) { r.style.setProperty('--band', band); r.style.setProperty('--bink', contrastInk(band)); }
+  else { r.style.removeProperty('--band'); r.style.removeProperty('--bink'); }
+  const acc = pal.acc || (p.unlocked && p.accent) || '';
+  if (acc) r.style.setProperty('--acc', acc); else r.style.removeProperty('--acc');
+  ['bg', 'ink', 'card', 'line'].forEach(k => {
+    if (pal[k]) r.style.setProperty('--' + k, pal[k]); else r.style.removeProperty('--' + k);
+  });
+  const setVar = (k, v, val) => { if (v) r.style.setProperty(k, val); else r.style.removeProperty(k); };
+  setVar('--acc2', can('accent2') && a.accent2, a.accent2);
+  setVar('--ok', can('feedback') && a.okColor, a.okColor);
+  setVar('--bad', can('feedback') && a.badColor, a.badColor);
+  const baseFs = {sm: .9, md: 1, lg: 1.12}[opts.size] || 1;
+  r.style.setProperty('--fs', String(+(baseFs * (can('fontScale') ? a.fontScale : 1)).toFixed(3)));
+  r.style.setProperty('--ls', (can('tracking') ? a.tracking : 0) + 'em');
+  r.style.setProperty('--adur', String(can('animSpeed') ? a.animSpeed : 1));
+  const bt = document.querySelector('.brand-title');
+  if (bt) bt.textContent = (can('brand') && a.title.trim()) ? a.title.trim() : '背单词';
+  const tag = document.querySelector('.tag');
+  if (tag) tag.textContent = (can('brand') && a.tagline.trim()) ? a.tagline.trim() : 'Vocabulary trainer · 选择对应的中文释义';
+  const badge = $('style-badge');
+  if (badge) { badge.hidden = !p.unlocked; badge.textContent = tier > 0 ? '已解锁 · Lv.' + tier : '已解锁'; }
+}
+function setPref(patch, rerender = true) {
+  if (!USER) return;
+  S.pref = cleanPref(Object.assign({}, S.pref, patch));
+  S.pref.t = Date.now();
+  applyPref(S.pref);
+  clearTimeout(setTimer);
+  saveL();
+  /* Appearance changes are written immediately so a quick refresh never loses them. */
+  if (FIREBASE && REF) {
+    lastSet = JSON.stringify({set: S.set, stat: S.stat});
+    cloudWrite({pref: S.pref});
+  }
+  if (rerender) renderStyle();
+}
+function skinToast(msg) {
+  const old = document.querySelector('.skin-toast'); if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'skin-toast'; el.setAttribute('role', 'status'); el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+function checkUnlock() {
+  if (!USER || !S.pref || S.pref.unlocked) return false;
+  const n = recs().length;
+  if (n >= SKIN_UNLOCK_WORDS) {
+    setPref({unlocked: true, via: 'words'});
+    skinToast(`已学习 ${n} 个单词，个性化装扮已解锁。`);
+    return true;
+  }
+  return false;
+}
+function verifyInvite(code) {
+  const h = sha256('vocab-skin-' + String(code || '').trim().replace(/\s+/g, ''));
+  if (!INVITE_HASHES.includes(h)) return false;
+  const codes = Array.from(new Set((S.pref.codes || []).concat(h)));
+  setPref({unlocked: true, via: 'code', codes});
+  skinToast('邀请码验证成功，个性化装扮已解锁。');
+  return true;
+}
+function checkStreakTier() {
+  if (!USER || !S.pref) return;
+  const tier = streakTier(), prev = S.pref.advTier || 0;
+  const firstUnlock = tier >= 1 && !S.pref.unlocked;
+  if (tier === prev && !firstUnlock) return;
+  S.pref.advTier = tier;
+  if (firstUnlock) S.pref.unlocked = true, S.pref.via = 'streak';
+  S.pref.t = Date.now();
+  clearTimeout(setTimer);
+  saveL(); applyPref(S.pref);
+  if (FIREBASE && REF) {
+    lastSet = JSON.stringify({set: S.set, stat: S.stat});
+    cloudWrite({pref: S.pref});
+  }
+  if (cur === 'style') renderStyle();
+  if (firstUnlock) skinToast(`连续学习 ${streakDays()} 天，个性化装扮与高级定制已解锁（Lv.${tier}）。`);
+  else if (tier > prev) skinToast(`连续学习 ${streakDays()} 天，定制等级升至 Lv.${tier}：${tierUnlockText(tier)}`);
+}
+function renderStreak() {
+  const el = $('skin-streak'); if (!el) return;
+  if (!USER) { el.innerHTML = '<h3>连续学习进阶定制</h3><p class="note">登录后开始记录连续学习天数；每连续学习 20 天提升一级定制权限，最高 1820 天（约 5 年）。</p>'; return; }
+  const days = streakDays(), tier = streakTier();
+  const nextDays = tier < STREAK_MAX_TIER ? (tier + 1) * STREAK_STEP : STREAK_MAX_DAYS;
+  const pct = tier < STREAK_MAX_TIER ? Math.min(100, Math.round((days - tier * STREAK_STEP) / STREAK_STEP * 100)) : 100;
+  const left = tier < STREAK_MAX_TIER ? Math.max(0, nextDays - days) : 0;
+  const chips = Array.from({length: STREAK_MAX_TIER}, (_, i) => {
+    const n = i + 1, d = n * STREAK_STEP;
+    return `<span class="adv-tier ${n <= tier ? 'on' : n === tier + 1 ? 'next' : ''}" title="连续 ${d} 天：${tierUnlockText(n)}">${d}天</span>`;
+  }).join('');
+  el.innerHTML = `<div class="head" style="margin-bottom:10px"><div><h3 style="margin:0">连续学习进阶定制</h3><p class="note" style="margin:0">每连续学习 20 天提升一级定制权限，最高 1820 天（约 5 年，Lv.${STREAK_MAX_TIER}）。</p></div><span class="skin-chip">定制 Lv.${tier}</span></div>
+    <div class="adv-stats">
+      <div class="adv-stat"><b>${days}</b><span>当前连续学习天数</span></div>
+      <div class="adv-stat"><b>${tier}</b><span>已解锁定制等级 / ${STREAK_MAX_TIER}</span></div>
+      <div class="adv-stat"><b>${tier < STREAK_MAX_TIER ? left : '已满级'}</b><span>${tier < STREAK_MAX_TIER ? `距下一档（${nextDays} 天）还需` : '已达 5 年上限'}</span></div>
+    </div>
+    <div class="skin-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="当前档位进度"><i style="width:${pct}%"></i></div>
+    <p class="note" style="margin:0 0 10px">${tier < STREAK_MAX_TIER ? `下一档（连续 ${nextDays} 天）解锁：${tierUnlockText(tier + 1)}` : '已解锁全部 91 档进阶定制能力。'}</p>
+    <div class="adv-tier-list" aria-label="连续学习里程碑">${chips}</div>`;
+}
+function renderAdvControls(p, tier) {
+  const a = p.adv, can = k => ADV_FEATURES.some(f => f.key === k && tier >= f.tier);
+  const req = k => (ADV_FEATURES.find(f => f.key === k) || {tier: 1}).tier * STREAK_STEP;
+  const optRow = (key, label, items) => `<div class="skin-field"><span>${label}${can(key) ? '' : ` · 连续 ${req(key)} 天解锁`}</span><div class="skin-opts" role="group" aria-label="${label}">${items.map(([v, t]) => `<button type="button" class="skin-opt" data-adv-set="${key}" data-adv-val="${v}" aria-pressed="${a[key] === v}" ${can(key) ? '' : 'disabled'}>${t}</button>`).join('')}</div></div>`;
+  const rangeRow = (key, label, min, max, step, fmt) => `<div class="skin-field"><span>${label}${can(key) ? '' : ` · 连续 ${req(key)} 天解锁`} <b id="adv-${key}-val">${fmt(a[key])}</b></span><input type="range" class="adv-range" id="adv-${key}" min="${min}" max="${max}" step="${step}" value="${a[key]}" ${can(key) ? '' : 'disabled'} aria-label="${label}"></div>`;
+  const colorRow = (key, label) => `<label class="skin-color">${label} <input type="color" id="adv-${key}" value="${a[key] || '#2147e8'}" ${can(key) ? '' : 'disabled'} aria-label="${label}"></label>`;
+  const pal = a.palette || {};
+  const palRows = [['bg', '背景'], ['ink', '文字'], ['band', '页头'], ['card', '卡片'], ['line', '边框'], ['acc', '强调']].map(([k, label]) => `<label class="skin-color">${label} <input type="color" id="adv-pal-${k}" value="${pal[k] || '#ffffff'}" ${can('palette') ? '' : 'disabled'} aria-label="主题编辑器 ${label}色"></label>`).join('');
+  const maxSlots = Math.max(0, tier - 9);
+  const slotRows = a.slots.map((s, i) => `<span class="chip">${esc(s.name)} <button class="link" type="button" data-slot-act="load" data-slot-idx="${i}" style="padding:0 4px;min-height:0">应用</button><button class="link" type="button" data-slot-act="del" data-slot-idx="${i}" style="padding:0 4px;min-height:0">删除</button></span>`).join('');
+  const featList = ADV_FEATURES.map(f => `<div class="adv-feat ${tier >= f.tier ? '' : 'locked'}"><b>${f.label}</b><span>${tier >= f.tier ? '已解锁' : `连续 ${f.tier * STREAK_STEP} 天解锁`} · ${f.desc}</span></div>`).join('');
+  return `<details class="adv-detail" ${tier > 0 ? 'open' : ''}><summary>高级定制 · 连续学习逐级解锁（当前 Lv.${tier}）</summary>
+    <div class="skin-stack" style="margin-top:12px">
+      <div class="adv-features">${featList}</div>
+      ${optRow('hgrad', '页头渐变', [['none', '跟随主题'], ['aurora', '极光'], ['sunrise', '日出'], ['lagoon', '湖光'], ['royal', '皇家']])}
+      ${rangeRow('fontScale', '字号微调', 0.8, 1.4, 0.05, v => Math.round(v * 100) + '%')}
+      ${optRow('cardStyle', '卡片材质', [['default', '默认'], ['glass', '毛玻璃'], ['outline', '描边'], ['neon', '霓虹'], ['soft', '柔和浮雕']])}
+      ${optRow('borderWidth', '边框粗细', [['thin', '细线'], ['normal', '标准'], ['bold', '粗描边']])}
+      <div class="skin-field"><span>第二强调色${can('accent2') ? '' : ` · 连续 ${req('accent2')} 天解锁`}</span><div class="skin-colors">${colorRow('accent2', '点缀色')}<button class="btn alt sm" type="button" data-adv-clear="accent2" ${can('accent2') ? '' : 'disabled'}>清除</button></div></div>
+      <div class="skin-field"><span>答题反馈色${can('feedback') ? '' : ` · 连续 ${req('feedback')} 天解锁`}</span><div class="skin-colors">${colorRow('okColor', '正确')}${colorRow('badColor', '错误')}<button class="btn alt sm" type="button" data-adv-clear="feedback" ${can('feedback') ? '' : 'disabled'}>恢复默认</button></div></div>
+      ${optRow('animStyle', '动画风格', [['default', '默认'], ['flip', '翻转'], ['slide', '滑入'], ['bounce', '弹性']])}
+      ${rangeRow('animSpeed', '动画速度', 0.5, 2, 0.1, v => v.toFixed(1) + ' 倍')}
+      ${rangeRow('tracking', '字距微调', -0.04, 0.12, 0.01, v => (v >= 0 ? '+' : '') + Math.round(v * 100) + '%')}
+      ${optRow('layout', '布局宽度', [['normal', '标准'], ['wide', '宽屏'], ['narrow', '窄屏']])}
+      <div class="skin-field"><span>自定义站点标题与标语${can('brand') ? '' : ` · 连续 ${req('brand')} 天解锁`}</span><div class="fl"><label class="f">标题<input type="text" id="adv-title" maxlength="24" value="${esc(a.title)}" placeholder="背单词" ${can('brand') ? '' : 'disabled'}></label><label class="f">标语<input type="text" id="adv-tagline" maxlength="80" value="${esc(a.tagline)}" placeholder="Vocabulary trainer · 选择对应的中文释义" ${can('brand') ? '' : 'disabled'}></label></div></div>
+      <div class="skin-field"><span>主题编辑器（背景 / 文字 / 页头 / 卡片 / 边框 / 强调）${can('palette') ? '' : ` · 连续 ${req('palette')} 天解锁`}</span><div class="skin-colors">${palRows}<button class="btn alt sm" type="button" data-adv-clear="palette" ${can('palette') ? '' : 'disabled'}>清除自定义配色</button></div></div>
+      <div class="skin-field"><span>配色方案槽位（已用 ${a.slots.length} / ${maxSlots}）${can('slots') ? '' : ` · 连续 ${req('slots')} 天解锁`}</span><div class="adv-slot"><input type="text" id="adv-slot-name" maxlength="20" placeholder="方案名称" style="max-width:160px" ${can('slots') ? '' : 'disabled'}><button class="btn sm" type="button" data-slot-act="save" ${can('slots') && a.slots.length < maxSlots ? '' : 'disabled'}>保存当前外观</button></div><div class="skin-opts" style="margin-top:8px">${slotRows || '<span class="note">暂无已保存方案</span>'}</div></div>
+      ${optRow('navStyle', '导航风格', [['default', '默认'], ['pill', '胶囊'], ['minimal', '极简']])}
+      <div class="skin-field"><span>流光等级徽章${can('rainbow') ? '' : ` · 连续 ${req('rainbow')} 天解锁`}</span><label class="chk"><input type="checkbox" id="adv-rainbow" ${a.rainbow ? 'checked' : ''} ${can('rainbow') ? '' : 'disabled'}> 页头显示彩色流光饰条</label></div>
+    </div></details>`;
+}
+function renderStyle() {
+  const gate = $('skin-gate'), controls = $('skin-controls'), previewWrap = $('skin-preview-wrap');
+  if (!gate || !controls || !previewWrap) return;
+  renderStreak();
+  const n = recs().length, p = cleanPref(S.pref || freshPref()), tier = streakTier();
+  if (!USER) {
+    gate.innerHTML = '<h3>个性化装扮</h3><p class="note">登录后即可查看解锁进度并设置外观。</p>';
+    controls.hidden = true; previewWrap.hidden = true; return;
+  }
+  if (!p.unlocked) {
+    const pct = Math.min(100, Math.round(n / SKIN_UNLOCK_WORDS * 100));
+    gate.innerHTML = `<h3>解锁个性化装扮</h3>
+      <p class="sub" style="margin:0">累计学习 <b>${SKIN_UNLOCK_WORDS}</b> 个单词，或输入邀请码，即可解锁主题配色、圆角、字体、字号、背景纹理与动效设置。</p>
+      <div class="skin-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="解锁进度"><i style="width:${pct}%"></i></div>
+      <p class="note" style="margin:0">当前已学习 <b>${n}</b> / ${SKIN_UNLOCK_WORDS} 个单词（${pct}%）</p>
+      <form class="skin-code" id="skin-codeform">
+        <label class="f" style="max-width:260px"><span>邀请码</span><input type="text" id="skin-code" inputmode="numeric" autocomplete="off" placeholder="请输入邀请码"></label>
+        <button class="btn" type="submit" style="align-self:end">验证并解锁</button>
+      </form>
+      <div class="msg" id="skin-msg" role="status" aria-live="polite"></div>`;
+    controls.hidden = true; previewWrap.hidden = true; return;
+  }
+  gate.innerHTML = `<h3>装扮已解锁</h3>
+    <p class="note" style="margin:0">${p.via === 'words' ? '已通过累计学习 100 个单词自动解锁。' : p.via === 'streak' ? '已通过连续学习自动解锁。' : '已通过邀请码解锁。'}当前已学习 ${n} 个单词。</p>
+    <p class="note" style="margin:0">连续学习 <b>${streakDays()}</b> 天，高级定制等级 <b>Lv.${tier}</b>${tier < STREAK_MAX_TIER ? `（再连续 ${(tier + 1) * STREAK_STEP - streakDays()} 天解锁下一档）` : '（已达 5 年上限）'}。</p>
+    <p class="note" style="margin:0">外观设置随账号同步；邀请码仅以哈希形式记录，不保存明文。</p>`;
+  const skin = SKINS.find(s => s.id === p.theme) || SKINS[0];
+  const optGroup = (key, label, items) => `<div class="skin-field"><span>${label}</span><div class="skin-opts" role="group" aria-label="${label}">${items.map(([v, t]) => `<button type="button" class="skin-opt" data-skin-set="${key}" data-skin-val="${v}" aria-pressed="${p[key] === v}">${t}</button>`).join('')}</div></div>`;
+  controls.innerHTML = `<div class="head" style="margin-bottom:14px"><h3 style="margin:0">外观设置</h3><span class="skin-chip">实时生效</span></div>
+    <div class="skin-stack">
+      <div class="skin-field"><span>主题配色</span><div class="skin-swatches" role="group" aria-label="主题配色">${SKINS.map(s => `<button type="button" class="skin-swatch" data-skin-set="theme" data-skin-val="${s.id}" aria-pressed="${p.theme === s.id}"><span class="skin-dots"><i style="background:${s.band}"></i><i style="background:${s.bg}"></i><i style="background:${s.acc}"></i></span><b>${s.name}</b></button>`).join('')}</div></div>
+      <div class="skin-field"><span>自定义颜色</span><div class="skin-colors">
+        <label class="skin-color">强调色 <input type="color" id="skin-acc" value="${p.accent || skin.acc}" aria-label="自定义强调色"></label>
+        <label class="skin-color">页头色 <input type="color" id="skin-band" value="${p.band || skin.band}" aria-label="自定义页头色"></label>
+        <button class="btn alt sm" id="skin-color-clear" type="button">使用主题默认色</button>
+      </div></div>
+      ${STYLE_GROUPS.map(([k, label, items]) => optGroup(k, label, items)).join('')}
+      ${renderAdvControls(p, tier)}
+    </div>`;
+  $('skin-preview').innerHTML = `<div class="top"><span>词汇卡片预览</span><span class="skin-chip">${esc(skin.name)}</span></div>
+    <div class="pv-word" lang="en">brave</div>
+    <div class="pv-opt on">adj. 勇敢的</div>
+    <div class="pv-opt">n. 勇气</div>
+    <div class="row" style="margin-top:0"><button class="btn" type="button" tabindex="-1">回答正确</button><button class="btn alt" type="button" tabindex="-1">下一题</button></div>`;
+  controls.hidden = false; previewWrap.hidden = false;
+}
+function setAdv(patch, rerender = true) {
+  if (!USER) return;
+  setPref({adv: cleanAdv(Object.assign({}, S.pref.adv, patch))}, rerender);
+}
+function initStyle() {
+  $('p-style').addEventListener('submit', e => {
+    if (e.target.id !== 'skin-codeform') return;
+    e.preventDefault();
+    const msg = $('skin-msg'), code = $('skin-code') ? $('skin-code').value : '';
+    if (verifyInvite(code)) return;
+    if (msg) msg.textContent = '邀请码无效，请核对后重新输入。';
+    const inp = $('skin-code'); if (inp) { inp.select(); inp.focus(); }
+  });
+  $('p-style').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.skinSet) { setPref({[b.dataset.skinSet]: b.dataset.skinVal}); return; }
+    if (b.dataset.advSet) { setAdv({[b.dataset.advSet]: b.dataset.advVal}); return; }
+    if (b.id === 'skin-color-clear') { setPref({accent: '', band: ''}); skinToast('已恢复主题默认颜色。'); return; }
+    if (b.dataset.advClear) {
+      const k = b.dataset.advClear;
+      if (k === 'accent2') setAdv({accent2: ''});
+      else if (k === 'feedback') setAdv({okColor: '', badColor: ''});
+      else if (k === 'palette') setAdv({palette: {}});
+      return;
+    }
+    if (b.dataset.slotAct) {
+      const act = b.dataset.slotAct, slots = S.pref.adv.slots || [], max = Math.max(0, streakTier() - 9);
+      if (act === 'save' && slots.length < max) {
+        const name = (($('adv-slot-name') && $('adv-slot-name').value.trim()) || `方案 ${slots.length + 1}`).slice(0, 20);
+        const p = cleanPref(S.pref);
+        const snap = Object.assign({name}, {theme: p.theme, accent: p.accent, band: p.band,
+          radius: p.radius, font: p.font, size: p.size, density: p.density,
+          pattern: p.pattern, shadow: p.shadow, motion: p.motion}, p.adv, {slots: []});
+        setAdv({slots: slots.concat(snap)});
+        skinToast('配色方案已保存。');
+      } else if (act === 'load' || act === 'del') {
+        const i = +b.dataset.slotIdx, snap = slots[i]; if (!snap) return;
+        if (act === 'del') { setAdv({slots: slots.filter((_, j) => j !== i)}); return; }
+        const {name, ...rest} = snap;
+        setPref(Object.assign({}, rest, {adv: cleanAdv(Object.assign({}, S.pref.adv, rest.adv || {}, {slots}))}));
+        skinToast('已应用配色方案：' + name);
+      }
+    }
+  });
+  $('p-style').addEventListener('input', e => {
+    const id = e.target.id, v = e.target.value;
+    if (id === 'skin-acc') setPref({accent: v}, false);
+    else if (id === 'skin-band') setPref({band: v}, false);
+    else if (id === 'adv-fontScale') { setAdv({fontScale: +v}, false); const l = $('adv-fontScale-val'); if (l) l.textContent = Math.round(+v * 100) + '%'; }
+    else if (id === 'adv-animSpeed') { setAdv({animSpeed: +v}, false); const l = $('adv-animSpeed-val'); if (l) l.textContent = (+v).toFixed(1) + ' 倍'; }
+    else if (id === 'adv-tracking') { setAdv({tracking: +v}, false); const l = $('adv-tracking-val'); if (l) l.textContent = (+v >= 0 ? '+' : '') + Math.round(+v * 100) + '%'; }
+    else if (/^adv-(okColor|badColor|accent2)$/.test(id)) setAdv({[id.slice(4)]: v}, false);
+    else if (/^adv-pal-(bg|ink|band|card|line|acc)$/.test(id)) {
+      const pal = Object.assign({}, S.pref.adv.palette);
+      pal[id.slice(9)] = v;
+      setAdv({palette: pal}, false);
+    } else if (id === 'adv-title') setAdv({title: v}, false);
+    else if (id === 'adv-tagline') setAdv({tagline: v}, false);
+  });
+  $('p-style').addEventListener('change', e => {
+    if (e.target.id === 'adv-rainbow') setAdv({rainbow: e.target.checked}, false);
+  });
+  $('skin-reset').addEventListener('click', () => {
+    if (!USER || !S.pref || !S.pref.unlocked) return;
+    setPref(Object.assign(freshPref(), {unlocked: true, via: S.pref.via, codes: S.pref.codes, advTier: S.pref.advTier}));
+    skinToast('已恢复默认外观。');
+  });
+}
+
 let mode = 'login';
 function showForgot(on) {
   $('aforgot').hidden = !on;
@@ -8399,6 +8987,7 @@ function lock(on) {
   if (on) setTimeout(() => ($('au').value ? $('ap') : $('au')).focus(), 0);
 }
 function showApp(name) {
+  applyPref(S.pref);
   buildWords(); Q = null; tab('study'); renderAll();
   $('who').textContent = name;
   $('t-acct').hidden = !(FIREBASE && CLOUD && !isAdmin());
@@ -8489,6 +9078,7 @@ async function logout() {
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
   if (unsub) { unsub(); unsub = null; }
   REF = null; USER = null; S = fresh(); Q = null; ADM = null; AI_LLM_TEXT = ''; AI_CACHE = null; $('t-admin').hidden = true; $('rank').hidden = true; $('s-daily').textContent = '—'; $('adlist').innerHTML = ''; $('addetail').innerHTML = '';
+  applyPref(freshPref());
   buildWords(); tab('study'); renderAll(); syncNote('');
   $('au').value = ''; $('ap').value = ''; $('ap2').value = ''; $('arem').checked = false;
   setMode('login'); lock(true); $('guestbar').hidden = true;
@@ -8642,9 +9232,15 @@ async function initCloud() {
   CLOUD.auth.onAuthStateChanged(u => { if (u) startCloud(u).catch(() => { $('aerr').textContent = '读取学习记录失败，请刷新页面后重试。'; CLOUD.auth.signOut(); }); else if (!USER) lock(true); });
 }
 function applyRemote(v) {
-  const prevStat = S.stat;
+  const prevStat = S.stat, prevPref = S.pref;
   S = fresh();
   S.prog = normProg(v.prog); S.mine = Array.isArray(v.mine) ? v.mine : []; S.stat = cleanStat(v.stat); Object.assign(S.set, v.set || {});
+  const localPref = cleanPref(prevPref), remotePref = cleanPref(v.pref);
+  const prefNewer = localPref.t > remotePref.t;
+  S.pref = cleanPref(prefNewer ? Object.assign({}, remotePref, localPref) : Object.assign({}, localPref, remotePref));
+  if (localPref.unlocked) S.pref.unlocked = true;
+  applyPref(S.pref);
+  if (prefNewer && REF) cloudWrite({pref: S.pref});
   /* A local statistic update can race with an older cloud snapshot; keep the newer one. */
   if (prevStat && prevStat.t > S.stat.t) {
     S.stat = cleanStat(prevStat);
@@ -8652,6 +9248,7 @@ function applyRemote(v) {
     setTimer = setTimeout(() => { lastSet = JSON.stringify({set: S.set, stat: S.stat}); cloudWrite({stat: S.stat}); }, 100);
   } else lastSet = JSON.stringify({set: S.set, stat: S.stat});
   saveL();
+  if (cur === 'style') renderStyle();
 }
 async function startCloud(user) {
   const ref = CLOUD.db.collection('users').doc(user.uid);
@@ -8661,7 +9258,7 @@ async function startCloud(user) {
     const p = pendingSignup && pendingSignup.email === user.email ? pendingSignup : null;
     name = p ? p.name : niceName(user);
     const d = p ? p.data : fresh();
-    await ref.set({name, prog: d.prog, mine: d.mine, stat: d.stat, set: d.set, created: firebase.firestore.FieldValue.serverTimestamp()});
+    await ref.set({name, prog: d.prog, mine: d.mine, stat: d.stat, set: d.set, pref: d.pref, created: firebase.firestore.FieldValue.serverTimestamp()});
     S = d;
   } else { const v = snap.data(); name = v.name || niceName(user); applyRemote(v); }
   pendingSignup = null;
@@ -8686,7 +9283,7 @@ async function submitCloud(name, pw, err) {
   if (mode === 'signup') {
     /* A student who already studied in this browser keeps that progress in the new online account. */
     let data = fresh();
-    try { const r = JSON.parse(localStorage.getItem(LK + ':' + ukey(name)) || 'null'); if (r) { data.prog = r.prog || {}; data.mine = r.mine || []; data.stat = cleanStat(r.stat); Object.assign(data.set, r.set || {}); } } catch (x) {}
+    try { const r = JSON.parse(localStorage.getItem(LK + ':' + ukey(name)) || 'null'); if (r) { data.prog = r.prog || {}; data.mine = r.mine || []; data.stat = cleanStat(r.stat); data.pref = cleanPref(r.pref); Object.assign(data.set, r.set || {}); } } catch (x) {}
     pendingSignup = {email, name, data};
     await CLOUD.auth.createUserWithEmailAndPassword(email, pw);
   } else await CLOUD.auth.signInWithEmailAndPassword(email, pw);
@@ -10105,13 +10702,17 @@ function initAI() {
 function renderStats() {
   const all = recs();
   const d = dueNow().length, l = all.filter(([, r]) => r.s === 'l').length, k = all.filter(([, r]) => r.s !== 'l').length;
-  $('s-due').textContent = d; $('s-learn').textContent = l; $('s-known').textContent = k; $('s-new').textContent = newIn('all').length;
+  const bump = (id, v) => { const el = $(id); if (!el) return; const s = String(v); if (el.textContent === s) return; el.textContent = s; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+  bump('s-due', d); bump('s-learn', l); bump('s-known', k); bump('s-new', newIn('all').length);
   $('a-due').textContent = d; $('a-new').textContent = newIn(S.set.scope).length;
   const rv = learnedIn(S.set.scope).length;
   $('a-revisit').textContent = rv; $('go-revisit').disabled = !rv;
   $('a-next').textContent = d ? '个生词已到复习时间' : l ? '个已到期 · 下次复习：' + fmtDue(learning()[0][1].due) : '个生词待复习';
   $('go-review').disabled = !d; $('go-review').className = d ? 'btn' : 'btn alt';
   $('t-n').textContent = d; $('t-n').hidden = !d;
+  bump('s-streak', streakDays());
+  checkUnlock();
+  checkStreakTier();
 }
 const groupOpts = b => BANK.map((L, i) => L.book === b ? `<option value="L${i}">${esc(L.name)}</option>` : '').join('');
 /* Study panel: groups of the chosen book only. Word bank tab: every book. */
@@ -10164,9 +10765,10 @@ function tab(t) {
   cur = t;
   if (t === 'admin' && !isAdmin()) t = 'study';
   cur = t;
-  ['study', 'book', 'ai', 'bank', 'acct', 'admin'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
+  ['study', 'book', 'ai', 'style', 'bank', 'acct', 'admin'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
   if (t === 'book') renderBook();
   if (t === 'ai') renderAI();
+  if (t === 'style') renderStyle();
   if (t === 'bank') renderBank();
   if (t === 'acct') renderAcct();
   if (t === 'admin') loadAdmin();
@@ -10236,7 +10838,7 @@ $('bulkbtn').addEventListener('click', () => {
   $('bulkmsg').textContent = `成功添加 ${ok} 个` + (dup ? `，${dup} 个已存在` : '') + (bad.length ? `，${bad.length} 行格式无法识别（已保留在输入框中，请检查格式）` : '') + '。';
 });
 $('bkcopy').addEventListener('click', async () => {
-  const code = JSON.stringify({v: 1, prog: S.prog, mine: S.mine});
+  const code = JSON.stringify({v: 1, prog: S.prog, mine: S.mine, pref: S.pref});
   $('bk').value = code;
   try { await navigator.clipboard.writeText(code); $('bkmsg').textContent = '备份码已复制到剪贴板。'; }
   catch (e) { $('bk').select(); $('bkmsg').textContent = '备份码已显示在输入框中，请手动复制。'; }
@@ -10248,6 +10850,11 @@ $('bkload').addEventListener('click', () => {
     d.mine.forEach(x => { if (x && x.w && x.zh) addMine(String(x.w), String(x.zh), x.tip || ''); });
     buildWords();
     Object.entries(d.prog).forEach(([k, r]) => { if (r && ['l', 'k', 'm'].includes(r.s) && (!S.prog[k] || (S.prog[k].t || 0) < (r.t || 0))) { S.prog[k] = {s: r.s, st: +r.st || 0, due: +r.due || 0, wr: +r.wr || 0, t: +r.t || 0}; dbSet('p_' + enc(k), Object.assign({type: 'p', k}, S.prog[k])); } });
+    if (d.pref) {
+      const merged = cleanPref(Object.assign({}, S.pref, d.pref));
+      if (S.pref.unlocked || d.pref.unlocked) merged.unlocked = true;
+      setPref(merged);
+    }
     saveL(); renderAll(); $('bkmsg').textContent = '学习记录已恢复。';
   } catch (e) { $('bkmsg').textContent = '备份码格式有误，请核对后重新粘贴。'; }
 });
@@ -10279,6 +10886,7 @@ $('gsgo').addEventListener('click', guestSignup);
 $('gotosignup').addEventListener('click', () => tab('acct'));
 
 initAI();
+initStyle();
 buildWords();
 renderAll();
 setInterval(() => { if (!USER) return; renderStats(); if (cur === 'book') renderBook(); if (cur === 'ai') renderAI(); if (!Q) show(); }, 30000);
