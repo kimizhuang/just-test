@@ -99,6 +99,14 @@ aside{display:grid;gap:18px}
 .adstats .stat{border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-width:120px}
 #p-admin .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 #p-admin tr.sel td{background:var(--soft)}
+#adminlock[hidden]{display:none}
+.ad-set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:10px}
+.ad-set-group{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft)}
+.ad-set-group h4{margin:0 0 10px;font-size:15px}
+.ad-set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.ad-set-row:first-of-type{border-top:0}
+.ad-set-row select,.ad-set-row input[type=number]{max-width:150px}
+.ad-set-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .books{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(10px * var(--fs))}
 .books .bk:last-child:nth-child(odd){grid-column:1/-1}
 .bk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:calc(var(--r-btn) * .9);padding:10px 14px;min-height:56px;font-weight:700;font-size:calc(17px * var(--fs));text-align:left;white-space:nowrap;min-width:0}
@@ -363,7 +371,7 @@ header,main,.guestbar{position:relative;z-index:1}
 .skin-progress i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .4s}
 .skin-unlock{border:2px dashed var(--band);border-radius:var(--r-card);padding:18px;background:var(--soft);display:grid;gap:10px;text-align:center}
 .skin-code{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.skin-code input{max-width:220px;text-align:center;letter-spacing:.12em}
+.skin-code input{max-width:100%;min-width:0;text-align:center;letter-spacing:.06em}
 .skin-preview{border:2px solid var(--ink);border-radius:var(--r-card);padding:var(--pad);box-shadow:var(--shadow);background:var(--card);display:grid;gap:12px}
 .skin-preview .pv-word{font-size:calc(34px * var(--fs));font-weight:700;line-height:1.1}
 .skin-preview .pv-opt{border:2px solid var(--line);border-radius:var(--r-opt);padding:10px 14px;background:var(--card)}
@@ -404,6 +412,9 @@ body{letter-spacing:var(--ls)}
 .adv-stat{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);min-width:130px}
 .adv-stat b{display:block;font-size:24px;line-height:1.15;color:var(--acc)}
 .adv-stat span{font-size:13px;color:var(--mut)}
+.goal-box{border-top:1.5px dashed var(--line);margin-top:14px;padding-top:14px}
+.goal-box h4{font-size:15px}
+.goal-form{justify-content:flex-start}
 .adv-tier-list{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow:auto;padding:2px 0}
 .adv-tier{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--mut);background:var(--card)}
 .adv-tier.on{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
@@ -424,7 +435,7 @@ body{letter-spacing:var(--ls)}
 <header class="band">
   <div class="in">
     <div>
-      <h1><span class="brand-title" data-i18n="背单词">背单词</span><span class="nw" data-i18n="新加坡名一教育">新加坡名一教育</span></h1>
+      <h1 id="brand-h1"><span class="brand-title" data-i18n="背单词">背单词</span><span class="nw" data-i18n="新加坡名一教育">新加坡名一教育</span></h1>
       <p class="contact">WeChat 282460345 or xie1987920106. 169A Thomson Road, Goldhill Shopping Center, S307621.</p>
       <p class="tag" data-i18n="Vocabulary trainer · 选择对应的中文释义">Vocabulary trainer · 选择对应的中文释义</p>
     </div>
@@ -644,6 +655,7 @@ body{letter-spacing:var(--ls)}
     <div><h2 class="sec" data-i18n="老师后台">老师后台</h2><p class="sub" style="margin:0" id="adinfo" data-i18n="仅管理员账号可访问本页面。">仅管理员账号可访问本页面。</p></div>
     <button class="btn alt" id="adrefresh" type="button" data-i18n="刷新">刷新</button>
   </div>
+  <div class="panel" id="ad-settings" style="margin-bottom:18px"></div>
   <div class="adstats" id="adstats"></div>
   <div class="fl" style="margin:16px 0 12px"><label class="f"><span data-i18n="搜索学生">搜索学生</span><input type="search" id="adq" placeholder="用户名" data-i18n-ph="用户名"></label></div>
   <div id="adlist"></div>
@@ -682,6 +694,19 @@ body{letter-spacing:var(--ls)}
 
 </div>
 </main>
+
+<div class="auth" id="adminlock" role="dialog" aria-modal="true" aria-labelledby="adminlock-h" hidden>
+  <div class="acard">
+    <h2 id="adminlock-h" style="font-size:clamp(24px,4vw,32px)" data-i18n="管理员验证">管理员验证</h2>
+    <p class="sub" style="margin:0" data-i18n="请输入管理员密码以进入管理界面。">请输入管理员密码以进入管理界面。</p>
+    <form id="adminlockf" novalidate style="display:grid;gap:12px">
+      <label class="f"><span data-i18n="管理员密码">管理员密码</span><input type="password" id="adminpw" autocomplete="off" placeholder="••••••••" data-i18n-ph="••••••••"></label>
+      <div class="err" id="adminerr" role="alert"></div>
+      <button class="btn" type="submit" data-i18n="验证并进入">验证并进入</button>
+      <button class="btn alt" type="button" id="admincancel" data-i18n="取消">取消</button>
+    </form>
+  </div>
+</div>
 
 <div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-h">
   <div class="acard">
@@ -8789,7 +8814,7 @@ function streakDays() {
 const streakTier = () => Math.min(STREAK_MAX_TIER, Math.floor(streakDays() / STREAK_STEP));
 /* 通用邀请码不限人数：一旦兑换，直接开放全部高级定制，与连续学习天数无关 */
 function hasInvite(p) {
-  return !!(p && Array.isArray(p.codes) && p.codes.some(c => INVITE_HASHES.includes(c)));
+  return !!(p && (p.via === 'code' || (Array.isArray(p.codes) && p.codes.some(c => INVITE_HASHES.includes(c)))));
 }
 function effectiveTier(p) {
   return hasInvite(p) ? STREAK_MAX_TIER : streakTier();
@@ -9104,7 +9129,117 @@ const EN = {
   "请先登录。": "Please sign in first.",
   "退出登录成功。": "Signed out.",
   "学习记录已保存到云端。": "Progress saved to the cloud.",
-  "无待复习单词。": "No words due for review."
+  "无待复习单词。": "No words due for review.",
+  "连续学习进阶定制": "Study Streak & Customization",
+  "登录后开始记录连续学习天数；每连续学习 20 天提升一级定制权限，最高 1820 天（约 5 年）。": "Sign in to track your study streak. Every 20 consecutive days unlocks a higher customization tier, up to 1820 days (about 5 years).",
+  "已使用通用邀请码，全部高级定制已解锁，无需连续学习。": "All advanced customization is unlocked with the universal invite code; no streak required.",
+  "每连续学习 20 天提升一级定制权限，最高 1825 天（约 5 年，Lv.91）。": "Every 20 consecutive days unlocks a higher customization tier, up to 1825 days (about 5 years, Lv.91).",
+  "当前连续学习天数": "Current streak (days)",
+  "已解锁定制等级 / ": "Customization tier / ",
+  "距下一档（": "To next tier (",
+  " 天）还需": " days): ",
+  "自定义目标天数": "Custom goal (days)",
+  "距自定义目标还需": "Days left to goal",
+  "已达 5 年上限": "5-year cap reached",
+  "通用邀请码已全解锁": "Fully unlocked by invite code",
+  "已达成": "Achieved",
+  "当前档位进度": "Current tier progress",
+  "自定义目标进度": "Custom goal progress",
+  "下一档（连续 ": "Next tier (",
+  " 天）解锁：": " days) unlocks: ",
+  "已通过通用邀请码解锁全部 91 档进阶定制能力。": "All 91 advanced tiers unlocked via the universal invite code.",
+  "已解锁全部 91 档进阶定制能力。": "All 91 advanced tiers are unlocked.",
+  "自定义目标：连续 ": "Custom goal: ",
+  " 天，还需 ": " days to go, ",
+  " 天（": " days (",
+  "%）。定制等级仍按每 20 天逐级解锁。": "%). Customization tiers still unlock every 20 days.",
+  "已达成自定义目标：连续 ": "Custom goal achieved: ",
+  " 天！可继续提高目标，定制等级仍按每 20 天逐级解锁。": " days! You may raise the goal; customization tiers still unlock every 20 days.",
+  "自定义学习目标": "Custom Study Goal",
+  "设定连续学习天数，进度条将改为显示距该目标的剩余天数。": "Set your own streak target; the progress bar will show the days remaining to that goal.",
+  "快捷目标": "Quick goals",
+  "目标天数": "Goal (days)",
+  "如 100 或 200": "e.g. 100 or 200",
+  "设置目标": "Set goal",
+  "请输入 1 到 1825 之间的天数。": "Enter a number of days between 1 and 1825.",
+  "自定义目标已设置为": "Custom goal set to",
+  "已恢复默认目标进度。": "Restored default goal progress.",
+  "连续学习里程碑": "Streak milestones",
+  "定制 Lv.": "Tier Lv.",
+  "连续": "Streak of ",
+  "管理员验证": "Administrator Verification",
+  "请输入管理员密码以进入管理界面。": "Enter the administrator password to open the management console.",
+  "管理员密码": "Administrator password",
+  "验证并进入": "Verify & Enter",
+  "取消": "Cancel",
+  "管理员密码错误。": "Incorrect administrator password.",
+  "已进入管理员界面。": "Administrator console opened.",
+  "已退出管理员模式。": "Administrator mode closed.",
+  "管理员设置": "Administrator Settings",
+  "对本设备所有账号生效；修改外观后将统一覆盖用户外观，可随时恢复由用户自定。": "Applies to all accounts on this device. Changing appearance overrides user styles; turn off the override to restore per-user styles.",
+  "管理员模式": "Admin Mode",
+  "答题与生词本": "Quiz & Wordbook",
+  "答错或不认识时加入生词本": "Add wrong or unknown words to wordbook",
+  "答错后再次练习该词": "Repeat a word answered wrong",
+  "答对后自动进入下一题": "Auto-advance after a correct answer",
+  "答错时显示释义详情卡": "Show meaning detail card on wrong answer",
+  "强制自动朗读新词": "Always read new words aloud",
+  "每组新词默认数量": "Default new words per set",
+  "5 个": "5 words",
+  "10 个": "10 words",
+  "15 个": "15 words",
+  "20 个": "20 words",
+  "30 个": "30 words",
+  "显示与外观": "Display & Appearance",
+  "统一覆盖所有用户外观": "Override all user appearance",
+  "默认主题配色": "Default color theme",
+  "圆角风格": "Corner style",
+  "字号": "Font size",
+  "界面密度": "Layout density",
+  "背景氛围": "Background pattern",
+  "动效强度": "Motion level",
+  "经典黄": "Classic Yellow",
+  "海洋蓝": "Ocean Blue",
+  "森林绿": "Forest Green",
+  "晚霞橙": "Sunset Orange",
+  "薰衣草紫": "Lavender Purple",
+  "樱花粉": "Sakura Pink",
+  "深夜蓝": "Midnight Blue",
+  "极简墨": "Minimal Ink",
+  "利落": "Sharp",
+  "柔和": "Soft",
+  "圆润": "Round",
+  "紧凑": "Compact",
+  "标准": "Standard",
+  "加大": "Large",
+  "宽松": "Spacious",
+  "纯净": "Plain",
+  "点阵": "Dots",
+  "网格": "Grid",
+  "光晕": "Aurora",
+  "完整": "Full",
+  "轻快": "Gentle",
+  "关闭动效": "Off",
+  "隐藏页头统计数字": "Hide header statistics",
+  "隐藏页头联系方式": "Hide header contact info",
+  "隐藏使用帮助按钮": "Hide Help button",
+  "隐藏页头标语": "Hide header tagline",
+  "功能与权限": "Features & Access",
+  "允许游客模式": "Allow guest mode",
+  "允许通用邀请码": "Allow universal invite code",
+  "显示 AI 水平推荐": "Show AI Level & Recommendations",
+  "显示个性化装扮": "Show Personalization",
+  "解锁装扮所需词数": "Words needed to unlock styles",
+  "应用每组默认词数到当前账号": "Apply default set size to current account",
+  "重置管理员设置": "Reset administrator settings",
+  "退出管理员模式": "Exit administrator mode",
+  "已应用每组默认词数。": "Default set size applied.",
+  "请先登录账号后再应用。": "Sign in to an account first.",
+  "管理员设置已重置。": "Administrator settings reset.",
+  "管理员设置已更新。": "Administrator settings updated.",
+  "通用邀请码功能已由管理员停用。": "The universal invite code has been disabled by the administrator.",
+  "游客模式已由管理员停用。": "Guest mode has been disabled by the administrator.",
+  "未登录云端账号，仅显示管理员设置；学生记录需在登录后查看。": "Not signed in to the cloud account; only administrator settings are shown. Sign in to view student records."
 };
 function tr(s) { return LANG === 'en' && EN[s] ? EN[s] : s; }
 /* 词库名与分组名属于数据标识，按显示层做英文映射，不改动底层键值 */
@@ -9125,7 +9260,7 @@ function applyLangDOM() {
 function freshPref() {
   return {unlocked: false, via: '', theme: 'classic', accent: '', band: '',
     radius: 'soft', font: 'default', size: 'md', density: 'comfortable',
-    pattern: 'none', shadow: 'solid', motion: 'full', codes: [], advTier: 0, adv: freshAdv(), avatar: null, lang: 'zh', t: 0};
+    pattern: 'none', shadow: 'solid', motion: 'full', codes: [], advTier: 0, adv: freshAdv(), avatar: null, lang: 'zh', goalDays: 0, t: 0};
 }
 function cleanAvatar(a) {
   if (!a || typeof a !== 'object') return null;
@@ -9139,7 +9274,7 @@ function cleanPref(p) {
   const pick = (k, opts) => opts.includes(p[k]) ? p[k] : d[k];
   const col = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v) ? v : '';
   const codes = Array.isArray(p.codes) ? p.codes.filter(x => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x)) : [];
-  const invite = codes.some(x => INVITE_HASHES.includes(x));
+  const invite = p.via === 'code' || codes.some(x => INVITE_HASHES.includes(x));
   return {
     unlocked: !!p.unlocked || codes.length > 0,
     via: ['words', 'code', 'streak'].includes(p.via) ? p.via : '',
@@ -9157,6 +9292,7 @@ function cleanPref(p) {
     adv: cleanAdv(p.adv),
     avatar: cleanAvatar(p.avatar),
     lang: pick('lang', ['zh', 'en']),
+    goalDays: Math.max(0, Math.min(STREAK_MAX_DAYS, Math.floor(+p.goalDays || 0))),
     t: +p.t || 0
   };
 }
@@ -9166,8 +9302,13 @@ function contrastInk(hex) {
   return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] > .42 ? '#17160f' : '#ffffff';
 }
 function applyPref(raw) {
-  const p = cleanPref(raw), r = document.documentElement, a = p.adv;
-  const opts = p.unlocked ? p : freshPref();
+  let p = cleanPref(raw);
+  if (ADMIN_CFG.forceDisplay) p = cleanPref(Object.assign({}, p, {
+    theme: ADMIN_CFG.theme, radius: ADMIN_CFG.radius, size: ADMIN_CFG.size,
+    density: ADMIN_CFG.density, pattern: ADMIN_CFG.pattern, motion: ADMIN_CFG.motion
+  }));
+  const r = document.documentElement, a = p.adv;
+  const opts = (p.unlocked || ADMIN_CFG.forceDisplay) ? p : freshPref();
   const tier = effectiveTier(p);
   const can = k => p.unlocked && ADV_FEATURES.some(f => f.key === k && tier >= f.tier);
   r.dataset.skin = opts.theme;
@@ -9205,6 +9346,7 @@ function applyPref(raw) {
   LANG = p.lang === 'en' ? 'en' : 'zh';
   applyLangDOM();
   renderAvatar();
+  applyAdmin();
 }
 function setPref(patch, rerender = true) {
   if (!USER) return;
@@ -9233,7 +9375,7 @@ function skinToast(msg) {
 function checkUnlock() {
   if (!USER || !S.pref || S.pref.unlocked) return false;
   const n = recs().length;
-  if (n >= SKIN_UNLOCK_WORDS) {
+  if (n >= unlockWords()) {
     setPref({unlocked: true, via: 'words'});
     skinToast(`已学习 ${n} 个单词，个性化装扮已解锁。`);
     return true;
@@ -9241,6 +9383,7 @@ function checkUnlock() {
   return false;
 }
 function verifyInvite(code) {
+  if (!adminCfg().enableInvite) { skinToast(tr('通用邀请码功能已由管理员停用。')); return false; }
   const h = sha256('vocab-skin-' + String(code || '').trim().replace(/\s+/g, ''));
   if (!INVITE_HASHES.includes(h)) return false;
   const codes = Array.from(new Set((S.pref.codes || []).concat(h)));
@@ -9268,24 +9411,44 @@ function checkStreakTier() {
 }
 function renderStreak() {
   const el = $('skin-streak'); if (!el) return;
-  if (!USER) { el.innerHTML = '<h3>连续学习进阶定制</h3><p class="note">登录后开始记录连续学习天数；每连续学习 20 天提升一级定制权限，最高 1820 天（约 5 年）。</p>'; return; }
+  if (!USER) { el.innerHTML = `<h3>${tr('连续学习进阶定制')}</h3><p class="note">${tr('登录后开始记录连续学习天数；每连续学习 20 天提升一级定制权限，最高 1820 天（约 5 年）。')}</p>`; return; }
   const days = streakDays(), tier = effectiveTier(S.pref), byInvite = hasInvite(S.pref);
+  const goal = Math.max(0, Math.min(STREAK_MAX_DAYS, Math.floor(+S.pref.goalDays || 0)));
   const nextDays = tier < STREAK_MAX_TIER ? (tier + 1) * STREAK_STEP : STREAK_MAX_DAYS;
-  const pct = tier < STREAK_MAX_TIER ? Math.min(100, Math.round((days - tier * STREAK_STEP) / STREAK_STEP * 100)) : 100;
-  const left = tier < STREAK_MAX_TIER ? Math.max(0, nextDays - days) : 0;
+  /* 自定义目标优先：进度条与剩余天数都按目标天数计算，未设置时沿用每 20 天的下一档 */
+  const target = goal > 0 ? goal : nextDays;
+  const pct = Math.min(100, Math.max(0, Math.round(days / target * 100)));
+  const left = Math.max(0, target - days);
   const chips = Array.from({length: STREAK_MAX_TIER}, (_, i) => {
     const n = i + 1, d = n * STREAK_STEP;
-    return `<span class="adv-tier ${n <= tier ? 'on' : n === tier + 1 ? 'next' : ''}" title="连续 ${d} 天：${tierUnlockText(n)}">${d}天</span>`;
+    return `<span class="adv-tier ${n <= tier ? 'on' : n === tier + 1 ? 'next' : ''}" title="${tr('连续')} ${d} ${tr('天')}：${tierUnlockText(n)}">${d}天</span>`;
   }).join('');
-  el.innerHTML = `<div class="head" style="margin-bottom:10px"><div><h3 style="margin:0">连续学习进阶定制</h3><p class="note" style="margin:0">${byInvite ? '已使用通用邀请码，全部高级定制已解锁，无需连续学习。' : `每连续学习 20 天提升一级定制权限，最高 ${STREAK_MAX_DAYS} 天（约 5 年，Lv.${STREAK_MAX_TIER}）。`}</p></div><span class="skin-chip">定制 Lv.${tier}</span></div>
+  const presets = [100, 200, 365, 1820];
+  const goalBox = `<div class="goal-box">
+    <div class="head" style="margin-bottom:8px"><div><h4 style="margin:0">${tr('自定义学习目标')}</h4><p class="note" style="margin:0">${tr('设定连续学习天数，进度条将改为显示距该目标的剩余天数。')}</p></div></div>
+    <form class="skin-code goal-form" id="skin-goalform" novalidate>
+      <div class="skin-opts" role="group" aria-label="${tr('快捷目标')}">${presets.map(n => `<button type="button" class="skin-opt" data-goal-days="${n}" aria-pressed="${goal === n}">${n} ${tr('天')}</button>`).join('')}</div>
+      <label class="f" style="width:100%;max-width:170px;flex:0 1 170px"><span>${tr('目标天数')}</span><input type="number" id="skin-goal-input" min="1" max="${STREAK_MAX_DAYS}" step="1" value="${goal || ''}" placeholder="${tr('如 100 或 200')}" inputmode="numeric"></label>
+      <button class="btn" type="submit" style="align-self:end">${tr('设置目标')}</button>
+      ${goal > 0 ? `<button class="btn alt" type="button" id="skin-goal-clear" style="align-self:end">${tr('恢复默认')}</button>` : ''}
+    </form>
+    <div class="msg" id="skin-goal-msg" role="status" aria-live="polite"></div>
+  </div>`;
+  const progressText = goal > 0
+    ? (left > 0
+      ? `${tr('自定义目标：连续 ')}<b>${goal}</b>${tr(' 天，还需 ')}<b>${left}</b>${tr(' 天（')}${pct}${tr('%）。定制等级仍按每 20 天逐级解锁。')}`
+      : `${tr('已达成自定义目标：连续 ')}<b>${goal}</b>${tr(' 天！可继续提高目标，定制等级仍按每 20 天逐级解锁。')}`)
+    : (tier < STREAK_MAX_TIER ? `${tr('下一档（连续 ')}${nextDays}${tr(' 天）解锁：')}${tierUnlockText(tier + 1)}` : byInvite ? tr('已通过通用邀请码解锁全部 91 档进阶定制能力。') : tr('已解锁全部 91 档进阶定制能力。'));
+  el.innerHTML = `<div class="head" style="margin-bottom:10px"><div><h3 style="margin:0">${tr('连续学习进阶定制')}</h3><p class="note" style="margin:0">${byInvite ? tr('已使用通用邀请码，全部高级定制已解锁，无需连续学习。') : tr('每连续学习 20 天提升一级定制权限，最高 1825 天（约 5 年，Lv.91）。')}</p></div><span class="skin-chip">${tr('定制 Lv.')}${tier}</span></div>
     <div class="adv-stats">
-      <div class="adv-stat"><b>${days}</b><span>当前连续学习天数</span></div>
-      <div class="adv-stat"><b>${tier}</b><span>已解锁定制等级 / ${STREAK_MAX_TIER}</span></div>
-      <div class="adv-stat"><b>${tier < STREAK_MAX_TIER ? left : '已满级'}</b><span>${tier < STREAK_MAX_TIER ? `距下一档（${nextDays} 天）还需` : byInvite ? '通用邀请码已全解锁' : '已达 5 年上限'}</span></div>
+      <div class="adv-stat"><b>${days}</b><span>${tr('当前连续学习天数')}</span></div>
+      <div class="adv-stat"><b>${goal || tier}</b><span>${goal > 0 ? tr('自定义目标天数') : tr('已解锁定制等级 / ') + STREAK_MAX_TIER}</span></div>
+      <div class="adv-stat"><b>${goal > 0 ? (left > 0 ? left : tr('已达成')) : (tier < STREAK_MAX_TIER ? left : (byInvite ? tr('通用邀请码已全解锁') : tr('已达 5 年上限')))}</b><span>${goal > 0 ? tr('距自定义目标还需') : (tier < STREAK_MAX_TIER ? tr('距下一档（') + nextDays + tr(' 天）还需') : byInvite ? tr('通用邀请码已全解锁') : tr('已达 5 年上限'))}</span></div>
     </div>
-    <div class="skin-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="当前档位进度"><i style="width:${pct}%"></i></div>
-    <p class="note" style="margin:0 0 10px">${tier < STREAK_MAX_TIER ? `下一档（连续 ${nextDays} 天）解锁：${tierUnlockText(tier + 1)}` : byInvite ? '已通过通用邀请码解锁全部 91 档进阶定制能力。' : '已解锁全部 91 档进阶定制能力。'}</p>
-    <div class="adv-tier-list" aria-label="连续学习里程碑">${chips}</div>`;
+    <div class="skin-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${goal > 0 ? tr('自定义目标进度') : tr('当前档位进度')}"><i style="width:${pct}%"></i></div>
+    <p class="note" style="margin:0 0 10px">${progressText}</p>
+    <div class="adv-tier-list" aria-label="${tr('连续学习里程碑')}">${chips}</div>
+    ${goalBox}`;
 }
 function renderAdvControls(p, tier) {
   const a = p.adv, can = k => ADV_FEATURES.some(f => f.key === k && tier >= f.tier);
@@ -9298,8 +9461,13 @@ function renderAdvControls(p, tier) {
   const maxSlots = Math.max(0, tier - 9);
   const slotRows = a.slots.map((s, i) => `<span class="chip">${esc(s.name)} <button class="link" type="button" data-slot-act="load" data-slot-idx="${i}" style="padding:0 4px;min-height:0">应用</button><button class="link" type="button" data-slot-act="del" data-slot-idx="${i}" style="padding:0 4px;min-height:0">删除</button></span>`).join('');
   const featList = ADV_FEATURES.map(f => `<div class="adv-feat ${tier >= f.tier ? '' : 'locked'}"><b>${f.label}</b><span>${tier >= f.tier ? '已解锁' : `连续 ${f.tier * STREAK_STEP} 天解锁`} · ${f.desc}</span></div>`).join('');
-  return `<details class="adv-detail" ${tier > 0 ? 'open' : ''}><summary>${hasInvite(p) ? '高级定制 · 通用邀请码全解锁' : '高级定制 · 连续学习逐级解锁'}（当前 Lv.${tier}）</summary>
+  const advInvite = hasInvite(p) ? '' : `<form class="skin-code" id="skin-codeform-adv" style="margin-bottom:12px">
+      <label class="f" style="width:100%;max-width:320px;flex:1 1 240px"><span>通用邀请码</span><input type="text" id="skin-code-adv" inputmode="numeric" autocomplete="off" placeholder="输入通用邀请码立即全解锁"></label>
+      <button class="btn" type="submit" style="align-self:end">激活全部高级定制</button>
+    </form><div class="msg" id="skin-msg-adv" role="status" aria-live="polite"></div>`;
+  return `<details class="adv-detail" ${tier > 0 || !hasInvite(p) ? 'open' : ''}><summary>${hasInvite(p) ? '高级定制 · 通用邀请码全解锁' : '高级定制 · 连续学习逐级解锁'}（当前 Lv.${tier}）</summary>
     <div class="skin-stack" style="margin-top:12px">
+      ${advInvite}
       <div class="adv-features">${featList}</div>
       ${optRow('hgrad', '页头渐变', [['none', '跟随主题'], ['aurora', '极光'], ['sunrise', '日出'], ['lagoon', '湖光'], ['royal', '皇家']])}
       ${rangeRow('fontScale', '字号微调', 0.8, 1.4, 0.05, v => Math.round(v * 100) + '%')}
@@ -9328,21 +9496,27 @@ function renderStyle() {
     controls.hidden = true; previewWrap.hidden = true; return;
   }
   if (!p.unlocked) {
-    const pct = Math.min(100, Math.round(n / SKIN_UNLOCK_WORDS * 100));
+    const need = Math.max(1, unlockWords()), pct = Math.min(100, Math.round(n / need * 100));
     gate.innerHTML = `<h3>解锁个性化装扮</h3>
-      <p class="sub" style="margin:0">累计学习 <b>${SKIN_UNLOCK_WORDS}</b> 个单词，或输入通用邀请码，即可解锁主题配色、圆角、字体、字号、背景纹理与动效设置；输入通用邀请码更可直接开放全部 ${STREAK_MAX_TIER} 档高级定制，无需连续学习。</p>
+      <p class="sub" style="margin:0">累计学习 <b>${unlockWords()}</b> 个单词，或输入通用邀请码，即可解锁主题配色、圆角、字体、字号、背景纹理与动效设置；输入通用邀请码更可直接开放全部 ${STREAK_MAX_TIER} 档高级定制，无需连续学习。</p>
       <div class="skin-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="解锁进度"><i style="width:${pct}%"></i></div>
-      <p class="note" style="margin:0">当前已学习 <b>${n}</b> / ${SKIN_UNLOCK_WORDS} 个单词（${pct}%）</p>
+      <p class="note" style="margin:0">当前已学习 <b>${n}</b> / ${unlockWords()} 个单词（${pct}%）</p>
       <form class="skin-code" id="skin-codeform">
-        <label class="f" style="max-width:260px"><span>邀请码</span><input type="text" id="skin-code" inputmode="numeric" autocomplete="off" placeholder="请输入邀请码"></label>
+        <label class="f" style="width:100%;max-width:320px;flex:1 1 240px"><span>通用邀请码</span><input type="text" id="skin-code" inputmode="numeric" autocomplete="off" placeholder="输入通用邀请码"></label>
         <button class="btn" type="submit" style="align-self:end">验证并解锁</button>
       </form>
       <div class="msg" id="skin-msg" role="status" aria-live="polite"></div>`;
     controls.hidden = true; previewWrap.hidden = true; return;
   }
+  const inviteForm = hasInvite(p) ? '' : `<form class="skin-code" id="skin-codeform" style="margin-top:10px">
+      <label class="f" style="width:100%;max-width:320px;flex:1 1 240px"><span>通用邀请码</span><input type="text" id="skin-code" inputmode="numeric" autocomplete="off" placeholder="输入通用邀请码激活全部高级定制"></label>
+      <button class="btn" type="submit" style="align-self:end">激活高级定制</button>
+    </form>
+    <div class="msg" id="skin-msg" role="status" aria-live="polite"></div>`;
   gate.innerHTML = `<h3>装扮已解锁</h3>
     <p class="note" style="margin:0">${hasInvite(p) ? '已通过通用邀请码解锁，全部高级定制已开放，无需连续学习。' : p.via === 'words' ? '已通过累计学习 100 个单词自动解锁。' : p.via === 'streak' ? '已通过连续学习自动解锁。' : '已通过邀请码解锁。'}当前已学习 ${n} 个单词。</p>
-    <p class="note" style="margin:0">${hasInvite(p) ? `连续学习 <b>${streakDays()}</b> 天，高级定制等级 <b>Lv.${tier}</b>（通用邀请码已全解锁）。` : `连续学习 <b>${streakDays()}</b> 天，高级定制等级 <b>Lv.${tier}</b>${tier < STREAK_MAX_TIER ? `（再连续 ${(tier + 1) * STREAK_STEP - streakDays()} 天解锁下一档）` : '（已达 5 年上限）'}。`}</p>
+    <p class="note" style="margin:0">${hasInvite(p) ? `连续学习 <b>${streakDays()}</b> 天，高级定制等级 <b>Lv.${tier}</b>（通用邀请码已全解锁）。` : `连续学习 <b>${streakDays()}</b> 天，高级定制等级 <b>Lv.${tier}</b>${tier < STREAK_MAX_TIER ? `（再连续 ${(tier + 1) * STREAK_STEP - streakDays()} 天解锁下一档，或输入通用邀请码立即全解锁）` : '（已达 5 年上限）'}。`}</p>
+    ${inviteForm}
     <p class="note" style="margin:0">外观设置随账号同步；邀请码仅以哈希形式记录，不保存明文。</p>`;
   const skin = SKINS.find(s => s.id === p.theme) || SKINS[0];
   const optGroup = (key, label, items) => `<div class="skin-field"><span>${label}</span><div class="skin-opts" role="group" aria-label="${label}">${items.map(([v, t]) => `<button type="button" class="skin-opt" data-skin-set="${key}" data-skin-val="${v}" aria-pressed="${p[key] === v}">${t}</button>`).join('')}</div></div>`;
@@ -9370,15 +9544,43 @@ function setAdv(patch, rerender = true) {
 }
 function initStyle() {
   $('p-style').addEventListener('submit', e => {
-    if (e.target.id !== 'skin-codeform') return;
+    const f = e.target;
+    if (f.id === 'skin-goalform') {
+      e.preventDefault();
+      const inp = $('skin-goal-input'), msg = $('skin-goal-msg');
+      const n = Math.floor(Number(inp && inp.value));
+      if (!Number.isFinite(n) || n < 1 || n > STREAK_MAX_DAYS) {
+        if (msg) msg.textContent = tr('请输入 1 到 1825 之间的天数。');
+        if (inp) inp.focus();
+        return;
+      }
+      setPref({goalDays: n});
+      skinToast(tr('自定义目标已设置为') + ' ' + n + ' ' + tr('天') + '。');
+      return;
+    }
+    if (f.id !== 'skin-codeform' && f.id !== 'skin-codeform-adv') return;
     e.preventDefault();
-    const msg = $('skin-msg'), code = $('skin-code') ? $('skin-code').value : '';
+    const inp = f.querySelector('input[type="text"]');
+    const next = f.nextElementSibling;
+    const msg = next && next.classList.contains('msg') ? next : null;
+    const code = inp ? inp.value : '';
     if (verifyInvite(code)) return;
     if (msg) msg.textContent = tr('邀请码无效，请核对后重新输入。');
-    const inp = $('skin-code'); if (inp) { inp.select(); inp.focus(); }
+    if (inp) { inp.select(); inp.focus(); }
   });
   $('p-style').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.goalDays) {
+      const n = +b.dataset.goalDays;
+      setPref({goalDays: n});
+      skinToast(tr('自定义目标已设置为') + ' ' + n + ' ' + tr('天') + '。');
+      return;
+    }
+    if (b.id === 'skin-goal-clear') {
+      setPref({goalDays: 0});
+      skinToast(tr('已恢复默认目标进度。'));
+      return;
+    }
     if (b.dataset.skinSet) { setPref({[b.dataset.skinSet]: b.dataset.skinVal}); return; }
     if (b.dataset.advSet) { setAdv({[b.dataset.advSet]: b.dataset.advVal}); return; }
     if (b.id === 'skin-color-clear') { setPref({accent: '', band: ''}); skinToast(tr('已恢复主题默认颜色。')); return; }
@@ -9428,7 +9630,7 @@ function initStyle() {
   });
   $('skin-reset').addEventListener('click', () => {
     if (!USER || !S.pref || !S.pref.unlocked) return;
-    setPref(Object.assign(freshPref(), {unlocked: true, via: S.pref.via, codes: S.pref.codes, advTier: S.pref.advTier}));
+    setPref(Object.assign(freshPref(), {unlocked: true, via: S.pref.via, codes: S.pref.codes, advTier: S.pref.advTier, goalDays: S.pref.goalDays || 0}));
     skinToast(tr('已恢复默认外观。'));
   });
 }
@@ -9558,11 +9760,173 @@ async function logout() {
   if (CLOUD) try { await CLOUD.auth.signOut(); } catch (e) {}
 }
 
+/* ---------- hidden admin console (unlocked by clicking the page title) ----------
+   The password is verified as a SHA-256 digest, never stored in clear text in the page. */
+const ADMIN_CFG_KEY = 'vocab-trainer-admin-cfg-v1', ADMIN_SESSION_KEY = 'vocab-trainer-admin-session';
+const ADMIN_PW_HASH = 'fbd902d4c9d86fbc6f534dd113453b919ae93dc5f570593922cf456cefa8934c';
+let ADMIN_UNLOCKED = false;
+const defaultAdminCfg = () => ({
+  wrongToBook: true, againOnWrong: true, autoNext: true, showDetailOnWrong: true,
+  defaultSize: 10, forceSpeak: false,
+  forceDisplay: false, theme: 'classic', radius: 'soft', size: 'md',
+  density: 'comfortable', pattern: 'none', motion: 'full',
+  hideStats: false, hideContact: false, hideHelp: false, hideTagline: false,
+  allowGuest: true, enableInvite: true, enableAI: true, enableStyle: true,
+  unlockWords: 100
+});
+function cleanAdminCfg(c) {
+  const d = defaultAdminCfg(); if (!c || typeof c !== 'object') return d;
+  const bool = k => typeof c[k] === 'boolean' ? c[k] : d[k];
+  const pick = (k, opts) => opts.includes(c[k]) ? c[k] : d[k];
+  return {
+    wrongToBook: bool('wrongToBook'), againOnWrong: bool('againOnWrong'),
+    autoNext: bool('autoNext'), showDetailOnWrong: bool('showDetailOnWrong'),
+    defaultSize: [5, 10, 15, 20, 30].includes(+c.defaultSize) ? +c.defaultSize : d.defaultSize,
+    forceSpeak: bool('forceSpeak'), forceDisplay: bool('forceDisplay'),
+    theme: pick('theme', SKINS.map(s => s.id)), radius: pick('radius', ['sharp', 'soft', 'round']),
+    size: pick('size', ['sm', 'md', 'lg']), density: pick('density', ['compact', 'comfortable', 'spacious']),
+    pattern: pick('pattern', ['none', 'dots', 'grid', 'aurora']), motion: pick('motion', ['full', 'gentle', 'off']),
+    hideStats: bool('hideStats'), hideContact: bool('hideContact'),
+    hideHelp: bool('hideHelp'), hideTagline: bool('hideTagline'),
+    allowGuest: bool('allowGuest'), enableInvite: bool('enableInvite'),
+    enableAI: bool('enableAI'), enableStyle: bool('enableStyle'),
+    unlockWords: Math.max(0, Math.min(5000, Math.floor(+c.unlockWords || d.unlockWords)))
+  };
+}
+let ADMIN_CFG = (() => {
+  try { return cleanAdminCfg(JSON.parse(localStorage.getItem(ADMIN_CFG_KEY) || 'null')); }
+  catch (e) { return defaultAdminCfg(); }
+})();
+const adminCfg = () => ADMIN_CFG;
+const unlockWords = () => ADMIN_CFG.unlockWords;
+const ADMIN_DISPLAY_KEYS = ['theme', 'radius', 'size', 'density', 'pattern', 'motion'];
+function applyAdmin() {
+  const c = ADMIN_CFG;
+  const setHidden = (sel, hide) => { const el = typeof sel === 'string' ? (sel.startsWith('#') ? $(sel.slice(1)) : document.querySelector(sel)) : sel; if (el) el.hidden = !!hide; };
+  setHidden('header .stats', c.hideStats);
+  setHidden('header .contact', c.hideContact);
+  setHidden('header .tag', c.hideTagline);
+  setHidden('#help-btn', c.hideHelp);
+  setHidden('#t-ai', !c.enableAI);
+  setHidden('#t-style', !c.enableStyle);
+  setHidden('#t-admin', !isAdmin());
+  setHidden('#aguest', !c.allowGuest);
+  if (typeof isGuest === 'function') setHidden('#guestbar', !c.allowGuest || !isGuest());
+  try { if (navEl) updateNavHint(); } catch (e) {}
+}
+function saveAdminCfg(patch) {
+  ADMIN_CFG = cleanAdminCfg(Object.assign({}, ADMIN_CFG, patch));
+  try { localStorage.setItem(ADMIN_CFG_KEY, JSON.stringify(ADMIN_CFG)); } catch (e) {}
+  applyAdmin(); applyPref(S.pref);
+  renderAdminSettings();
+  if (cur === 'style') renderStyle();
+  if (cur === 'study') renderAll();
+  if (cur === 'ai') renderAI();
+}
+function renderAdminSettings() {
+  const el = $('ad-settings'); if (!el || !isAdmin()) { if (el) el.hidden = true; return; }
+  el.hidden = false;
+  const c = ADMIN_CFG, opt = (key, label, items) =>
+    `<label class="ad-set-row"><span>${tr(label)}</span><select data-adcfg="${key}">${items.map(([v, t]) => `<option value="${v}"${c[key] === v ? ' selected' : ''}>${tr(t)}</option>`).join('')}</select></label>`;
+  const chk = (key, label) =>
+    `<label class="ad-set-row"><span>${tr(label)}</span><input type="checkbox" data-adcfg="${key}"${c[key] ? ' checked' : ''}></label>`;
+  el.innerHTML = `<div class="head" style="margin-bottom:6px"><div><h3 style="margin:0">${tr('管理员设置')}</h3><p class="note" style="margin:0">${tr('对本设备所有账号生效；修改外观后将统一覆盖用户外观，可随时恢复由用户自定。')}</p></div><span class="skin-chip">${tr('管理员模式')}</span></div>
+    <div class="ad-set-grid">
+      <div class="ad-set-group"><h4>${tr('答题与生词本')}</h4>
+        ${chk('wrongToBook', '答错或不认识时加入生词本')}
+        ${chk('againOnWrong', '答错后再次练习该词')}
+        ${chk('autoNext', '答对后自动进入下一题')}
+        ${chk('showDetailOnWrong', '答错时显示释义详情卡')}
+        ${chk('forceSpeak', '强制自动朗读新词')}
+        ${opt('defaultSize', '每组新词默认数量', [[5, '5 个'], [10, '10 个'], [15, '15 个'], [20, '20 个'], [30, '30 个']])}
+      </div>
+      <div class="ad-set-group"><h4>${tr('显示与外观')}</h4>
+        ${chk('forceDisplay', '统一覆盖所有用户外观')}
+        ${opt('theme', '默认主题配色', [['classic', '经典黄'], ['ocean', '海洋蓝'], ['forest', '森林绿'], ['sunset', '晚霞橙'], ['lavender', '薰衣草紫'], ['sakura', '樱花粉'], ['midnight', '深夜蓝'], ['mono', '极简墨']])}
+        ${opt('radius', '圆角风格', [['sharp', '利落'], ['soft', '柔和'], ['round', '圆润']])}
+        ${opt('size', '字号', [['sm', '紧凑'], ['md', '标准'], ['lg', '加大']])}
+        ${opt('density', '界面密度', [['compact', '紧凑'], ['comfortable', '标准'], ['spacious', '宽松']])}
+        ${opt('pattern', '背景氛围', [['none', '纯净'], ['dots', '点阵'], ['grid', '网格'], ['aurora', '光晕']])}
+        ${opt('motion', '动效强度', [['full', '完整'], ['gentle', '轻快'], ['off', '关闭动效']])}
+        ${chk('hideStats', '隐藏页头统计数字')}
+        ${chk('hideContact', '隐藏页头联系方式')}
+        ${chk('hideHelp', '隐藏使用帮助按钮')}
+        ${chk('hideTagline', '隐藏页头标语')}
+      </div>
+      <div class="ad-set-group"><h4>${tr('功能与权限')}</h4>
+        ${chk('allowGuest', '允许游客模式')}
+        ${chk('enableInvite', '允许通用邀请码')}
+        ${chk('enableAI', '显示 AI 水平推荐')}
+        ${chk('enableStyle', '显示个性化装扮')}
+        <label class="ad-set-row"><span>${tr('解锁装扮所需词数')}</span><input type="number" min="0" max="5000" step="10" data-adcfg="unlockWords" value="${c.unlockWords}" style="max-width:110px"></label>
+      </div>
+    </div>
+    <div class="ad-set-actions">
+      <button class="btn sm" type="button" data-adact="apply">${tr('应用每组默认词数到当前账号')}</button>
+      <button class="btn alt sm" type="button" data-adact="reset">${tr('重置管理员设置')}</button>
+      <button class="btn alt sm" type="button" data-adact="exit">${tr('退出管理员模式')}</button>
+    </div>`;
+}
+function refreshAdminUI() {
+  try { ADMIN_UNLOCKED = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; } catch (e) {}
+  applyAdmin(); applyPref(S.pref);
+  renderAdminSettings();
+  if (cur === 'admin') loadAdmin();
+}
+function adminExit() {
+  ADMIN_UNLOCKED = false;
+  try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+  applyAdmin(); applyPref(S.pref);
+  renderAdminSettings();
+  tab('study');
+  skinToast(tr('已退出管理员模式。'));
+}
+function initAdminLock() {
+  const h1 = $('brand-h1');
+  let taps = 0, tapTimer = null;
+  if (h1) h1.addEventListener('click', () => {
+    taps++;
+    if (tapTimer) clearTimeout(tapTimer);
+    // 2.5 秒内连续点击 5 次标题才打开隐藏入口，避免误触
+    tapTimer = setTimeout(() => { taps = 0; tapTimer = null; }, 2500);
+    if (taps < 5) return;
+    taps = 0;
+    if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+    if (ADMIN_UNLOCKED) { tab('admin'); return; }
+    const l = $('adminlock'); if (!l) return;
+    l.hidden = false; $('adminerr').textContent = ''; $('adminpw').value = '';
+    setTimeout(() => { const p = $('adminpw'); if (p) p.focus(); }, 0);
+  });
+  const f = $('adminlockf');
+  if (f) f.addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = $('adminpw'), err = $('adminerr');
+    if (sha256(inp ? inp.value : '') === ADMIN_PW_HASH) {
+      ADMIN_UNLOCKED = true;
+      try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (e) {}
+      if ($('adminlock')) $('adminlock').hidden = true;
+      if (inp) inp.value = '';
+      applyAdmin(); applyPref(S.pref); renderAdminSettings();
+      tab('admin');
+      skinToast(tr('已进入管理员界面。'));
+    } else {
+      if (err) err.textContent = tr('管理员密码错误。');
+      if (inp) { inp.select(); inp.focus(); }
+    }
+  });
+  const cancel = $('admincancel');
+  if (cancel) cancel.addEventListener('click', () => { if ($('adminlock')) $('adminlock').hidden = true; });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('adminlock') && !$('adminlock').hidden) $('adminlock').hidden = true;
+  });
+}
+
 /* ---------- teacher's page: only the account named ONEEDU sees it ----------
    Online, Firestore's rules decide who may read other students' records (see SETUP.md); this check only shows the tab. */
 const ADMIN = 'oneedu', ADMIN_EMAIL = 'a-oneedu@students.example.com';
 let ADM = null, admSel = null;
 function isAdmin() {
+  if (ADMIN_UNLOCKED) return true;
   if (FIREBASE) return !!(CLOUD && CLOUD.auth.currentUser && CLOUD.auth.currentUser.email === ADMIN_EMAIL);
   return USER === ADMIN;
 }
@@ -9588,6 +9952,11 @@ function studentRow(id, v, created) {
 }
 async function loadAdmin() {
   if (!isAdmin()) return;
+  renderAdminSettings();
+  if (FIREBASE && !CLOUD) {
+    $('adinfo').textContent = tr('未登录云端账号，仅显示管理员设置；学生记录需在登录后查看。');
+    $('adstats').innerHTML = ''; $('adlist').innerHTML = ''; return;
+  }
   $('adinfo').textContent = tr('正在加载学生记录…'); $('adrefresh').disabled = true;
   try {
     const list = [];
@@ -9652,8 +10021,29 @@ function renderStudent(id) {
 $('adrefresh').addEventListener('click', loadAdmin);
 $('adq').addEventListener('input', renderAdmin);
 $('p-admin').addEventListener('click', e => {
+  const act = e.target.closest('[data-adact]');
+  if (act) {
+    const a = act.dataset.adact;
+    if (a === 'apply') {
+      if (USER) { S.set.n = adminCfg().defaultSize; saveL(); renderControls(); skinToast(tr('已应用每组默认词数。')); }
+      else skinToast(tr('请先登录账号后再应用。'));
+    } else if (a === 'reset') { saveAdminCfg(defaultAdminCfg()); skinToast(tr('管理员设置已重置。')); }
+    else if (a === 'exit') adminExit();
+    return;
+  }
   const b = e.target.closest('[data-stu]'); if (b) { renderStudent(b.dataset.stu); return; }
   if (e.target.closest('[data-act=adclose]')) { admSel = null; $('addetail').innerHTML = ''; renderAdmin(); }
+});
+$('p-admin').addEventListener('change', e => {
+  const el = e.target.closest('[data-adcfg]'); if (!el || !isAdmin()) return;
+  const k = el.dataset.adcfg;
+  const v = el.type === 'checkbox' ? el.checked
+    : k === 'unlockWords' ? Math.max(0, Math.min(5000, Math.floor(+el.value || 0)))
+    : el.value;
+  const patch = {[k]: v};
+  if (ADMIN_DISPLAY_KEYS.includes(k)) patch.forceDisplay = true;
+  saveAdminCfg(patch);
+  skinToast(tr('管理员设置已更新。'));
 });
 
 /* ---------- online accounts (Firebase): username + password, data saved per student ---------- */
@@ -9776,6 +10166,7 @@ function isGuest() { const u = typeof CLOUD !== 'undefined' && CLOUD && CLOUD.au
 function guestUI() { const g = isGuest(); $('guestbar').hidden = !g; $('guestbox').hidden = !g; }
 async function guestSignIn() {
   const err = $('aerr'); err.textContent = '';
+  if (!adminCfg().allowGuest) { err.textContent = tr('游客模式已由管理员停用。'); return; }
   if (!CLOUD) return;
   const b = $('aguest'); b.disabled = true;
   try {
@@ -10903,7 +11294,7 @@ function renderDetailCard(x, a, it) {
     <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
     <div class="dhead">
       <h2 class="dword" lang="en">${esc(x.w)}</h2>
-      <span class="dbadge">${tr(a.i < 0 ? '选择“不认识”' : '回答错误')} · ${tr(Q.mode !== 'practice' && !it.again ? '已加入生词本' : '未加入生词本')}</span>
+      <span class="dbadge">${tr(a.i < 0 ? '选择“不认识”' : '回答错误')} · ${tr(Q.mode !== 'practice' && !it.again && adminCfg().wrongToBook ? '已加入生词本' : '未加入生词本')}</span>
     </div>
     <div class="dpron">
       <button class="pbtn" data-say="${esc(x.w)}" data-accent="en-US" aria-label="${tr('美音朗读')}">${SPK} ${tr('美')}${us ? ' ' + esc(us) : ''}</button>
@@ -10979,14 +11370,14 @@ function show() {
   const it = Q.queue[Q.i], x = W.get(it.k);
   if (!x) { Q.i++; show(); return; }
   /* A new word: read it aloud straight away (when 自动读出 is on). */
-  if (!Q.cur || Q.cur.idx !== Q.i) { Q.cur = {idx: Q.i, opts: options(it.k), ans: null}; preloadQueue(Q.i, 10); if (!/\s/.test(x.k) && !ACACHE.has(x.k)) fetchWordInfo(x.w); if (S.set.auto) speak(x.w); }
+  if (!Q.cur || Q.cur.idx !== Q.i) { Q.cur = {idx: Q.i, opts: options(it.k), ans: null}; preloadQueue(Q.i, 10); if (!/\s/.test(x.k) && !ACACHE.has(x.k)) fetchWordInfo(x.w); if (adminCfg().forceSpeak || S.set.auto) speak(x.w); }
   const a = Q.cur.ans, total = Q.queue.length;
   const optsHtml = Q.cur.opts.map((o, i) => {
     let cls = '';
     if (a) { if (o === x.zh) cls = ' ok'; else if (a.i === i) cls = ' bad'; }
     return `<button class="opt${cls}" data-opt="${i}"${a ? ' disabled' : ''}><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`;
   }).join('');
-  if (a && !a.ok) {
+  if (a && !a.ok && adminCfg().showDetailOnWrong) {
     preloadAudio(x.w, true);
     c.innerHTML = renderDetailCard(x, a, it);
     if (!EXTRA[x.k] && !DCACHE.has(x.k)) {
@@ -11002,7 +11393,7 @@ function show() {
   }
   let foot;
   if (!a) foot = `<button class="link" data-act="dunno">${tr('不认识')}</button><span class="hint">${tr('按')} ${Q.cur.opts.length === 1 ? '1' : '1 – ' + Q.cur.opts.length} ${tr('键作答')}</span>`;
-  else foot = `<span class="fb ok">${tr('回答正确')}</span><button class="btn" data-act="next">${tr('下一题')}</button>`;
+  else foot = `<span class="fb ${a.ok ? 'ok' : 'bad'}">${tr(a.ok ? '回答正确' : '回答错误')}</span><button class="btn" data-act="next">${tr('下一题')}</button>`;
   c.innerHTML = `<div class="top"><span>${tr(MODE_L[Q.mode])}${it.again ? ' · ' + tr('再次练习') : ''}</span><span>${Q.i + 1} / ${total}</span></div>
     <div class="bar"><i style="width:${(Q.i / total * 100).toFixed(1)}%"></i></div>
     <div class="word"><h2 lang="en">${esc(x.w)}</h2><button class="spk" data-say="${esc(x.w)}" aria-label="${tr('朗读')} ${esc(x.w)}">${SPK}</button></div>
@@ -11013,6 +11404,7 @@ function answer(i) {
   if (!Q || Q.empty || Q.i >= Q.queue.length || !Q.cur || Q.cur.ans) return;
   const it = Q.queue[Q.i], x = W.get(it.k), now = Date.now();
   const ok = i >= 0 && Q.cur.opts[i] === x.zh;
+  const cfg = adminCfg(), toBook = cfg.wrongToBook;
   Q.cur.ans = {i, ok}; DTAB = 'ex';
   if (!it.again) {
     ok ? Q.ok++ : Q.bad++;
@@ -11022,22 +11414,22 @@ function answer(i) {
     const dk = dayKey(); S.stat.days[dk] = (S.stat.days[dk] || 0) + 1;
     if (Q.mode === 'learn') {
       if (ok) setProg(x.k, {s: 'k', st: 0, due: 0, wr: 0});
-      else { setProg(x.k, {s: 'l', st: 0, due: now + INT[0], wr: 1}); Q.added++; }
+      else if (toBook) { setProg(x.k, {s: 'l', st: 0, due: now + INT[0], wr: 1}); Q.added++; }
     } else if (Q.mode === 'review') {
       const r = S.prog[x.k] || {st: 0, wr: 0};
       if (ok) { const st = (r.st || 0) + 1; setProg(x.k, st >= INT.length ? {s: 'm', st, due: 0, wr: r.wr || 0} : {s: 'l', st, due: now + INT[st], wr: r.wr || 0}); }
-      else setProg(x.k, {s: 'l', st: 0, due: now + INT[0], wr: (r.wr || 0) + 1});
+      else if (toBook) setProg(x.k, {s: 'l', st: 0, due: now + INT[0], wr: (r.wr || 0) + 1});
     } else if (Q.mode === 'revisit') {
-      if (!ok) {
+      if (!ok && toBook) {
         const r = S.prog[x.k] || {st: 0, wr: 0};
         setProg(x.k, {s: 'l', st: 0, due: now + INT[0], wr: (r.wr || 0) + 1});
         Q.added++;
       }
     }
-    if (!ok) Q.queue.push({k: x.k, again: true});
+    if (!ok && cfg.againOnWrong) Q.queue.push({k: x.k, again: true});
   }
   renderStats(); show();
-  if (ok) { const at = Q.i; timer = setTimeout(() => { if (Q && Q.i === at && Q.cur && Q.cur.ans) next(); }, 1100); }
+  if (ok && cfg.autoNext) { const at = Q.i; timer = setTimeout(() => { if (Q && Q.i === at && Q.cur && Q.cur.ans) next(); }, 1100); }
 }
 function next() { clearTimeout(timer); if (!Q) return; Q.i++; show(); }
 function summary() {
@@ -11537,6 +11929,8 @@ initAvatar();
 initHint();
 buildWords();
 renderAll();
+initAdminLock();
+refreshAdminUI();
 setInterval(() => { if (!USER) return; renderStats(); if (cur === 'book') renderBook(); if (cur === 'ai') renderAI(); if (!Q) show(); }, 30000);
 if (FIREBASE) {
   $('ap').placeholder = tr('至少 6 个字符');
