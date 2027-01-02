@@ -9740,8 +9740,20 @@ async function showDaily() {
     } catch (e2) {}
   }
 }
+// 管理员会话绑定登录账号：切换/登录其他账号时自动收回老师后台
+function syncAdminForUser() {
+  try {
+    const adminFor = sessionStorage.getItem(ADMIN_SESSION_KEY);
+    if (adminFor && adminFor !== '1' && adminFor !== USER) {
+      ADMIN_UNLOCKED = false;
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      applyAdmin();
+    } else if (adminFor) ADMIN_UNLOCKED = true;
+  } catch (e) {}
+}
 function enter(name, remember) {
   USER = ukey(name);
+  syncAdminForUser();
   try { sessionStorage.setItem(SK, USER); } catch (e) {}
   try { if (remember) localStorage.setItem(SK, USER); else localStorage.removeItem(SK); } catch (e) {}
   AI_LLM_TEXT = ''; loadUser(USER); showApp(name);
@@ -9752,8 +9764,10 @@ async function logout() {
   try { sessionStorage.removeItem(SK); localStorage.removeItem(SK); } catch (e) {}
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
   if (unsub) { unsub(); unsub = null; }
+  ADMIN_UNLOCKED = false;
+  try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
   REF = null; USER = null; S = fresh(); Q = null; ADM = null; AI_LLM_TEXT = ''; AI_CACHE = null; $('t-admin').hidden = true; $('rank').hidden = true; $('s-daily').textContent = '—'; $('adlist').innerHTML = ''; $('addetail').innerHTML = '';
-  applyPref(freshPref());
+  applyAdmin(); applyPref(freshPref());
   buildWords(); tab('study'); renderAll(); syncNote('');
   $('au').value = ''; $('ap').value = ''; $('ap2').value = ''; $('arem').checked = false;
   setMode('login'); lock(true); $('guestbar').hidden = true;
@@ -9810,6 +9824,7 @@ function applyAdmin() {
   setHidden('#t-ai', !c.enableAI);
   setHidden('#t-style', !c.enableStyle);
   setHidden('#t-admin', !isAdmin());
+  setHidden('#ad-settings', !isAdmin());
   setHidden('#aguest', !c.allowGuest);
   if (typeof isGuest === 'function') setHidden('#guestbar', !c.allowGuest || !isGuest());
   try { if (navEl) updateNavHint(); } catch (e) {}
@@ -9868,7 +9883,7 @@ function renderAdminSettings() {
     </div>`;
 }
 function refreshAdminUI() {
-  try { ADMIN_UNLOCKED = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; } catch (e) {}
+  try { ADMIN_UNLOCKED = !!sessionStorage.getItem(ADMIN_SESSION_KEY); } catch (e) {}
   applyAdmin(); applyPref(S.pref);
   renderAdminSettings();
   if (cur === 'admin') loadAdmin();
@@ -9903,7 +9918,7 @@ function initAdminLock() {
     const inp = $('adminpw'), err = $('adminerr');
     if (sha256(inp ? inp.value : '') === ADMIN_PW_HASH) {
       ADMIN_UNLOCKED = true;
-      try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (e) {}
+      try { sessionStorage.setItem(ADMIN_SESSION_KEY, USER || '1'); } catch (e) {}
       if ($('adminlock')) $('adminlock').hidden = true;
       if (inp) inp.value = '';
       applyAdmin(); applyPref(S.pref); renderAdminSettings();
@@ -9921,14 +9936,12 @@ function initAdminLock() {
   });
 }
 
-/* ---------- teacher's page: only the account named ONEEDU sees it ----------
-   Online, Firestore's rules decide who may read other students' records (see SETUP.md); this check only shows the tab. */
-const ADMIN = 'oneedu', ADMIN_EMAIL = 'a-oneedu@students.example.com';
+/* ---------- teacher's page: only reachable after the 5-tap title + password gate ----------
+   No account name or email grants admin access implicitly. */
+const ADMIN = 'oneedu'; // 仅用于旧账号注册序号排除，不授予权限
 let ADM = null, admSel = null;
 function isAdmin() {
-  if (ADMIN_UNLOCKED) return true;
-  if (FIREBASE) return !!(CLOUD && CLOUD.auth.currentUser && CLOUD.auth.currentUser.email === ADMIN_EMAIL);
-  return USER === ADMIN;
+  return ADMIN_UNLOCKED;
 }
 const tsMs = v => !v ? 0 : typeof v === 'number' ? v : v.toMillis ? v.toMillis() : 0;
 const fmtTime = t => t ? new Date(t).toLocaleString('zh-CN', {year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}) : '—';
@@ -10129,6 +10142,7 @@ async function startCloud(user) {
   } else { const v = snap.data(); name = v.name || niceName(user); applyRemote(v); }
   pendingSignup = null;
   REF = ref; USER = user.uid;
+  syncAdminForUser();
   saveL();
   showApp(name); syncNote('已保存');
   cloudWrite({lastSeen: firebase.firestore.FieldValue.serverTimestamp()}); /* for the teacher's page: when the student last opened the site */
